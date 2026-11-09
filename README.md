@@ -1,14 +1,42 @@
-# CSE-592-Project
+# Guessing the Unguessable: LLM Model Finding for Undecidable Integer Arithmetic
 
-**Guessing the Unguessable: LLM Model Finding for Undecidable Integer Arithmetic**
+Course project for **CSE 592: Foundations of Artificial Intelligence** (University of Michigan).
 
-See the project proposal: `CSE592_proposal_Guessing_the_Unguessab (2).pdf`.
+**Team:** Amirali Ebrahimzadeh (`amiralie`) · Tianyiming Jing (`tijing`) · Abhijeet Chahande (`chahande`)
 
-## Requirements
+The full proposal is in [`CSE592_proposal_Guessing_the_Unguessab (2).pdf`](<CSE592_proposal_Guessing_the_Unguessab (2).pdf>). See [`HANDOFF.md`](HANDOFF.md) for related work and project status.
+
+## The problem
+
+SMT solvers such as Z3 are used for program verification, symbolic execution and compiler optimization. Their guarantees end at undecidable theories. **Non-linear integer arithmetic (NIA)** is one of these: whether a polynomial equation has an integer solution is Hilbert's Tenth Problem, which Matiyasevich proved unsolvable. Z3 is therefore incomplete on NIA and often gives up with `unknown`.
+
+`unknown` doesn't mean the formula is hard. A satisfiable formula can have a solution that Z3's heuristics never reach but that a person can spot from its algebraic shape. Example from our generator:
+
+```
+(x − z(y − z)) · (x − 3y − z − 5) = −377
+```
+
+Z3 returns `unknown` after 60 s. But 377 = 13 × 29, so the two factors must be a signed factor pair of −377. Once that split is asserted, Z3 finds `x = 5, y = 7, z = 8` in 0.03 s. Fixing just `z = 8` also lets Z3 answer `sat` in about 0.1 s.
+
+**Task.** Input: a quantifier-free NIA formula φ on which Z3 returns `unknown`. Output: an integer assignment σ. Any guess can be checked exactly by substituting it into φ, so the LLM can't produce a false positive. A wrong guess only costs time.
+
+## Research questions
+
+- **RQ1:** Can an LLM guess complete satisfying assignments for NIA formulas on which Z3 returns `unknown`?
+- **RQ2:** Can an LLM guess *partial* assignments that let Z3 reach `sat`? Does a refine loop (assert ¬P after a refuted guess, then ask again) beat a single attempt?
+- **RQ3:** Does fine-tuning (e.g. Qwen3-8B) improve RQ1 and RQ2 over prompting alone?
+
+## Approach
+
+1. **Benchmark generation.** Fix a hidden assignment σ with magnitudes sampled log-uniformly over 1–10⁴. Generate random formulas from a quantifier-free NIA grammar (`+ − × ÷ mod`, comparisons, `∧ ∨ → ¬`). Pin each term to its value under σ, so every formula is satisfiable by construction.
+2. **Filtering.** Keep a formula only if Z3 returns `unknown` across several random seeds and both solver configurations (default and `QF_NIA`).
+3. **Stratification.** Label each instance *enumeration-easy* or *enumeration-hard* by running a bounded search for any solution with |xᵢ| ≤ B.
+4. **Evaluation.** Use a held-out split of the synthetic set, plus real SMT-LIB `QF_NIA` benchmarks on which Z3 returns `unknown`. Metrics are *solve rate* (RQ1) and *assist rate* (RQ2), reported per stratum. Refuted guesses are reported separately.
+5. **Baselines.** Bounded enumeration, Z3 with a longer timeout and other tactics, and a pre-trained LLM prompted zero-shot and few-shot.
+
+## Setup
 
 - Z3 version **4.16.0** (Python bindings: `z3-solver==4.16.0.0`)
-
-Install the Python dependencies with:
 
 ```sh
 pip install -r requirements.txt
