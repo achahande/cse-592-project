@@ -6,6 +6,16 @@ Course project for **CSE 592: Foundations of Artificial Intelligence** (Universi
 
 The full proposal is in [`CSE592_proposal_Guessing_the_Unguessab (2).pdf`](<CSE592_proposal_Guessing_the_Unguessab (2).pdf>). See [`HANDOFF.md`](HANDOFF.md) for related work and project status.
 
+## Motivation
+
+Integer and real arithmetic constraints are central to program verification. Bounded model checking and symbolic execution encode a program's execution paths as SMT formulas over these theories:
+
+- **`sat` means a bug.** A satisfying assignment is a concrete input that drives the program along a violating path, a ready-made bug trace.
+- **`unsat` means safety.** A genuine `unsat` verdict proves no violation exists, relative to the encoding (the paths covered, the loop bounds, and how machine integers are modelled).
+- **`unknown` means nothing.** The verifier can neither report a bug nor claim safety.
+
+LLM guessing, or LLM-assisted solving, can turn some `unknown` results into `sat` with a checkable model, which is a found bug. It may also help reach genuine `unsat` verdicts (see the research ideas in [`HANDOFF.md`](HANDOFF.md)).
+
 ## The problem
 
 SMT solvers such as Z3 are used for program verification, symbolic execution and compiler optimization. Their guarantees end at undecidable theories. **Non-linear integer arithmetic (NIA)** is one of these: whether a polynomial equation has an integer solution is Hilbert's Tenth Problem, which Matiyasevich proved unsolvable. Z3 is therefore incomplete on NIA and often gives up with `unknown`.

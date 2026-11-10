@@ -13,17 +13,20 @@ Notes for anyone picking up the project. For the project overview, see [`README.
 
 ```
 src/niabench/          Python package (benchmark generation)
-  formula.py           formula AST: evaluation, SMT-LIB / infix / Python rendering
+  formula.py           formula AST: evaluation, SMT-LIB and Python rendering
+  simplify.py          structure-preserving arithmetic simplification
+  readable.py          readable infix rendering (formula.txt, LLM prompts)
   config.py            generator knobs (GenConfig) and the bounded/unbounded presets
   sampling.py          sampling the hidden assignment σ and random terms
   generator.py         building clauses and formulas that σ satisfies
-  smtlib.py            SMT-LIB 2 serialization
+  smtlib.py            SMT-LIB 2 writer and parser (for the fragment we generate)
   solver.py            running Z3 (seeds × strategies, each in its own process with a hard deadline)
   enumeration.py       bounded brute-force search (stratification and baseline)
   storage.py           on-disk benchmark folders
   pipeline.py          generate → filter → stratify → save
 scripts/
-  generate_synth.py    command-line entry point
+  generate_synth.py    command-line entry point for generation
+  render_readable.py   (re)write formula.txt for existing benchmarks
 tests/                 pytest suite
 benchmarks/synth/      generated benchmarks: bounded/ and unbounded/
 ```
@@ -48,6 +51,7 @@ python scripts/generate_synth.py --help             # all options
 - Output goes to `benchmarks/synth/<preset>/` unless `--out` is given. Ids continue from the largest existing folder number, so repeated runs append.
 - Any knob can be overridden on the command line, e.g. `-n 4 -m 2 -D 4`.
 - By default only Z3-unsolved (`unknown`) formulas are kept. `--solved-fraction p` also keeps each Z3-solved formula with probability p. Use `1` to keep everything, which is useful for measuring `unknown` rates when tuning knobs, or a small value to get solved controls. Solved and unsolved benchmarks share the same folder, and `z3_verdict` in `meta.json` tells them apart.
+- Readable versions: new benchmarks get `formula.txt` automatically. Run `python scripts/render_readable.py [paths]` to write it for older benchmarks or after changing the renderer.
 - Runs are reproducible: candidate i uses the seed `"<--seed>-<i>"`.
 - Cost: each candidate takes up to `timeout + 5` seconds, since all seed × strategy runs happen in parallel. Candidates themselves run one after another.
 
@@ -59,6 +63,7 @@ Each benchmark has its own folder, named by a zero-padded id. Folders of Z3-unso
 benchmarks/synth/bounded/000001/            Z3 solved it
 benchmarks/synth/bounded/000013-unknown/    Z3 returned unknown on every run
   formula.smt2    the benchmark (QF_NIA, one assert per clause, :status sat)
+  formula.txt     the same formula in readable infix form, one numbered constraint per clause
   meta.json       everything else
 ```
 
@@ -74,7 +79,7 @@ List the unsolved ones with `ls -d benchmarks/synth/*/*-unknown`. Ids are unique
 | `z3_timeout_s` | Per-run Z3 timeout in seconds. `unknown` only means "not solved within this budget" (each run's `reason` is usually `"timeout"`, or `"killed"` if the hard deadline fired). |
 | `planted_model` | The hidden assignment σ. **Never show this to the LLM.** |
 | `generator` | Package version, the candidate's seed and the full knob configuration. |
-| `formula` | Number of variables and clauses, maximum degree, and the clauses in infix notation (for LLM prompts). |
+| `formula` | Number of variables and clauses, maximum degree, and `readable`: the clauses as in `formula.txt`. |
 | `z3` | Z3 version, timeout, the aggregate `verdict` (`sat` / `unsat` / `unknown`) and every run (strategy, seed, result, time, `reason_unknown`, model if `sat`). |
 | `enumeration` | Search bound, points checked, any solution found, and the `stratum`. |
 
@@ -94,7 +99,7 @@ T ::= c | x | c·T | T + T | T − T | T × T | div(T, c) | mod(T, c)    (c ≠ 
 
 **Algorithm, for each candidate:**
 1. **Sample σ.** Each value is round(10^U) with U uniform on [0, E], with a random sign. The bounded preset rejects values with |x| > 1000. The bound only affects sampling and is never asserted in the formula, so the problem stays undecidable NIA.
-2. **Sample terms** top-down to depth d, with rejection until the degree is at most D.
+2. **Sample terms** top-down to depth d. **Simplify** each one by folding constants (`8*5` → `40`), dropping identities (`x+0`, `1*x`), putting the coefficient first and turning `+ -c` into `- c`. Products are *not* expanded, because factored structure such as `(a − b)(c − d) = k` is what makes a model guessable. Reject the term unless its simplified degree is between `min_degree` and D.
 3. **Plant atoms.**
    - Equality: `t = eval_σ(t)`, shifted by a constant when the atom must be false.
    - Comparison: a relation chosen to have the required truth value under σ.
@@ -102,7 +107,7 @@ T ::= c | x | c·T | T + T | T − T | T × T | div(T, c) | mod(T, c)    (c ≠ 
 4. **Build clauses.** Each clause has 1–k literals: one true under σ, the rest random. Then conjoin the m clauses.
 5. **Filter.** Run Z3 for every seed × strategy (`default` and the `qfnia` tactic) and keep the formula only if no run decides it.
 6. **Stratify.** Search |xᵢ| ≤ B (default 20), smallest values first. If a solution is found, the formula is `enumeration-easy`. If the whole box has no solution, it's `enumeration-hard`. If the box is larger than `--enum-max-points`, it's left `unlabeled`.
-7. **Save** the folder.
+7. **Save** the folder: `formula.smt2`, `formula.txt` and `meta.json`.
 
 **Knobs** (`GenConfig` in `config.py`):
 
@@ -124,11 +129,42 @@ T ::= c | x | c·T | T + T | T − T | T × T | div(T, c) | mod(T, c)    (c ≠ 
 
 1. **Tune for `unknown` yield.** Use `--keep all` with a short timeout to sweep n, m, D and the equality fraction, then pick settings with a reasonable `unknown` rate. Equalities drive the hardness. Too few leave many solutions, and too many let Z3 propagate its way to the answer.
 2. **Generator improvements to consider:**
-   - fold constant subterms such as `(8 * 5)`;
    - drop formulas that Z3's `simplify` makes trivial;
    - run candidates in parallel.
 3. **Build the SMT-COMP `QF_NIA` set** (see the TA feedback below).
 4. **Write the LLM harness:** prompt with the infix form, parse σ, check it, and add the RQ2 refine loop.
+
+## Research ideas
+
+### Idea 1: Give the LLM the factorization of every constant
+
+**Idea.** In the pilot instance `(x − z(y−z))·(x − 3y − z − 5) = −377`, the whole key is that 377 = 13 × 29. So the prompt could list the prime factorization (and maybe the divisors) of every constant in the formula. More generally, the LLM will likely need substantial prompt engineering to guess well. Hints like this are one family of prompt variants to compare.
+
+**Notes.**
+- Factoring is cheap at our sizes: sympy factors numbers up to about 10²⁰ quickly.
+- **Needed baseline:** the same hint can drive a non-LLM "factor-split" tactic. For an equality `A·B = k`, enumerate the signed factor pairs (a, b) of k, assert `A = a ∧ B = b`, and let Z3 solve each case. If factorization hints help the LLM, it has to beat this baseline to show the LLM is contributing more than the factoring.
+
+### Idea 2: Extend to non-linear real arithmetic (NRA)
+
+**Idea.** Many NRA models are algebraic numbers, e.g. √2 for `x^2 = 2`. An LLM can plausibly guess these.
+
+**Notes.**
+- **NRA is decidable** (Tarski), and Z3's `nlsat` is a complete decision procedure for `QF_NRA`. So the questions are about speed, not about solving the unsolvable. For example: given the same time budget, does LLM-assisted solving answer more instances, or faster, than Z3 alone? Complete procedures can take doubly exponential time, so Z3 still times out in practice and the comparison is meaningful.
+- **Models are exact.** For `x^2 = 2`, Z3 returns the algebraic number `(root-obj (+ (^ x 2) (- 2)) 2)`, the second root of x² − 2, displayed as `1.4142135623?` in Python. Z3 uses rational sample points whenever it can. Irrational values come only from equalities.
+- **Checking a guess.** SMT-LIB has no square-root literal, so a guess like √2 can't simply be substituted in. It has to be asserted as a defining constraint (`x*x = 2 ∧ x > 0`), which is the partial-guess (RQ2) mode. Rational guesses can still be checked by exact substitution.
+- **Prior work:** GANRA (cited in the proposal) already combines GPU gradient descent with an LLM for NRA. An NRA extension has to position itself against it.
+
+### Idea 3: An `unsat` after a guess is not always useless (unsat cores)
+
+**Idea.** The proposal treats `unsat` after asserting a guess P as merely a refuted guess. But suppose Z3 returns `unsat` for φ ∧ P, and the **unsat core does not contain P**. Then the core lies entirely inside φ's own assertions, so **φ itself is unsat**. The guess didn't appear in the proof, but it may have steered Z3's search toward finding it. That turns an `unknown` into a genuine `unsat` verdict, which in verification means safety.
+
+**Why it is sound.** An unsat core is a subset of the assertions that is unsat on its own. Z3's cores are sound (though not necessarily minimal). If the core is a subset of φ's assertions, φ is unsat.
+
+**Caveats.**
+- **P must be tracked.** Pass P to Z3 as assumptions (`solver.check(p1, p2, ...)`) or with `assert_and_track`, and track φ's assertions too. A plain `assert` gives no core information about P.
+- **Only applies to formulas whose status is unknown.** Our synthetic instances are sat by construction, so this case can never happen for them. There, the proposal's view is correct: an `unsat` only refutes the guess. The idea matters for real-world instances (SMT-COMP `QF_NIA` with unknown status).
+- **Partial cores give stronger lemmas.** If the core contains only some of P's literals (say, the guess for x but not for y), add ¬(those literals) instead of ¬P. That rules out more of the search space in the RQ2 refine loop.
+- **Report it separately.** Count these as `unsat` verdicts obtained with LLM assistance, separate from the solve and assist rates.
 
 ## Feedback from the course TA
 

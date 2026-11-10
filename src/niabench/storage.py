@@ -1,6 +1,7 @@
 """On-disk layout: one folder per benchmark, named by a zero-padded id and an optional tag.
 
     <root>/<id>[-<tag>]/formula.smt2   the benchmark
+    <root>/<id>[-<tag>]/formula.txt    readable infix version (for people and LLM prompts)
     <root>/<id>[-<tag>]/meta.json      hyperparameters, planted model and solver verdicts
 
 Z3-unsolved benchmarks are tagged "unknown" (e.g. 000002-unknown), so
@@ -14,6 +15,7 @@ from pathlib import Path
 
 FORMULA_FILE = "formula.smt2"
 META_FILE = "meta.json"
+READABLE_FILE = "formula.txt"
 ID_WIDTH = 6
 UNKNOWN_TAG = "unknown"
 
@@ -40,10 +42,12 @@ def next_id(root: Path) -> int:
     return max(ids, default=0) + 1
 
 
-def write_benchmark(root: Path, bench_id: int, smt2: str, meta: dict, tag: str | None = None) -> Path:
+def write_benchmark(root: Path, bench_id: int, smt2: str, readable: str, meta: dict,
+                    tag: str | None = None) -> Path:
     folder = root / folder_name(bench_id, tag)
     folder.mkdir(parents=True, exist_ok=False)
     (folder / FORMULA_FILE).write_text(smt2)
+    (folder / READABLE_FILE).write_text(readable)
     (folder / META_FILE).write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
     return folder
 

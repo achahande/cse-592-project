@@ -14,6 +14,7 @@ from . import __version__
 from .config import GenConfig
 from .enumeration import enumerate_box
 from .generator import generate
+from .readable import render_clause, render_document
 from .smtlib import to_smtlib
 from .solver import SolverConfig, run_z3, verdict
 from .storage import UNKNOWN_TAG, format_id, next_id, write_benchmark
@@ -63,7 +64,7 @@ def _meta(bench_id: int, attempt_seed: str, cfg: PipelineConfig, formula, sigma,
             "num_vars": len(formula.variables),
             "num_clauses": len(formula.clauses),
             "max_degree": formula.degree(),
-            "infix": formula.infix_clauses(),
+            "readable": [render_clause(c) for c in formula.clauses],
         },
         "z3": {
             "version": z3.get_version_string(),
@@ -115,7 +116,8 @@ def run(
 
         enum = enumerate_box(formula, cfg.enum_bound, cfg.enum_max_points)
         meta = _meta(bench_id, attempt_seed, cfg, formula, sigma, runs, enum)
-        folder = write_benchmark(out_dir, bench_id, smt2, meta, tag=None if solved else UNKNOWN_TAG)
+        readable = render_document(formula, title=f"Benchmark {format_id(bench_id)}")
+        folder = write_benchmark(out_dir, bench_id, smt2, readable, meta, tag=None if solved else UNKNOWN_TAG)
         log(f"attempt {stats.attempts}: z3 {result}, {enum.stratum} → {folder}")
         bench_id += 1
         if solved:

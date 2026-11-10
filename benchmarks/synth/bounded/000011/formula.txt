@@ -1,0 +1,7 @@
+# Benchmark 000011
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. not (4*(x1 - x2)*(7 - x3) = 12755)
+2. 3*(x1 + 7)*(x1 - x2) = -119550
+3. 80*(x2 - x1)*x3 = 701360

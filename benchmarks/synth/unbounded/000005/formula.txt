@@ -1,0 +1,7 @@
+# Benchmark 000005
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. 0 <= x1 - (4*x1 - (x1 - 2))
+2. x2*(x1 + x1) = 294516503817570
+3. x1 - (-4*x3^2) = -55183335

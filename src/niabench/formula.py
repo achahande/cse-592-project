@@ -41,9 +41,6 @@ class Var:
     def smt2(self) -> str:
         return self.name
 
-    def infix(self) -> str:
-        return self.name
-
     def python(self) -> str:
         return self.name
 
@@ -61,15 +58,11 @@ class Const:
     def smt2(self) -> str:
         return str(self.value) if self.value >= 0 else f"(- {-self.value})"
 
-    def infix(self) -> str:
-        return str(self.value) if self.value >= 0 else f"({self.value})"
-
     def python(self) -> str:
         return f"({self.value})"
 
 
 ARITH_OPS = ("+", "-", "*", "div", "mod")
-_INFIX_SYMBOL = {"+": "+", "-": "-", "*": "*"}
 
 
 @dataclass(frozen=True)
@@ -107,11 +100,6 @@ class BinOp:
     def smt2(self) -> str:
         return f"({self.op} {self.left.smt2()} {self.right.smt2()})"
 
-    def infix(self) -> str:
-        if self.op in ("div", "mod"):
-            return f"{self.op}({self.left.infix()}, {self.right.infix()})"
-        return f"({self.left.infix()} {_INFIX_SYMBOL[self.op]} {self.right.infix()})"
-
     def python(self) -> str:
         if self.op in ("div", "mod"):
             return f"_{self.op}({self.left.python()}, {self.right.python()})"
@@ -124,7 +112,6 @@ Term = Union[Var, Const, BinOp]
 
 RELATIONS = ("=", "!=", "<", "<=")
 _SMT2_RELATION = {"=": "=", "!=": "distinct", "<": "<", "<=": "<="}
-_INFIX_RELATION = {"=": "=", "!=": "≠", "<": "<", "<=": "≤"}
 _PY_RELATION = {"=": "==", "!=": "!=", "<": "<", "<=": "<="}
 
 
@@ -154,9 +141,6 @@ class Atom:
     def smt2(self) -> str:
         return f"({_SMT2_RELATION[self.relation]} {self.lhs.smt2()} {self.rhs.smt2()})"
 
-    def infix(self) -> str:
-        return f"{self.lhs.infix()} {_INFIX_RELATION[self.relation]} {self.rhs.infix()}"
-
     def python(self) -> str:
         return f"({self.lhs.python()} {_PY_RELATION[self.relation]} {self.rhs.python()})"
 
@@ -171,9 +155,6 @@ class Literal:
 
     def smt2(self) -> str:
         return f"(not {self.atom.smt2()})" if self.negated else self.atom.smt2()
-
-    def infix(self) -> str:
-        return f"¬({self.atom.infix()})" if self.negated else self.atom.infix()
 
     def python(self) -> str:
         return f"(not {self.atom.python()})" if self.negated else self.atom.python()
@@ -198,9 +179,6 @@ class Clause:
             return self.literals[0].smt2()
         return "(or " + " ".join(lit.smt2() for lit in self.literals) + ")"
 
-    def infix(self) -> str:
-        return " ∨ ".join(lit.infix() for lit in self.literals)
-
     def python(self) -> str:
         return "(" + " or ".join(lit.python() for lit in self.literals) + ")"
 
@@ -219,9 +197,6 @@ class Formula:
 
     def degree(self) -> int:
         return max(clause.degree() for clause in self.clauses)
-
-    def infix_clauses(self) -> list[str]:
-        return [clause.infix() for clause in self.clauses]
 
     def compile(self) -> Callable[..., bool]:
         """Compile to a fast Python predicate taking the variables positionally."""

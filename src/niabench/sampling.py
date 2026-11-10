@@ -7,6 +7,7 @@ from typing import Sequence
 
 from .config import GenConfig
 from .formula import BinOp, Const, Term, Var
+from .simplify import simplify_term
 
 MAX_TERM_TRIES = 1000
 
@@ -67,9 +68,9 @@ def sample_term_with_degree(
     variables: Sequence[str],
     min_degree: int,
 ) -> Term:
-    """Rejection-sample a term with min_degree <= degree <= cfg.max_degree."""
+    """Rejection-sample a simplified term with min_degree <= degree <= cfg.max_degree."""
     for _ in range(MAX_TERM_TRIES):
-        term = sample_term(cfg, rng, variables, cfg.max_depth)
+        term = simplify_term(sample_term(cfg, rng, variables, cfg.max_depth))
         if min_degree <= term.degree() <= cfg.max_degree:
             return term
     raise RuntimeError(

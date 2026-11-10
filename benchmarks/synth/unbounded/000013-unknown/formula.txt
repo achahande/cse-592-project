@@ -1,0 +1,7 @@
+# Benchmark 000013
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. (x3 - x2)*x1*x3 - (-5 - x1 - (x3 + x1)) = 921945
+2. x1*x3 + x1 - x2^2 = -386901
+3. not (-20*x1*x2*x3 = 274207687)
