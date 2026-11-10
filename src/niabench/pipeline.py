@@ -16,7 +16,7 @@ from .enumeration import enumerate_box
 from .generator import generate
 from .smtlib import to_smtlib
 from .solver import SolverConfig, run_z3, verdict
-from .storage import format_id, next_id, write_benchmark
+from .storage import UNKNOWN_TAG, format_id, next_id, write_benchmark
 
 
 @dataclass(frozen=True)
@@ -115,7 +115,7 @@ def run(
 
         enum = enumerate_box(formula, cfg.enum_bound, cfg.enum_max_points)
         meta = _meta(bench_id, attempt_seed, cfg, formula, sigma, runs, enum)
-        folder = write_benchmark(out_dir, bench_id, smt2, meta)
+        folder = write_benchmark(out_dir, bench_id, smt2, meta, tag=None if solved else UNKNOWN_TAG)
         log(f"attempt {stats.attempts}: z3 {result}, {enum.stratum} → {folder}")
         bench_id += 1
         if solved:

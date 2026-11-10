@@ -53,13 +53,16 @@ python scripts/generate_synth.py --help             # all options
 
 ## Benchmark format
 
-Each benchmark has its own folder, named by a zero-padded id:
+Each benchmark has its own folder, named by a zero-padded id. Folders of Z3-unsolved benchmarks get an `-unknown` suffix:
 
 ```
-benchmarks/synth/bounded/000001/
+benchmarks/synth/bounded/000001/            Z3 solved it
+benchmarks/synth/bounded/000013-unknown/    Z3 returned unknown on every run
   formula.smt2    the benchmark (QF_NIA, one assert per clause, :status sat)
   meta.json       everything else
 ```
+
+List the unsolved ones with `ls -d benchmarks/synth/*/*-unknown`. Ids are unique within a preset whether or not there's a tag.
 
 `meta.json` fields:
 

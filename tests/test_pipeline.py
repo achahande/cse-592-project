@@ -5,7 +5,7 @@ from niabench.enumeration import enumerate_box
 from niabench.formula import Atom, BinOp, Clause, Const, Formula, Literal, Var
 from niabench.pipeline import PipelineConfig, run
 from niabench.solver import SolverConfig, run_z3, verdict
-from niabench.storage import FORMULA_FILE, META_FILE
+from niabench.storage import FORMULA_FILE, META_FILE, folder_name, next_id, parse_id
 
 EASY_SMT2 = "(declare-const x Int)(assert (= (* x x) 49))(check-sat)"
 
@@ -37,7 +37,7 @@ def test_pipeline_writes_benchmark_folders(tmp_path):
     stats = run(tmp_path, count=2, cfg=cfg, seed=1, log=lambda _: None)
     assert stats.kept == 2
     folders = sorted(p for p in tmp_path.iterdir())
-    assert [f.name for f in folders] == ["000001", "000002"]
+    assert [parse_id(f.name) for f in folders] == [1, 2]
     for folder in folders:
         assert (folder / FORMULA_FILE).read_text().startswith("(set-logic QF_NIA)")
         meta = json.loads((folder / META_FILE).read_text())
@@ -46,3 +46,13 @@ def test_pipeline_writes_benchmark_folders(tmp_path):
         assert meta["z3_timeout_s"] == 2
         assert set(meta["planted_model"]) == {"x1", "x2"}
         assert meta["z3"]["verdict"] in {"sat", "unknown"}  # never unsat: σ is planted
+        assert folder.name.endswith("-unknown") == (meta["z3_verdict"] == "unknown")
+
+
+def test_folder_tags_and_next_id(tmp_path):
+    assert folder_name(7) == "000007"
+    assert folder_name(7, "unknown") == "000007-unknown"
+    assert parse_id("000007-unknown") == 7 and parse_id("README.md") is None
+    (tmp_path / "000001").mkdir()
+    (tmp_path / "000004-unknown").mkdir()
+    assert next_id(tmp_path) == 5
