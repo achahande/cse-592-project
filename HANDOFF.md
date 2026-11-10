@@ -5,8 +5,135 @@ Notes for anyone picking up the project. For the project overview, see [`README.
 ## Status
 
 - The proposal is written and in the repo.
-- Environment: Z3 4.16.0; `requirements.txt` pins `z3-solver==4.16.0.0`.
-- No code yet. Next up is the benchmark generator, then filtering instances Z3 can't solve.
+- Environment: Z3 4.16.0; the `z3-solver==4.16.0.0` pin is in `requirements.txt` and `pyproject.toml`.
+- **The synthetic benchmark generator is implemented and tested** (the `niabench` package, see below). It generates formulas, filters them with Z3, labels them by enumeration and saves them.
+- **Open issue: the yield is low.** In a smoke test with the default knobs and a 5 s timeout, about 1 in 30–40 candidates came back `unknown`, for both presets. Tuning the knobs to raise that rate is the next step.
+
+## Repository layout
+
+```
+src/niabench/          Python package (benchmark generation)
+  formula.py           formula AST: evaluation, SMT-LIB / infix / Python rendering
+  config.py            generator knobs (GenConfig) and the bounded/unbounded presets
+  sampling.py          sampling the hidden assignment σ and random terms
+  generator.py         building clauses and formulas that σ satisfies
+  smtlib.py            SMT-LIB 2 serialization
+  solver.py            running Z3 (seeds × strategies, each in its own process with a hard deadline)
+  enumeration.py       bounded brute-force search (stratification and baseline)
+  storage.py           on-disk benchmark folders
+  pipeline.py          generate → filter → stratify → save
+scripts/
+  generate_synth.py    command-line entry point
+tests/                 pytest suite
+benchmarks/synth/      generated benchmarks: bounded/ and unbounded/
+```
+
+## Setup
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"     # installs niabench, z3-solver 4.16.0.0 and pytest
+pytest                      # runs the test suite (should all pass)
+```
+
+## Generating benchmarks
+
+```sh
+python scripts/generate_synth.py --preset bounded   --count 50
+python scripts/generate_synth.py --preset unbounded --count 50 --timeout 30
+python scripts/generate_synth.py --help             # all options
+```
+
+- Output goes to `benchmarks/synth/<preset>/` unless `--out` is given. Ids continue from the largest existing folder number, so repeated runs append.
+- Any knob can be overridden on the command line, e.g. `-n 4 -m 2 -D 4`.
+- `--keep all` saves every candidate, not just the `unknown` ones. Use it for measuring `unknown` rates when tuning knobs.
+- Runs are reproducible: candidate i uses the seed `"<--seed>-<i>"`.
+- Cost: each candidate takes up to `timeout + 5` seconds, since all seed × strategy runs happen in parallel. Candidates themselves run one after another.
+
+## Benchmark format
+
+Each benchmark has its own folder, named by a zero-padded id:
+
+```
+benchmarks/synth/bounded/000001/
+  formula.smt2    the benchmark (QF_NIA, one assert per clause, :status sat)
+  meta.json       everything else
+```
+
+`meta.json` fields:
+
+| Field | Contents |
+|---|---|
+| `id` | Folder id. |
+| `status` | Always `"sat"`: satisfiable by construction. |
+| `planted_model` | The hidden assignment σ. **Never show this to the LLM.** |
+| `generator` | Package version, the candidate's seed and the full knob configuration. |
+| `formula` | Number of variables and clauses, maximum degree, and the clauses in infix notation (for LLM prompts). |
+| `z3` | Z3 version, timeout, the aggregate `verdict` (`sat` / `unsat` / `unknown`) and every run (strategy, seed, result, time, `reason_unknown`, model if `sat`). |
+| `enumeration` | Search bound, points checked, any solution found, and the `stratum`. |
+
+## How generation works
+
+**Grammar.** Each formula is a conjunction of clauses, which makes it easy to guarantee σ satisfies it.
+
+```
+φ ::= C₁ ∧ … ∧ Cₘ
+C ::= L₁ ∨ … ∨ Lₖ                         at least one literal is true under σ
+L ::= A | ¬A
+A ::= T = T | T ≠ T | T < T | T ≤ T
+T ::= c | x | c·T | T + T | T − T | T × T | div(T, c) | mod(T, c)    (c ≠ 0 for div and mod)
+```
+
+`div` and `mod` follow SMT-LIB (Euclidean) semantics, and the divisor is always a non-zero constant. Implication, `true` and `false` are left out because they add nothing.
+
+**Algorithm, for each candidate:**
+1. **Sample σ.** Each value is round(10^U) with U uniform on [0, E], with a random sign. The bounded preset rejects values with |x| > 1000. The bound only affects sampling and is never asserted in the formula, so the problem stays undecidable NIA.
+2. **Sample terms** top-down to depth d, with rejection until the degree is at most D.
+3. **Plant atoms.**
+   - Equality: `t = eval_σ(t)`, shifted by a constant when the atom must be false.
+   - Comparison: a relation chosen to have the required truth value under σ.
+   - Literals are negated with some probability, with the atom's truth flipped to match.
+4. **Build clauses.** Each clause has 1–k literals: one true under σ, the rest random. Then conjoin the m clauses.
+5. **Filter.** Run Z3 for every seed × strategy (`default` and the `qfnia` tactic) and keep the formula only if no run decides it.
+6. **Stratify.** Search |xᵢ| ≤ B (default 20), smallest values first. If a solution is found, the formula is `enumeration-easy`. If the whole box has no solution, it's `enumeration-hard`. If the box is larger than `--enum-max-points`, it's left `unlabeled`.
+7. **Save** the folder.
+
+**Knobs** (`GenConfig` in `config.py`):
+
+| Knob | Flag | Meaning |
+|---|---|---|
+| n | `-n` | number of integer variables |
+| m | `-m` | number of clauses ANDed together |
+| k | `-k` | maximum literals per clause (1 = plain conjunction) |
+| d | `-d` | maximum term depth |
+| D | `-D` | maximum polynomial degree of a term |
+| E | `-E` | planted magnitudes up to 10^E |
+| — | `--value-bound` | reject planted values above this bound |
+| — | `--min-degree` | minimum degree of each equality's term (default 2, keeps equalities non-linear) |
+| — | `--eq-fraction` | share of literals whose atom is an equality |
+
+**Presets:** `bounded` (E = 3, \|x\| ≤ 1000) and `unbounded` (E = 8, values up to 10⁸). Both default to n = 3, m = 3, k = 1, d = 3, D = 3.
+
+## Next steps
+
+1. **Tune for `unknown` yield.** Use `--keep all` with a short timeout to sweep n, m, D and the equality fraction, then pick settings with a reasonable `unknown` rate. Equalities drive the hardness. Too few leave many solutions, and too many let Z3 propagate its way to the answer.
+2. **Generator improvements to consider:**
+   - fold constant subterms such as `(8 * 5)`;
+   - drop formulas that Z3's `simplify` makes trivial;
+   - run candidates in parallel.
+3. **Build the SMT-COMP `QF_NIA` set** (see the TA feedback below).
+4. **Write the LLM harness:** prompt with the infix form, parse σ, check it, and add the RQ2 refine loop.
+
+## Feedback from the course TA
+
+> Interesting project! For good problem instances, you can also look at SMT Competition instances - https://smt-comp.github.io/2026/ from the past several years. These would also give you a way to compare to solvers in the competitions, and solving instances they couldn't solve would be a quite interesting result.
+
+**Action: add real-world benchmarks from SMT-COMP alongside our synthetic ones.**
+- Collect `QF_NIA` instances from the last several years of [SMT-COMP](https://smt-comp.github.io/2026/), drawn from SMT-LIB.
+- Use the published competition results to find instances that no competing solver solved, or that are marked `unknown`. These are the headline targets: an LLM-found model for one of them can be checked by substitution, and it would be a notable result.
+- Compare against the competition solvers' published results, not only against Z3.
+- These instances usually have no known model, so only successes can be counted. Report them separately from the synthetic split (dataset (b) in the proposal).
 
 ## Key related work
 

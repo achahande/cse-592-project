@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "niabench"
+version = "0.1.0"
+description = "Synthetic QF_NIA benchmarks with planted models (CSE 592 project)"
+requires-python = ">=3.10"
+dependencies = ["z3-solver==4.16.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

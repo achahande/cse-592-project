@@ -1,0 +1,109 @@
+"""Running Z3 on an SMT-LIB script under several seeds and strategies.
+
+Each run happens in its own process with a hard deadline, because Z3's own
+timeout is not always honored on non-linear integer problems.
+"""
+
+from __future__ import annotations
+
+import multiprocessing as mp
+import queue
+import time
+from dataclasses import asdict, dataclass, field
+
+STRATEGIES = ("default", "qfnia")
+
+
+@dataclass(frozen=True)
+class SolverConfig:
+    timeout_s: float = 10.0
+    seeds: tuple[int, ...] = (0, 1, 2)
+    strategies: tuple[str, ...] = STRATEGIES
+    grace_s: float = 5.0  # extra wall time (process start-up, Z3 overrunning its timeout)
+
+    def __post_init__(self) -> None:
+        unknown = set(self.strategies) - set(STRATEGIES)
+        if unknown:
+            raise ValueError(f"unknown strategies {sorted(unknown)}; choose from {STRATEGIES}")
+        if self.timeout_s <= 0 or not self.seeds:
+            raise ValueError("need timeout_s > 0 and at least one seed")
+
+
+@dataclass
+class RunResult:
+    strategy: str
+    seed: int
+    result: str  # "sat" | "unsat" | "unknown" | "killed" | "error"
+    time_s: float | None = None
+    reason: str | None = None
+    model: dict[str, int] | None = field(default=None)
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def _worker(index: int, smt2: str, strategy: str, seed: int, timeout_ms: int, out: mp.Queue) -> None:
+    try:
+        import z3
+
+        for param in ("smt.random_seed", "sat.random_seed", "nlsat.seed"):
+            z3.set_param(param, seed)
+        z3.set_param("timeout", timeout_ms)
+        solver = z3.Solver() if strategy == "default" else z3.Tactic(strategy).solver()
+        solver.from_string(smt2)
+        start = time.perf_counter()
+        result = solver.check()
+        elapsed = time.perf_counter() - start
+        model, reason = None, None
+        if result == z3.sat:
+            m = solver.model()
+            model = {str(d): m[d].as_long() for d in m.decls()}
+        elif result == z3.unknown:
+            reason = solver.reason_unknown()
+        out.put((index, RunResult(strategy, seed, str(result), elapsed, reason, model)))
+    except Exception as exc:  # report, never hang the parent
+        out.put((index, RunResult(strategy, seed, "error", None, repr(exc))))
+
+
+def run_z3(smt2: str, cfg: SolverConfig) -> list[RunResult]:
+    """Run every (strategy, seed) combination concurrently and collect the results."""
+    runs = [(strategy, seed) for strategy in cfg.strategies for seed in cfg.seeds]
+    ctx = mp.get_context("spawn")
+    out: mp.Queue = ctx.Queue()
+    procs = [
+        ctx.Process(target=_worker, args=(i, smt2, s, seed, int(cfg.timeout_s * 1000), out), daemon=True)
+        for i, (s, seed) in enumerate(runs)
+    ]
+    for p in procs:
+        p.start()
+
+    results: dict[int, RunResult] = {}
+    deadline = time.monotonic() + cfg.timeout_s + cfg.grace_s
+    while len(results) < len(runs):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        try:
+            index, result = out.get(timeout=remaining)
+        except queue.Empty:
+            break
+        results[index] = result
+
+    for p in procs:
+        if p.is_alive():
+            p.kill()
+        p.join()
+    out.close()
+
+    return [results.get(i, RunResult(s, seed, "killed", reason="hard deadline exceeded"))
+            for i, (s, seed) in enumerate(runs)]
+
+
+def verdict(results: list[RunResult]) -> str:
+    """Aggregate verdict: "sat" or "unsat" if any run decided, else "unknown"."""
+    outcomes = {r.result for r in results}
+    if "sat" in outcomes:
+        return "sat"
+    if "unsat" in outcomes:
+        return "unsat"
+    return "unknown"
