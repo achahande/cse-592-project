@@ -12,7 +12,7 @@ import argparse
 from pathlib import Path
 
 from niabench.config import PRESETS, preset
-from niabench.pipeline import KEEP_POLICIES, PipelineConfig, run
+from niabench.pipeline import PipelineConfig, run
 from niabench.solver import STRATEGIES, SolverConfig
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -25,8 +25,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out", type=Path, help="output folder (default: benchmarks/synth/<preset>)")
     p.add_argument("--seed", type=int, default=0, help="master random seed")
     p.add_argument("--max-attempts", type=int, help="give up after this many candidates (default 100×count)")
-    p.add_argument("--keep", choices=KEEP_POLICIES, default="unknown",
-                   help="keep only Z3-unknown formulas, or all of them")
+    p.add_argument("--solved-fraction", type=float, default=0.0,
+                   help="also keep this fraction of Z3-solved formulas (0 = unsolved only, 1 = all)")
 
     g = p.add_argument_group("generator knobs (override the preset)")
     g.add_argument("-n", "--num-vars", type=int)
@@ -69,12 +69,13 @@ def main() -> None:
         solver=SolverConfig(timeout_s=args.timeout, seeds=tuple(args.seeds), strategies=tuple(args.strategies)),
         enum_bound=args.enum_bound,
         enum_max_points=args.enum_max_points,
-        keep=args.keep,
+        solved_fraction=args.solved_fraction,
     )
     out = args.out or REPO_ROOT / "benchmarks" / "synth" / args.preset
     stats = run(out, args.count, cfg, seed=args.seed, max_attempts=args.max_attempts)
     print(f"\nkept {stats.kept}/{stats.attempts} candidates "
-          f"(duplicates {stats.duplicates}, verdicts {stats.by_verdict}) → {out}")
+          f"({stats.kept_unsolved} Z3-unsolved, {stats.kept_solved} Z3-solved; "
+          f"duplicates {stats.duplicates}, verdicts {stats.by_verdict}) → {out}")
 
 
 if __name__ == "__main__":

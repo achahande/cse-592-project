@@ -18,8 +18,6 @@ from .smtlib import to_smtlib
 from .solver import SolverConfig, run_z3, verdict
 from .storage import format_id, next_id, write_benchmark
 
-KEEP_POLICIES = ("unknown", "all")
-
 
 @dataclass(frozen=True)
 class PipelineConfig:
@@ -27,25 +25,34 @@ class PipelineConfig:
     solver: SolverConfig = field(default_factory=SolverConfig)
     enum_bound: int = 20
     enum_max_points: int = 200_000
-    keep: str = "unknown"  # "unknown": keep only formulas Z3 never decides; "all": keep everything
+    # Z3-unknown formulas are always kept; Z3-solved ones are kept with this probability
+    # (0 = only unsolved, 1 = everything).
+    solved_fraction: float = 0.0
 
     def __post_init__(self) -> None:
-        if self.keep not in KEEP_POLICIES:
-            raise ValueError(f"keep must be one of {KEEP_POLICIES}")
+        if not 0.0 <= self.solved_fraction <= 1.0:
+            raise ValueError("solved_fraction must be in [0, 1]")
 
 
 @dataclass
 class Stats:
     attempts: int = 0
-    kept: int = 0
+    kept_unsolved: int = 0
+    kept_solved: int = 0
     duplicates: int = 0
     by_verdict: dict[str, int] = field(default_factory=dict)
+
+    @property
+    def kept(self) -> int:
+        return self.kept_unsolved + self.kept_solved
 
 
 def _meta(bench_id: int, attempt_seed: str, cfg: PipelineConfig, formula, sigma, runs, enum) -> dict:
     return {
         "id": format_id(bench_id),
-        "status": "sat",  # satisfiable by construction
+        "ground_truth": "sat",  # satisfiable by construction
+        "z3_verdict": verdict(runs),
+        "z3_timeout_s": cfg.solver.timeout_s,  # per run; "unknown" only means "not within this"
         "planted_model": sigma,
         "generator": {
             "version": __version__,
@@ -83,6 +90,7 @@ def run(
     max_attempts = max_attempts if max_attempts is not None else 100 * count
     stats = Stats()
     seen: set[str] = set()
+    keep_rng = random.Random(f"{seed}-keep")
     bench_id = next_id(out_dir)
 
     while stats.kept < count and stats.attempts < max_attempts:
@@ -100,7 +108,8 @@ def run(
         runs = run_z3(smt2, cfg.solver)
         result = verdict(runs)
         stats.by_verdict[result] = stats.by_verdict.get(result, 0) + 1
-        if cfg.keep == "unknown" and result != "unknown":
+        solved = result != "unknown"
+        if solved and keep_rng.random() >= cfg.solved_fraction:
             log(f"attempt {stats.attempts}: z3 {result}, discarded")
             continue
 
@@ -109,6 +118,9 @@ def run(
         folder = write_benchmark(out_dir, bench_id, smt2, meta)
         log(f"attempt {stats.attempts}: z3 {result}, {enum.stratum} → {folder}")
         bench_id += 1
-        stats.kept += 1
+        if solved:
+            stats.kept_solved += 1
+        else:
+            stats.kept_unsolved += 1
 
     return stats

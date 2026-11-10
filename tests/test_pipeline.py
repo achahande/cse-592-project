@@ -32,7 +32,7 @@ def test_pipeline_writes_benchmark_folders(tmp_path):
     cfg = PipelineConfig(
         gen=GenConfig(num_vars=2, num_clauses=1, max_depth=2, max_degree=2),
         solver=SolverConfig(timeout_s=2, seeds=(0,)),
-        keep="all",
+        solved_fraction=1.0,
     )
     stats = run(tmp_path, count=2, cfg=cfg, seed=1, log=lambda _: None)
     assert stats.kept == 2
@@ -41,6 +41,8 @@ def test_pipeline_writes_benchmark_folders(tmp_path):
     for folder in folders:
         assert (folder / FORMULA_FILE).read_text().startswith("(set-logic QF_NIA)")
         meta = json.loads((folder / META_FILE).read_text())
-        assert meta["status"] == "sat"
+        assert meta["ground_truth"] == "sat"
+        assert meta["z3_verdict"] == meta["z3"]["verdict"]
+        assert meta["z3_timeout_s"] == 2
         assert set(meta["planted_model"]) == {"x1", "x2"}
         assert meta["z3"]["verdict"] in {"sat", "unknown"}  # never unsat: σ is planted

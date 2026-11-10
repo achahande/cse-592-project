@@ -47,7 +47,7 @@ python scripts/generate_synth.py --help             # all options
 
 - Output goes to `benchmarks/synth/<preset>/` unless `--out` is given. Ids continue from the largest existing folder number, so repeated runs append.
 - Any knob can be overridden on the command line, e.g. `-n 4 -m 2 -D 4`.
-- `--keep all` saves every candidate, not just the `unknown` ones. Use it for measuring `unknown` rates when tuning knobs.
+- By default only Z3-unsolved (`unknown`) formulas are kept. `--solved-fraction p` also keeps each Z3-solved formula with probability p. Use `1` to keep everything, which is useful for measuring `unknown` rates when tuning knobs, or a small value to get solved controls. Solved and unsolved benchmarks share the same folder, and `z3_verdict` in `meta.json` tells them apart.
 - Runs are reproducible: candidate i uses the seed `"<--seed>-<i>"`.
 - Cost: each candidate takes up to `timeout + 5` seconds, since all seed × strategy runs happen in parallel. Candidates themselves run one after another.
 
@@ -66,7 +66,9 @@ benchmarks/synth/bounded/000001/
 | Field | Contents |
 |---|---|
 | `id` | Folder id. |
-| `status` | Always `"sat"`: satisfiable by construction. |
+| `ground_truth` | Always `"sat"`: satisfiable by construction. |
+| `z3_verdict` | Z3's aggregate verdict over all runs: `sat` if any run solved it, `unknown` if none did (`unsat` would indicate a bug). |
+| `z3_timeout_s` | Per-run Z3 timeout in seconds. `unknown` only means "not solved within this budget" (each run's `reason` is usually `"timeout"`, or `"killed"` if the hard deadline fired). |
 | `planted_model` | The hidden assignment σ. **Never show this to the LLM.** |
 | `generator` | Package version, the candidate's seed and the full knob configuration. |
 | `formula` | Number of variables and clauses, maximum degree, and the clauses in infix notation (for LLM prompts). |
