@@ -9,6 +9,20 @@ Notes for anyone picking up the project. For the project overview, see [`README.
 - **The synthetic benchmark generator is implemented and tested** (the `niabench` package, see below). It generates formulas, filters them with Z3, labels them by enumeration and saves them.
 - **Open issue: the yield is low.** In a smoke test with the default knobs and a 5 s timeout, about 1 in 30–40 candidates came back `unknown`, for both presets. Tuning the knobs to raise that rate is the next step.
 
+## Immediate TODO
+
+1. **Add a real-world (non-synthetic) benchmark set from SMT-COMP.**
+   - Collect `QF_NIA` instances from recent SMT-COMP years (SMT-LIB).
+   - Measure how Z3 4.16 does on them with our runner, and record which instances the competition solvers failed on.
+   - Store them in the same folder format, e.g. `benchmarks/smtcomp/`. Note that `smtlib.from_smtlib` only parses our own fragment, so real files may need Z3's parser instead.
+2. **Generate 1000 Z3-`unknown` synthetic benchmarks for initial LLM testing,** spread over 2–10 variables (`-n 2` … `-n 10`).
+   - Include a share of Z3-solved ones as controls (`--solved-fraction`).
+   - **Cost:** at a yield of about 1 in 8 (unbounded preset, 10 s timeout), this is roughly 8000 candidates. The pipeline currently runs one candidate at a time, so this needs hours. Running candidates in parallel first would help.
+   - **Larger n:** for n ≥ 4, the enumeration box (41ⁿ points) exceeds the default limit and the stratum will be `unlabeled`. Use a smaller `--enum-bound` there.
+3. **Test LLMs on the synthetic benchmarks,** preferably 2 or more models, on both `unknown` and solved instances.
+   - Start with a simple, naive prompt: the contents of `formula.txt` plus "give integer values for the variables that satisfy every constraint", with a fixed output format such as `x1 = …`.
+   - Parse the answer, check it by substitution (`Formula.evaluate`), and record the solve rate per model and per Z3 verdict. Better prompts (e.g. factorization hints, idea 1) come after this baseline.
+
 ## Repository layout
 
 ```
