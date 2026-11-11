@@ -38,9 +38,15 @@ src/niabench/          Python package (benchmark generation)
   enumeration.py       bounded brute-force search (stratification and baseline)
   storage.py           on-disk benchmark folders
   pipeline.py          generate → filter → stratify → save
+  llm/                 LLM clients (provider-agnostic LLMResponse)
+    base.py            Message, LLMResponse, LLMError
+    env.py             .env loading (API keys)
+    openai_compat.py   stdlib client for OpenAI-compatible /chat/completions, with retries
+    deepseek.py        call_deepseek(), deepseek_client()
 scripts/
   generate_synth.py    command-line entry point for generation
   render_readable.py   (re)write formula.txt for existing benchmarks
+  ask_llm.py           send a prompt (or a file) to an LLM and print the reply
 tests/                 pytest suite
 benchmarks/synth/      generated benchmarks: bounded/ and unbounded/
 ```
@@ -53,6 +59,35 @@ source .venv/bin/activate
 pip install -e ".[dev]"     # installs niabench, z3-solver 4.16.0.0 and pytest
 pytest                      # runs the test suite (should all pass)
 ```
+
+## Calling LLMs
+
+API keys go in `.env` at the repo root. It's git-ignored and must never be committed.
+
+```sh
+DEEPSEEK_API_KEY=sk-...
+```
+
+```sh
+python scripts/ask_llm.py "What is 13 * 29?"
+python scripts/ask_llm.py --file benchmarks/synth/unbounded/000002-unknown/formula.txt \
+    --system "Find integer values satisfying every constraint. Answer as 'x1 = ...' lines."
+python scripts/ask_llm.py --model deepseek-v4-pro --json "Hello"   # full response incl. usage
+```
+
+From Python:
+
+```python
+from niabench.llm import call_deepseek, deepseek_client
+call_deepseek("prompt", system="...", temperature=0.0).text   # one-off call
+client = deepseek_client("deepseek-flash")                     # reuse for many calls
+client.complete(messages, max_tokens=4000)                     # -> LLMResponse
+```
+
+- **Models:** `deepseek-flash` (default) and `deepseek-v4-pro`.
+- **Response:** an `LLMResponse` with `text`, the `reasoning` trace when the model returns one, `usage` (token counts) and `latency_s`. Record latency, because LLM time counts in our results.
+- **Hidden reasoning tokens:** `deepseek-flash` reasons before it answers, and those tokens count against `max_tokens`. In a test, 18 of 20 output tokens were reasoning. Don't set `max_tokens` low, or the answer gets cut off.
+- **Adding a provider:** write a module like `deepseek.py`. An OpenAI-compatible API needs only a base URL and a key name. Then register it in `PROVIDERS` in `scripts/ask_llm.py`.
 
 ## Generating benchmarks
 
