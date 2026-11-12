@@ -1,0 +1,146 @@
+{
+  "id": "000033",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "math-solved-cubes",
+    "description": "sums of three cubes (status sat) that some competition solver solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/STC_0351.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 623,
+    "sha256": "1a48db4a9b9b3074a55ab8bfabb02981139673a1ab0ec436d061f5aabf1c5a92",
+    "smtlib_status": "sat",
+    "asserts": 1
+  },
+  "competition": {
+    "tier": "solved-sat",
+    "attempts": 19,
+    "solves": 17,
+    "best_solve_s": 0.02,
+    "runs": [
+      {
+        "year": 2022,
+        "solver": "MathSAT-5.6.8_default",
+        "result": "unknown",
+        "wallclock_s": 1200.01
+      },
+      {
+        "year": 2022,
+        "solver": "Par4-wrapped-sq_default",
+        "result": "sat",
+        "wallclock_s": 0.0307851
+      },
+      {
+        "year": 2022,
+        "solver": "Yices 2.6.2 for SMTCOMP 2021_default",
+        "result": "sat",
+        "wallclock_s": 0.0233431
+      },
+      {
+        "year": 2022,
+        "solver": "cvc5-default-2022-07-02-b15e116-wrapped_sq",
+        "result": "sat",
+        "wallclock_s": 520.115
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0701_default",
+        "result": "sat",
+        "wallclock_s": 0.0284261
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0721_default",
+        "result": "sat",
+        "wallclock_s": 0.0288949
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0629_default",
+        "result": "sat",
+        "wallclock_s": 203.081
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0715_default",
+        "result": "sat",
+        "wallclock_s": 203.164
+      },
+      {
+        "year": 2022,
+        "solver": "z3-4.8.17_default",
+        "result": "sat",
+        "wallclock_s": 15.9942
+      },
+      {
+        "year": 2023,
+        "solver": "Yices 2 for SMTCOMP 2023_default",
+        "result": "sat",
+        "wallclock_s": 0.0196529
+      },
+      {
+        "year": 2023,
+        "solver": "Z3++_sq_0526_default",
+        "result": "sat",
+        "wallclock_s": 203.17
+      },
+      {
+        "year": 2023,
+        "solver": "cvc5-default-2023-05-16-ea045f305_sq",
+        "result": "sat",
+        "wallclock_s": 498.525
+      },
+      {
+        "year": 2023,
+        "solver": "yices-ismt-sq-0526_default",
+        "result": "sat",
+        "wallclock_s": 0.028065
+      },
+      {
+        "year": 2023,
+        "solver": "z3++0715_default",
+        "result": "sat",
+        "wallclock_s": 203.038
+      },
+      {
+        "year": 2023,
+        "solver": "z3alpha_default",
+        "result": "sat",
+        "wallclock_s": 2.38445
+      },
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.39249853999353945
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 0.2219932829029858
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 5.041250132024288
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 425.61872042086907
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 3,
+    "num_clauses": 1,
+    "max_degree": 3
+  }
+}

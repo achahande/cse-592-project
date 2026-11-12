@@ -1,0 +1,98 @@
+{
+  "id": "000051",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "math-solved-cubes",
+    "description": "sums of three cubes (status sat) that some competition solver solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/STC_0512.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 623,
+    "sha256": "b456618a84779219bbf18489e31edecd67e5082d822a20f1293b7051a4658dfa",
+    "smtlib_status": "sat",
+    "asserts": 1
+  },
+  "competition": {
+    "tier": "solved-sat",
+    "attempts": 11,
+    "solves": 9,
+    "best_solve_s": 0.219,
+    "runs": [
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.39283147803507745
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 0.21908359904773533
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 0.7623718930408359
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 0.532001888146624
+      },
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.4304200899787247
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 0.2538744348566979
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 0.36322397203184664
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "sat",
+        "wallclock_s": 0.5536811670172028
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 0.39874543296173215
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "sat",
+        "wallclock_s": 0.32572427799459547
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "sat",
+        "wallclock_s": 0.5839511820231564
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 3,
+    "num_clauses": 1,
+    "max_degree": 3
+  }
+}

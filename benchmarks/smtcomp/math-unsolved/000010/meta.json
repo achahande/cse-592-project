@@ -1,0 +1,74 @@
+{
+  "id": "000010",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "math-unsolved",
+    "description": "MathProblems with status sat that no competition solver ever solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/MS_08.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 70779,
+    "sha256": "c595a05764e3421ca202d60e4627bb30d1e6d658d4a2bce083bebcfce71cff0c",
+    "smtlib_status": "sat",
+    "asserts": 2098
+  },
+  "competition": {
+    "tier": "unsolved-sat",
+    "attempts": 7,
+    "solves": 0,
+    "best_solve_s": null,
+    "runs": [
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.87335264403373
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.4556600009091
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "timeout",
+        "wallclock_s": 1201.4937246590853
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "timeout",
+        "wallclock_s": 1201.2808004049584
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "timeout",
+        "wallclock_s": 1201.774038744974
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "timeout",
+        "wallclock_s": 1201.3070199240465
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "timeout",
+        "wallclock_s": 1201.3721790629788
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 65,
+    "num_clauses": 2098,
+    "max_degree": 2
+  }
+}

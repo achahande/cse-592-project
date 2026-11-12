@@ -1,0 +1,56 @@
+{
+  "id": "000133",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "math-unsolved",
+    "description": "MathProblems with status sat that no competition solver ever solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/TA_13.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 10511,
+    "sha256": "ff0ecb4d66dbf762bf9a82f561976826e9964408654dd14ffa3d4964cee3ed58",
+    "smtlib_status": "sat",
+    "asserts": 351
+  },
+  "competition": {
+    "tier": "unsolved-sat",
+    "attempts": 4,
+    "solves": 0,
+    "best_solve_s": null,
+    "runs": [
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.572547051939182
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.2135861578863
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "timeout",
+        "wallclock_s": 1201.7153242579661
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "timeout",
+        "wallclock_s": 1201.7162533549126
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 27,
+    "num_clauses": 351,
+    "max_degree": 3
+  }
+}

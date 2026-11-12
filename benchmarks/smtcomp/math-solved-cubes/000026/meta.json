@@ -1,0 +1,200 @@
+{
+  "id": "000026",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "math-solved-cubes",
+    "description": "sums of three cubes (status sat) that some competition solver solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/STC_0289.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 623,
+    "sha256": "2eb65ca296187160e19e753ef287e89bf6ae922ab97b0131bf891283db8eacda",
+    "smtlib_status": "sat",
+    "asserts": 1
+  },
+  "competition": {
+    "tier": "solved-sat",
+    "attempts": 28,
+    "solves": 15,
+    "best_solve_s": 0.341,
+    "runs": [
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.390469794976525
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.2146395859309
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 19.394359407946467
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 34.24379231012426
+      },
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.4045515868347138
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 8.173143128165975
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 30.4601884779986
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "timeout",
+        "wallclock_s": 1201.3172952670138
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 434.05131002003327
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "timeout",
+        "wallclock_s": 1201.3254487890517
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "timeout",
+        "wallclock_s": 1201.336525397026
+      },
+      {
+        "year": 2026,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.4514155369979562
+      },
+      {
+        "year": 2026,
+        "solver": "Xolver",
+        "result": "sat",
+        "wallclock_s": 0.3413406719919294
+      },
+      {
+        "year": 2026,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.002696878044
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-GEX",
+        "result": "sat",
+        "wallclock_s": 131.69687690516002
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-GEX-base",
+        "result": "timeout",
+        "wallclock_s": 1201.00256997603
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-Z3++",
+        "result": "sat",
+        "wallclock_s": 158.5331611179863
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-Z3++-base",
+        "result": "sat",
+        "wallclock_s": 60.876861229073256
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-alpha2",
+        "result": "sat",
+        "wallclock_s": 19.905240978114307
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-alpha2-base",
+        "result": "timeout",
+        "wallclock_s": 1201.0031138929771
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-alpha2-debug",
+        "result": "sat",
+        "wallclock_s": 21.167355775018223
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-siri",
+        "result": "sat",
+        "wallclock_s": 16.62775853415951
+      },
+      {
+        "year": 2026,
+        "solver": "Z3-siri-base",
+        "result": "timeout",
+        "wallclock_s": 1201.0029294550186
+      },
+      {
+        "year": 2026,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 1.819826627150178
+      },
+      {
+        "year": 2026,
+        "solver": "cvc5-cvc5-xyz",
+        "result": "sat",
+        "wallclock_s": 2.677487071006908
+      },
+      {
+        "year": 2026,
+        "solver": "cvc5-cvc5-xyz-base",
+        "result": "sat",
+        "wallclock_s": 2.7367372830049135
+      },
+      {
+        "year": 2026,
+        "solver": "z3-BooledASS",
+        "result": "timeout",
+        "wallclock_s": 1201.002616793994
+      },
+      {
+        "year": 2026,
+        "solver": "z3-BooledASS-base",
+        "result": "timeout",
+        "wallclock_s": 1201.0024295870098
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 3,
+    "num_clauses": 1,
+    "max_degree": 3
+  }
+}
