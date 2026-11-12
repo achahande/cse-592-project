@@ -10,7 +10,8 @@ requires-python = ">=3.10"
 dependencies = ["z3-solver==4.16.0.0"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+smtcomp = ["zstandard"]
+dev = ["pytest", "zstandard"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
