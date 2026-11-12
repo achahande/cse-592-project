@@ -91,3 +91,18 @@ def test_recheck_updates_verdict_and_tag(tmp_path):
     old, new, target = recheck(tagged)
     assert (old, new, target.name) == ("unknown", "sat", folder.name)
     assert json.loads((target / META_FILE).read_text())["z3_verdict"] == "sat"
+
+
+def test_recheck_never_checked_benchmark(tmp_path):
+    import pytest
+
+    from niabench.pipeline import recheck
+    from niabench.storage import write_benchmark
+
+    folder = write_benchmark(tmp_path, 1, EASY_SMT2, None, {"id": "000001", "ground_truth": "sat"})
+    with pytest.raises(ValueError):
+        recheck(folder)
+    old, new, target = recheck(folder, SolverConfig(timeout_s=5, seeds=(0,)))
+    assert (old, new, target) == (None, "sat", folder)
+    meta = json.loads((folder / META_FILE).read_text(encoding="utf-8"))
+    assert meta["z3_verdict"] == "sat" and len(meta["z3"]["runs"]) == 2

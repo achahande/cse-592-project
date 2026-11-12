@@ -139,21 +139,25 @@ def solver_config_from_meta(meta: dict) -> SolverConfig:
     )
 
 
-def recheck(folder: Path, solver: SolverConfig | None = None) -> tuple[str, str, Path]:
-    """Re-run Z3 on an existing benchmark; update meta.json and the -unknown folder tag.
+def recheck(folder: Path, solver: SolverConfig | None = None) -> tuple[str | None, str, Path]:
+    """Run Z3 on an existing benchmark; update meta.json and the -unknown folder tag.
 
-    Uses the benchmark's original solver settings unless `solver` is given.
-    Returns (old verdict, new verdict, folder path after any rename).
+    Uses the benchmark's original solver settings unless `solver` is given; a benchmark
+    never checked before (e.g. an imported SMT-LIB instance) needs `solver`.
+    Returns (old verdict or None if never checked, new verdict, folder path after any rename).
     """
     smt2, meta = read_benchmark(folder)
-    solver = solver or solver_config_from_meta(meta)
+    if solver is None:
+        if "z3" not in meta:
+            raise ValueError(f"{folder} was never checked with Z3; pass the solver settings")
+        solver = solver_config_from_meta(meta)
     runs = run_z3(smt2, solver)
-    old, new = meta["z3_verdict"], verdict(runs)
+    old, new = meta.get("z3_verdict"), verdict(runs)
     meta["z3_verdict"] = new
     meta["z3_timeout_s"] = solver.timeout_s
-    meta["z3"].update(version=z3.get_version_string(), timeout_s=solver.timeout_s, verdict=new,
-                      runs=[r.to_dict() for r in runs])
-    (folder / META_FILE).write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+    meta.setdefault("z3", {}).update(version=z3.get_version_string(), timeout_s=solver.timeout_s, verdict=new,
+                                     runs=[r.to_dict() for r in runs])
+    (folder / META_FILE).write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     target = folder.with_name(folder_name(parse_id(folder.name), UNKNOWN_TAG if new == "unknown" else None))
     if target != folder:
