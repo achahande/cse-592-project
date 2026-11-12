@@ -1,0 +1,129 @@
+{
+  "id": "000052",
+  "ground_truth": "sat",
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "planted_model": {
+    "x1": 2751,
+    "x2": -15802,
+    "x3": -66980630,
+    "x4": 46
+  },
+  "generator": {
+    "version": "0.1.0",
+    "seed": "204-51",
+    "config": {
+      "num_vars": 4,
+      "num_clauses": 3,
+      "max_clause_width": 1,
+      "max_depth": 3,
+      "max_degree": 3,
+      "magnitude_exp": 8.0,
+      "value_bound": null,
+      "min_degree": 2,
+      "eq_fraction": 0.8,
+      "negation_prob": 0.2,
+      "const_max": 10,
+      "leaf_var_prob": 0.7,
+      "stop_prob": 0.3,
+      "op_weights": [
+        [
+          "*",
+          3.0
+        ],
+        [
+          "+",
+          2.0
+        ],
+        [
+          "-",
+          2.0
+        ],
+        [
+          "scale",
+          1.0
+        ],
+        [
+          "div",
+          0.5
+        ],
+        [
+          "mod",
+          0.5
+        ]
+      ]
+    }
+  },
+  "formula": {
+    "num_vars": 4,
+    "num_clauses": 3,
+    "max_degree": 3,
+    "readable": [
+      "(-3 - x1 - x3)*(x3 - x4 - x1*x3) = 12337105905909187704",
+      "x1*x4 - x2*x3 + div(x2, -8) + (-7*x3) = -1057958922328",
+      "(x4^2 + x3)*x1 = -184257892014"
+    ]
+  },
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.006020542001352,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.00614258297719,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.00207816704642,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.005488457973115,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.003519665915519,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.229091874905862,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  },
+  "enumeration": {
+    "bound": 20,
+    "points_checked": 0,
+    "complete": false,
+    "solution": null,
+    "stratum": "unlabeled"
+  }
+}

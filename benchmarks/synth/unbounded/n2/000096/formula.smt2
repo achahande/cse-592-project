@@ -1,0 +1,8 @@
+(set-logic QF_NIA)
+(set-info :status sat)
+(declare-const x1 Int)
+(declare-const x2 Int)
+(assert (distinct (div (* 7 (+ x2 x2)) (- 9)) (- x1 8)))
+(assert (= (* x1 (+ (* 2 x2) x2)) (- 43784328)))
+(assert (not (= (- (- (- 2) x2) (- (- x1 x1) (* x2 x2))) 19567356)))
+(check-sat)

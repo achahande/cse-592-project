@@ -1,0 +1,7 @@
+# Benchmark 000009
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. x1*(x2 + 8) - x2 = -2092722013
+2. 7*(x1 + 2)*x1 = 2239491931916568
+3. (x1 + x1)*2*(x2 - x1) <= (x2 + 2 - 5*x1)*x2

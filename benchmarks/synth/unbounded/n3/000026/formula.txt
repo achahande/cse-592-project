@@ -1,0 +1,7 @@
+# Benchmark 000026
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. -10*x1*(4 - x1) = 2921845726770
+2. -3*x1*x3 + x1 - x3 = 929734533
+3. (x2 + 8)*x1*x3 - 10 = -3275256575322595

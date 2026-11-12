@@ -4,6 +4,35 @@ A running record of experiments, newest first. Each entry gives enough detail to
 
 ---
 
+## 2026-11-11 · Z3 on 800 synthetic benchmarks (n = 2–5)
+
+**Setup:** 100 benchmarks for each preset (bounded, unbounded) and each number of variables n ∈ {2, 3, 4, 5}. All other knobs are at their defaults: m = 3 clauses, k = 1, d = 3, D = 3. Z3 4.16.0, 10 s per run, seeds 0–2 × {`default`, `qfnia`}. Every instance is kept (`--solved-fraction 1`). Seeds are 102–105 (bounded) and 202–205 (unbounded). Stored in `benchmarks/synth/<preset>/n<k>/`. Configurations ran one at a time on a 10-core Mac. Total wall time was about 18 min.
+
+| Preset | n | Z3 `unknown` | Seed-sensitive `sat`¹ | Enumeration-easy / hard² | Wall time |
+|---|---|---|---|---|---|
+| bounded | 2 | 0 | 1 | 28 / 72 | 32 s |
+| bounded | 3 | 1 | 2 | 21 / 79 | 71 s |
+| bounded | 4 | 2 | 3 | — | 101 s |
+| bounded | 5 | 0 | 7 | — | 107 s |
+| unbounded | 2 | 1 | 3 | 9 / 91 | 64 s |
+| unbounded | 3 | 8 | 7 | 11 / 89 | 210 s |
+| unbounded | 4 | 11 | 12 | — | 269 s |
+| unbounded | 5 | 7 | 10 | — | 223 s |
+| **total** | | **30 / 800** | **45** | | **~18 min** |
+
+¹ Z3 found `sat` with at least one run but not all, so the result depends on the seed or strategy.
+² Search over |xᵢ| ≤ 20. For n ≥ 4 the box is too large and the instances are `unlabeled`.
+
+No run crashed (no `error` verdicts). No `unsat` verdicts, as expected for planted instances.
+
+**Observations**
+
+- **Larger planted values are much harder for Z3:** 27 of the 30 `unknown`s are unbounded.
+- **Hardness doesn't simply grow with n.** For unbounded, it peaks at n = 4 (11%) and drops at n = 5 (7%), and bounded n = 5 has none. A likely cause: m = 3 clauses stays fixed while n grows, so formulas with more variables are under-constrained and have many solutions. Scaling m with n (e.g. m ≈ n) is the obvious next knob to try.
+- **Most "hard" instances are only hard for some seeds.** 45 instances are seed-sensitive `sat`, more than the 30 `unknown`s.
+
+---
+
 ## 2026-11-11 · First end-to-end LLM test (single run)
 
 **Setup**

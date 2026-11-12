@@ -1,0 +1,7 @@
+# Benchmark 000047
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. not (x2^2 + 4 + x2 = 2363911)
+2. not ((x1^2 - 2)*x2 = 3079)
+3. not (98*x2 = (1 - x1)*(x1 - x2) - x2^2)

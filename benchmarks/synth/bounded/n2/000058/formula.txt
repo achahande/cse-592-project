@@ -1,0 +1,7 @@
+# Benchmark 000058
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. (x1 + x1)*(x2 + x1)*x1 = -745451994
+2. (x2 + x2 + 70)*(x1 - 5*x2) = -57798
+3. 81*x1*(x1 + 3) = 41931918

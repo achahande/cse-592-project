@@ -1,0 +1,8 @@
+# Benchmark 000007
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+# div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+1. (x2 + x1 - mod(x1, -3))*x2 = 62748
+2. 5*x1^2 = 20
+3. (mod(x2, 2) - (x1 + x2))*(x1 - (-1 - x2)) = -63000

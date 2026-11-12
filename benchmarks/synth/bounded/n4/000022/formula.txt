@@ -1,0 +1,7 @@
+# Benchmark 000022
+# Variables: x1, x2, x3, x4 (integers)
+# Every numbered constraint must hold.
+
+1. (x4 + 1)*(-3*x4) + x1 != 2*(x3 + 1)
+2. not (x2 - (x3 + 8)*x2 = -14396)
+3. 9*(x3 + x1)*(x2 - x4) = 1208700

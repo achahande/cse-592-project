@@ -1,0 +1,7 @@
+# Benchmark 000039
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. -24*x1*x2^2 = -2592551035200
+2. 6*x1*x2*(x1 + 7) = -187429573800
+3. x2^2 = 51984100

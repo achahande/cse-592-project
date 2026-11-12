@@ -1,0 +1,7 @@
+# Benchmark 000036
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. 5*x2^2 = 245
+2. -162*x1*x2 = -4795686
+3. x1*x2 - 4 - x2 = 29606

@@ -1,0 +1,7 @@
+# Benchmark 000044
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. -18*x1*x2 = 6534055692
+2. 12*x1*x2 + x2 - x2 + 9*x1 = -4358134065
+3. -20*(x1 - 7 + (-7*x2)) != (x1 + x2 - (x1 - x2))*x1

@@ -1,0 +1,7 @@
+# Benchmark 000071
+# Variables: x1, x2, x3, x4, x5 (integers)
+# Every numbered constraint must hold.
+
+1. -7*x2*x4 = -114017319038
+2. 40*x5^2 = 160
+3. x2*(x4 - 2)*(x1 - x4) = 14811551890766272

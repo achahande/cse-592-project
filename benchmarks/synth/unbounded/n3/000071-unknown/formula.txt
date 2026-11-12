@@ -1,0 +1,8 @@
+# Benchmark 000071
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+# div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+1. (6*x3 - (x1 + x2))*(-3 - x2 - x2) = -276268222605555
+2. (-6 - div(x2, -6))*(-3*x3^2) = -13742485531546404600
+3. mod(-3*x1, 2)*(mod(x2, 10) + 8) != x1*x3 - (x1 + x1) + x1

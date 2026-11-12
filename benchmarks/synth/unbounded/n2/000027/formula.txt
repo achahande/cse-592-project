@@ -1,0 +1,7 @@
+# Benchmark 000027
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. 6*(x1*x2 + x1^2) = 43344
+2. x1^2 + x1 - 8 - 6 = 6958
+3. (x2 + x2 - x1)*(x1*x2 - (-8*x2)) = 12160

@@ -1,0 +1,7 @@
+# Benchmark 000091
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. not (-2*(x3 + x2)*x1 = 248650826)
+2. 35*x1^2*x2 != x1 + 8 - x2
+3. x3*(x3 - x1) - 36*x2*x3 = 966232455423324

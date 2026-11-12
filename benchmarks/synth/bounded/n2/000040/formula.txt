@@ -1,0 +1,7 @@
+# Benchmark 000040
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. (x1 + x1)*x2 - (x2 - x1 - (x1 + x1)) = 11085
+2. x1 - x1^2 + 8 = -168502
+3. not (-6*(x1 + 0 - x1) = x2 + 4*x1 - (x2 + 9))

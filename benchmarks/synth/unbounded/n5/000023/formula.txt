@@ -1,0 +1,7 @@
+# Benchmark 000023
+# Variables: x1, x2, x3, x4, x5 (integers)
+# Every numbered constraint must hold.
+
+1. 7*x1*(-7*(x2 + x3)) = -3554526150
+2. not (x3^2 - (x1 + x1) = 16)
+3. 10*x1 - x1*x3 + x3 + x2 - (-3*x1) = 14508365

@@ -1,0 +1,7 @@
+# Benchmark 000095
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. (0 - x2)*x1 + (x1 + 4)*(x1 - x1) = 4302
+2. x1*x3 = -642
+3. -360*x1*x2 = 1548720

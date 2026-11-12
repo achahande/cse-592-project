@@ -1,0 +1,7 @@
+# Benchmark 000001
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. (-4*x1 - (x1 + 7))*9*x2*x3 = 456192
+2. -40*x3^2 = -360
+3. -40*x3 + -7*x3 - x3^2 = -150

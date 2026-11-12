@@ -1,0 +1,7 @@
+# Benchmark 000046
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. x2 - (-2*x1) - (x2^2 - 40) = -616866509944
+2. -8*x1^3 + x1 + 4 = -6729858124
+3. (x2 - x2)*(x1 + x2) - x2 = -785409

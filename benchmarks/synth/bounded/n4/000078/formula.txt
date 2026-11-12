@@ -1,0 +1,7 @@
+# Benchmark 000078
+# Variables: x1, x2, x3, x4 (integers)
+# Every numbered constraint must hold.
+
+1. not (36*x2*x3 = -368)
+2. x3 - x4 < x2 + (x1 - 8)*(x3 + x1)
+3. not (x2*(x1*x3 + x3) = -1805)

@@ -1,0 +1,7 @@
+# Benchmark 000079
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. 6*x1^2 - 24*x1 = -18
+2. -18 - 4*x1 + 8 <= x2 + x1 - (x2 - 1) - 2
+3. not (x1*(x2 + x1) + x1 = 9)

@@ -1,0 +1,7 @@
+# Benchmark 000005
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. 7*x1*(x1 + x2) = 2695
+2. (-8 - x2)*x2 + (-18*x2) = -1200
+3. not ((-9*x2 - 1)*6*(10 - x1) = 1304)

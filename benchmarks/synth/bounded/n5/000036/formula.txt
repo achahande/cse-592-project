@@ -1,0 +1,7 @@
+# Benchmark 000036
+# Variables: x1, x2, x3, x4, x5 (integers)
+# Every numbered constraint must hold.
+
+1. -6*x5*(x3 + 10)*x2 = 22848
+2. not (x3 - x3^2*(x4 + x5) = -11581)
+3. not ((x1 + x4)*8*x4 + x3 + x1 - (x3 - 5) = 1807)

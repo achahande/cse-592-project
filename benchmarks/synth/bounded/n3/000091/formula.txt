@@ -1,0 +1,7 @@
+# Benchmark 000091
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. (1 - x1)*x1^2 - 7 = 9042169
+2. (x1 + x2*x3)*(x1 + x1 - 4) = 4984980
+3. not (x3^2 - x1*x3 = (x1 - x3 + 1)*(x1^2 - x1*x3))

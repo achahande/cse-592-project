@@ -1,0 +1,7 @@
+# Benchmark 000048
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. x2 + (x1 - x2)*(x2 - x2) = -143
+2. not (x2 - 8 <= 48*x2)
+3. 3*x2^2 = 61347

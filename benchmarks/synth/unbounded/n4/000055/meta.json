@@ -1,0 +1,159 @@
+{
+  "id": "000055",
+  "ground_truth": "sat",
+  "z3_verdict": "sat",
+  "z3_timeout_s": 10.0,
+  "planted_model": {
+    "x1": 83,
+    "x2": 541,
+    "x3": 10,
+    "x4": -75
+  },
+  "generator": {
+    "version": "0.1.0",
+    "seed": "204-54",
+    "config": {
+      "num_vars": 4,
+      "num_clauses": 3,
+      "max_clause_width": 1,
+      "max_depth": 3,
+      "max_degree": 3,
+      "magnitude_exp": 8.0,
+      "value_bound": null,
+      "min_degree": 2,
+      "eq_fraction": 0.8,
+      "negation_prob": 0.2,
+      "const_max": 10,
+      "leaf_var_prob": 0.7,
+      "stop_prob": 0.3,
+      "op_weights": [
+        [
+          "*",
+          3.0
+        ],
+        [
+          "+",
+          2.0
+        ],
+        [
+          "-",
+          2.0
+        ],
+        [
+          "scale",
+          1.0
+        ],
+        [
+          "div",
+          0.5
+        ],
+        [
+          "mod",
+          0.5
+        ]
+      ]
+    }
+  },
+  "formula": {
+    "num_vars": 4,
+    "num_clauses": 3,
+    "max_degree": 2,
+    "readable": [
+      "x2*x3 = 5410",
+      "(x4 + 6*x4)*(x3 - x4) = -44625",
+      "-1*div(x1, -9)*x3 = 90"
+    ]
+  },
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "sat",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "sat",
+        "time_s": 0.0025207920698449016,
+        "reason": null,
+        "model": {
+          "x4": -75,
+          "x3": 10,
+          "x2": 541,
+          "x1": 81
+        }
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "sat",
+        "time_s": 0.002773707965388894,
+        "reason": null,
+        "model": {
+          "x4": 75,
+          "x3": -10,
+          "x2": -541,
+          "x1": -81
+        }
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "sat",
+        "time_s": 0.0030129170045256615,
+        "reason": null,
+        "model": {
+          "x4": 75,
+          "x3": -10,
+          "x2": -541,
+          "x1": -81
+        }
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "sat",
+        "time_s": 0.0026717919390648603,
+        "reason": null,
+        "model": {
+          "x4": -75,
+          "x3": 10,
+          "x2": 541,
+          "x1": 81
+        }
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "sat",
+        "time_s": 0.002633958007209003,
+        "reason": null,
+        "model": {
+          "x4": 75,
+          "x3": -10,
+          "x2": -541,
+          "x1": -81
+        }
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "sat",
+        "time_s": 0.002590667107142508,
+        "reason": null,
+        "model": {
+          "x4": 75,
+          "x3": -10,
+          "x2": -541,
+          "x1": -81
+        }
+      }
+    ]
+  },
+  "enumeration": {
+    "bound": 20,
+    "points_checked": 0,
+    "complete": false,
+    "solution": null,
+    "stratum": "unlabeled"
+  }
+}

@@ -1,0 +1,8 @@
+# Benchmark 000008
+# Variables: x1, x2, x3, x4, x5 (integers)
+# Every numbered constraint must hold.
+# div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+1. x5 + 15 - (5*x3 - x2*x4) = -65292187402895
+2. not (x2 + mod(x4, 4) + x1*x3 = 743384156)
+3. 2*(x5 - x1)*x4 = 185298396552

@@ -1,0 +1,7 @@
+# Benchmark 000065
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. (x2 + x1)*(-5 - x1) + 3 != x1*x2 - (x1^2 - x1)
+2. 10*(-1 - x1^2) = -12014542450
+3. (0 - (-3*x1))*x2 = 1193239350

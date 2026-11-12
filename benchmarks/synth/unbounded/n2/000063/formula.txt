@@ -1,0 +1,7 @@
+# Benchmark 000063
+# Variables: x1, x2 (integers)
+# Every numbered constraint must hold.
+
+1. (x1 - 7*x1)*(x1 - (x2 + x1)) = 198173377519104
+2. x1 - x2 < 7*x2*(x2 + x2)
+3. 30*x1*x2 = 990866887595520

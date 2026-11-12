@@ -1,0 +1,7 @@
+# Benchmark 000044
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. not ((x1 - 8 + 30)*42*x1 = 3653888702270010)
+2. 9*x1^2*x3 = 6263794429565472
+3. 6*x1*x3 - 6 = 447706842

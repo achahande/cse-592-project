@@ -1,0 +1,8 @@
+(set-logic QF_NIA)
+(set-info :status sat)
+(declare-const x1 Int)
+(declare-const x2 Int)
+(assert (= (* x2 (* (- 60) x1)) (- 770870100)))
+(assert (= (mod (* (* x1 x1) (* 9 x2)) (- 3)) 0))
+(assert (< (- x2 x1) (* (- 4) (mod (* (- 6) x2) (- 5)))))
+(check-sat)

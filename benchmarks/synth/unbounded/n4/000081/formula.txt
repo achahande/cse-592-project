@@ -1,0 +1,8 @@
+# Benchmark 000081
+# Variables: x1, x2, x3, x4 (integers)
+# Every numbered constraint must hold.
+# div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+1. div(x1*x4*(x3 + x3), -3) = 38649098937974
+2. 40*(-9*x4 - x3*x4) = -28290802898600
+3. x1*x3 - (x3 - x1) + -9 - x3^2 = -539793891
