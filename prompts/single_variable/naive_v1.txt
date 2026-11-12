@@ -1,0 +1,17 @@
+### system
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+### user
+Below is a system of constraints over the integer variables {{variables}}. An automated solver cannot solve it on its own. Help it by guessing the value of ONE variable in a solution: choose the variable you are most confident about, or the one whose value would simplify the system most once fixed. The solver will then try to find the remaining values.
+
+{{constraints}}
+
+{{notes}}
+
+Values may be large and may be negative.
+
+You may reason first. End your reply with your final answer: exactly one line of the form
+
+x<i> = <integer>
+
+where x<i> is one of {{variables}}. Use a plain integer (no expressions, commas or units) and write nothing after this line.

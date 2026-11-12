@@ -72,7 +72,7 @@
         "strategy": "default",
         "seed": 0,
         "result": "sat",
-        "time_s": 0.0023199589923024178,
+        "time_s": 0.00225108303129673,
         "reason": null,
         "model": {
           "x3": -329287,
@@ -84,7 +84,7 @@
         "strategy": "default",
         "seed": 1,
         "result": "sat",
-        "time_s": 0.007472582976333797,
+        "time_s": 0.005652207997627556,
         "reason": null,
         "model": {
           "x3": -987861,
@@ -95,24 +95,32 @@
       {
         "strategy": "default",
         "seed": 2,
-        "result": "error",
-        "time_s": null,
-        "reason": "AttributeError(\"'FuncInterp' object has no attribute 'as_long'\")",
-        "model": null
+        "result": "sat",
+        "time_s": 0.02886512503027916,
+        "reason": null,
+        "model": {
+          "x2": 277837,
+          "x1": 555672,
+          "x3": -1
+        }
       },
       {
         "strategy": "qfnia",
         "seed": 0,
-        "result": "error",
-        "time_s": null,
-        "reason": "AttributeError(\"'FuncInterp' object has no attribute 'as_long'\")",
-        "model": null
+        "result": "sat",
+        "time_s": 0.23230579192750156,
+        "reason": null,
+        "model": {
+          "x2": 277837,
+          "x1": 555672,
+          "x3": -1
+        }
       },
       {
         "strategy": "qfnia",
         "seed": 1,
         "result": "sat",
-        "time_s": 0.5069356670137495,
+        "time_s": 0.3999739589635283,
         "reason": null,
         "model": {
           "x3": -7210,
@@ -124,7 +132,7 @@
         "strategy": "qfnia",
         "seed": 2,
         "result": "sat",
-        "time_s": 0.08528295799624175,
+        "time_s": 0.06679391604848206,
         "reason": null,
         "model": {
           "x3": -974,

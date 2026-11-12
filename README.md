@@ -44,6 +44,12 @@ Z3 returns `unknown` after 60 s. But 377 = 13 × 29, so the two factors must be 
 4. **Evaluation.** Use a held-out split of the synthetic set, plus real SMT-LIB `QF_NIA` benchmarks on which Z3 returns `unknown`. Metrics are *solve rate* (RQ1) and *assist rate* (RQ2), reported per stratum. Refuted guesses are reported separately.
 5. **Baselines.** Bounded enumeration, Z3 with a longer timeout and other tactics, and a pre-trained LLM prompted zero-shot and few-shot.
 
+## Results so far
+
+See [`RESULTS.md`](RESULTS.md) for the full log.
+
+- **First end-to-end test (one run):** with a naive prompt, `deepseek-flash` found a correct model for a 3-variable, degree-3 benchmark, x1 = 90, x2 = 210, x3 = −3, where brute-force search up to |xᵢ| ≤ 20 finds nothing. It took 312 s. Z3 solves the same benchmark in about 2 s with one of its three random seeds and times out with the other two, so this isn't yet a case of the LLM beating Z3.
+
 ## Setup
 
 - Z3 version **4.16.0** (Python bindings: `z3-solver==4.16.0.0`)

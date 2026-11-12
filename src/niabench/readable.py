@@ -90,6 +90,18 @@ def _uses_division(t: Term) -> bool:
     return isinstance(t, BinOp) and (t.op in ("div", "mod") or _uses_division(t.left) or _uses_division(t.right))
 
 
+DIVISION_NOTE = "div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c)."
+
+
+def uses_division(formula: Formula) -> bool:
+    return any(_uses_division(t) for c in formula.clauses for lit in c.literals for t in (lit.atom.lhs, lit.atom.rhs))
+
+
+def render_constraints(formula: Formula) -> str:
+    """The clauses as numbered lines: "1. ...", "2. ..."."""
+    return "\n".join(f"{i}. {render_clause(c)}" for i, c in enumerate(formula.clauses, start=1))
+
+
 def render_document(formula: Formula, title: str | None = None) -> str:
     """A self-contained text version of the formula: header comments plus numbered constraints."""
     lines = []
@@ -97,8 +109,7 @@ def render_document(formula: Formula, title: str | None = None) -> str:
         lines.append(f"# {title}")
     lines.append(f"# Variables: {', '.join(formula.variables)} (integers)")
     lines.append("# Every numbered constraint must hold.")
-    if any(_uses_division(t) for c in formula.clauses for lit in c.literals for t in (lit.atom.lhs, lit.atom.rhs)):
-        lines.append("# div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).")
-    lines.append("")
-    lines += [f"{i}. {render_clause(c)}" for i, c in enumerate(formula.clauses, start=1)]
+    if uses_division(formula):
+        lines.append(f"# {DIVISION_NOTE}")
+    lines += ["", render_constraints(formula)]
     return "\n".join(lines) + "\n"

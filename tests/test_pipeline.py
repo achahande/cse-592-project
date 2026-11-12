@@ -22,6 +22,23 @@ def test_run_z3_sat_with_model():
     assert all(r.model["x"] ** 2 == 49 for r in runs if r.result == "sat")
 
 
+def test_model_ignores_internal_div_functions():
+    # Z3's model here also interprets div0/mod0 (division by a variable); only x and y are the answer.
+    smt2 = "(declare-const x Int)(declare-const y Int)(assert (= (div x y) 2))(assert (= (* x y) 50))"
+    runs = run_z3(smt2, SolverConfig(timeout_s=5, seeds=(0,), strategies=("default",)))
+    assert runs[0].result == "sat", runs[0]
+    assert set(runs[0].model) == {"x", "y"}
+
+
+def test_verdict_never_counts_errors_as_unknown():
+    from niabench.solver import RunResult
+
+    unknown, error = RunResult("default", 0, "unknown"), RunResult("default", 1, "error")
+    assert verdict([unknown, unknown]) == "unknown"
+    assert verdict([unknown, error]) == "error"
+    assert verdict([error, RunResult("qfnia", 0, "sat")]) == "sat"
+
+
 def test_enumeration_strata():
     assert enumerate_box(_square_formula(49), 20, 10_000).stratum == "enumeration-easy"
     assert enumerate_box(_square_formula(48), 20, 10_000).stratum == "enumeration-hard"
@@ -56,3 +73,21 @@ def test_folder_tags_and_next_id(tmp_path):
     (tmp_path / "000001").mkdir()
     (tmp_path / "000004-unknown").mkdir()
     assert next_id(tmp_path) == 5
+
+
+def test_recheck_updates_verdict_and_tag(tmp_path):
+    from niabench.pipeline import recheck
+
+    cfg = PipelineConfig(gen=GenConfig(num_vars=2, num_clauses=1, max_depth=2, max_degree=2),
+                         solver=SolverConfig(timeout_s=5, seeds=(0,)), solved_fraction=1.0)
+    run(tmp_path, count=1, cfg=cfg, seed=1, log=lambda _: None)
+    folder = next(tmp_path.iterdir())
+    meta = json.loads((folder / META_FILE).read_text())
+    assert meta["z3_verdict"] == "sat"
+    # Pretend it had been recorded as unknown, then re-check.
+    meta["z3_verdict"] = "unknown"
+    (folder / META_FILE).write_text(json.dumps(meta))
+    tagged = folder.rename(folder.with_name(folder.name + "-unknown"))
+    old, new, target = recheck(tagged)
+    assert (old, new, target.name) == ("unknown", "sat", folder.name)
+    assert json.loads((target / META_FILE).read_text())["z3_verdict"] == "sat"

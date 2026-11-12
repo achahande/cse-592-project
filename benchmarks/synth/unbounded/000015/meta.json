@@ -1,7 +1,7 @@
 {
   "id": "000015",
   "ground_truth": "sat",
-  "z3_verdict": "unknown",
+  "z3_verdict": "sat",
   "z3_timeout_s": 10.0,
   "planted_model": {
     "x1": 23939397,
@@ -66,55 +66,79 @@
   "z3": {
     "version": "4.16.0",
     "timeout_s": 10.0,
-    "verdict": "unknown",
+    "verdict": "sat",
     "runs": [
       {
         "strategy": "default",
         "seed": 0,
-        "result": "error",
-        "time_s": null,
-        "reason": "AttributeError(\"'FuncInterp' object has no attribute 'as_long'\")",
-        "model": null
+        "result": "sat",
+        "time_s": 2.0072282920591533,
+        "reason": null,
+        "model": {
+          "x2": 0,
+          "x1": 22167904747,
+          "x3": -37
+        }
       },
       {
         "strategy": "default",
         "seed": 1,
-        "result": "error",
-        "time_s": null,
-        "reason": "AttributeError(\"'FuncInterp' object has no attribute 'as_long'\")",
-        "model": null
+        "result": "sat",
+        "time_s": 2.002646666020155,
+        "reason": null,
+        "model": {
+          "x2": 0,
+          "x1": 22167904747,
+          "x3": -37
+        }
       },
       {
         "strategy": "default",
         "seed": 2,
-        "result": "error",
-        "time_s": null,
-        "reason": "AttributeError(\"'FuncInterp' object has no attribute 'as_long'\")",
-        "model": null
+        "result": "sat",
+        "time_s": 2.004095833050087,
+        "reason": null,
+        "model": {
+          "x2": 0,
+          "x1": 22167904747,
+          "x3": -37
+        }
       },
       {
         "strategy": "qfnia",
         "seed": 0,
-        "result": "error",
-        "time_s": null,
-        "reason": "AttributeError(\"'FuncInterp' object has no attribute 'as_long'\")",
-        "model": null
+        "result": "sat",
+        "time_s": 2.004504874930717,
+        "reason": null,
+        "model": {
+          "x2": 0,
+          "x1": 22167904747,
+          "x3": -37
+        }
       },
       {
         "strategy": "qfnia",
         "seed": 1,
-        "result": "error",
-        "time_s": null,
-        "reason": "AttributeError(\"'FuncInterp' object has no attribute 'as_long'\")",
-        "model": null
+        "result": "sat",
+        "time_s": 2.006351541960612,
+        "reason": null,
+        "model": {
+          "x2": 0,
+          "x1": 22167904747,
+          "x3": -37
+        }
       },
       {
         "strategy": "qfnia",
         "seed": 2,
-        "result": "error",
-        "time_s": null,
-        "reason": "AttributeError(\"'FuncInterp' object has no attribute 'as_long'\")",
-        "model": null
+        "result": "sat",
+        "time_s": 2.03613091702573,
+        "reason": null,
+        "model": {
+          "x2": 0,
+          "x1": 22167904747,
+          "x3": -37
+        }
       }
     ]
   },

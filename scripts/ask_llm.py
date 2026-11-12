@@ -9,6 +9,8 @@ Examples:
         --system "Find integer values satisfying every constraint. Answer as 'x1 = ...' lines."
     python scripts/ask_llm.py --model deepseek-v4-pro --json "Hello"
     python scripts/ask_llm.py --provider gemini "What is 13 * 29?"
+    python scripts/ask_llm.py --prompt full_model/naive_v1 --benchmark benchmarks/synth/unbounded/000013-unknown
+    python scripts/ask_llm.py --prompt single_variable/naive_v1 --benchmark <folder> --show-prompt
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from niabench.llm import LLMError
 from niabench.llm.base import as_messages
 from niabench.llm.deepseek import MODELS as DEEPSEEK_MODELS, deepseek_client
 from niabench.llm.gemini import MODELS as GEMINI_MODELS, gemini_client
+from niabench.llm.prompts import prompt_for_benchmark
 
 # provider name -> (client factory, known models). Add new providers here.
 PROVIDERS = {
@@ -35,6 +38,9 @@ def main() -> int:
     p.add_argument("prompt", nargs="?", help="prompt text (or use --file)")
     p.add_argument("--file", type=Path, help="read the prompt from a file")
     p.add_argument("--system", help="system message")
+    p.add_argument("--prompt", dest="template", help="prompt template from prompts/, e.g. full_model/naive_v1")
+    p.add_argument("--benchmark", type=Path, help="benchmark folder to fill the --prompt template from")
+    p.add_argument("--show-prompt", action="store_true", help="print the messages sent")
     p.add_argument("--provider", choices=sorted(PROVIDERS), default="deepseek")
     p.add_argument("--model", help="model name (default: the provider's default)")
     p.add_argument("--temperature", type=float)
@@ -42,15 +48,24 @@ def main() -> int:
     p.add_argument("--json", action="store_true", help="print the full response as JSON")
     args = p.parse_args()
 
-    if (args.prompt is None) == (args.file is None):
-        p.error("give exactly one of a prompt or --file")
-    prompt = args.file.read_text() if args.file else args.prompt
+    if (args.template is None) != (args.benchmark is None):
+        p.error("--prompt and --benchmark go together")
+    if sum(x is not None for x in (args.prompt, args.file, args.template)) != 1:
+        p.error("give exactly one of: a prompt, --file, or --prompt with --benchmark")
+
+    if args.template:
+        messages, template = prompt_for_benchmark(args.template, args.benchmark)
+        print(f"[prompt {template.name} sha256 {template.sha256[:12]}]", file=sys.stderr)
+    else:
+        messages = as_messages(args.file.read_text() if args.file else args.prompt, args.system)
+    if args.show_prompt:
+        for m in messages:
+            print(f"--- {m['role']} ---\n{m['content']}\n", file=sys.stderr)
 
     factory, _ = PROVIDERS[args.provider]
     try:
         client = factory(args.model) if args.model else factory()
-        response = client.complete(as_messages(prompt, args.system),
-                                   temperature=args.temperature, max_tokens=args.max_tokens)
+        response = client.complete(messages, temperature=args.temperature, max_tokens=args.max_tokens)
     except LLMError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

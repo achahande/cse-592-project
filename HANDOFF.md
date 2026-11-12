@@ -43,10 +43,14 @@ src/niabench/          Python package (benchmark generation)
     env.py             .env loading (API keys)
     openai_compat.py   stdlib client for OpenAI-compatible /chat/completions, with retries
     deepseek.py        call_deepseek(), deepseek_client()
+    gemini.py          call_gemini(), gemini_client()
+    prompts.py         load prompt templates and fill them from a benchmark
+prompts/               versioned prompt templates (see prompts/README.md)
 scripts/
   generate_synth.py    command-line entry point for generation
   render_readable.py   (re)write formula.txt for existing benchmarks
   ask_llm.py           send a prompt (or a file) to an LLM and print the reply
+  recheck_z3.py        re-run Z3 on existing benchmarks; fix verdicts and -unknown tags
 tests/                 pytest suite
 benchmarks/synth/      generated benchmarks: bounded/ and unbounded/
 ```
@@ -97,6 +101,8 @@ client.complete(messages, max_tokens=4000)                     # -> LLMResponse
   - Free-tier rate limits will also constrain large experiment runs.
 - **Response:** an `LLMResponse` with `text`, the `reasoning` trace when the model returns one, `usage` (token counts) and `latency_s`. Record latency, because LLM time counts in our results.
 - **Hidden reasoning tokens:** `deepseek-flash` reasons before it answers, and those tokens count against `max_tokens`. In a test, 18 of 20 output tokens were reasoning. Don't set `max_tokens` low, or the answer gets cut off.
+- **Prompts** live in `prompts/` as versioned templates: `full_model/naive_v1` guesses every variable, `single_variable/naive_v1` guesses one. Run one with `python scripts/ask_llm.py --prompt full_model/naive_v1 --benchmark <folder>`. See `prompts/README.md` for the format and versioning rules.
+- **Results** are logged in [`RESULTS.md`](RESULTS.md), newest first, with the prompt sha256, model, cost and outcome.
 - **Adding a provider:** write a module like `deepseek.py`. An OpenAI-compatible API needs only a base URL and a key name. Then register it in `PROVIDERS` in `scripts/ask_llm.py`.
 
 ## Generating benchmarks
@@ -110,6 +116,7 @@ python scripts/generate_synth.py --help             # all options
 - Output goes to `benchmarks/synth/<preset>/` unless `--out` is given. Ids continue from the largest existing folder number, so repeated runs append.
 - Any knob can be overridden on the command line, e.g. `-n 4 -m 2 -D 4`.
 - By default only Z3-unsolved (`unknown`) formulas are kept. `--solved-fraction p` also keeps each Z3-solved formula with probability p. Use `1` to keep everything, which is useful for measuring `unknown` rates when tuning knobs, or a small value to get solved controls. Solved and unsolved benchmarks share the same folder, and `z3_verdict` in `meta.json` tells them apart.
+- Re-checking: `python scripts/recheck_z3.py` re-runs Z3, with each benchmark's original settings, on benchmarks that had a crashed run (`--all` re-checks every one). It updates `meta.json` and the `-unknown` tag.
 - Readable versions: new benchmarks get `formula.txt` automatically. Run `python scripts/render_readable.py [paths]` to write it for older benchmarks or after changing the renderer.
 - Runs are reproducible: candidate i uses the seed `"<--seed>-<i>"`.
 - Cost: each candidate takes up to `timeout + 5` seconds, since all seed × strategy runs happen in parallel. Candidates themselves run one after another.
@@ -134,7 +141,7 @@ List the unsolved ones with `ls -d benchmarks/synth/*/*-unknown`. Ids are unique
 |---|---|
 | `id` | Folder id. |
 | `ground_truth` | Always `"sat"`: satisfiable by construction. |
-| `z3_verdict` | Z3's aggregate verdict over all runs: `sat` if any run solved it, `unknown` if none did (`unsat` would indicate a bug). |
+| `z3_verdict` | Z3's aggregate verdict over all runs: `sat` if any run solved it. `error` if no run decided it and at least one crashed (never counted as unsolved). `unknown` if every run timed out. `unsat` would indicate a bug. |
 | `z3_timeout_s` | Per-run Z3 timeout in seconds. `unknown` only means "not solved within this budget" (each run's `reason` is usually `"timeout"`, or `"killed"` if the hard deadline fired). |
 | `planted_model` | The hidden assignment σ. **Never show this to the LLM.** |
 | `generator` | Package version, the candidate's seed and the full knob configuration. |

@@ -57,7 +57,9 @@ def _worker(index: int, smt2: str, strategy: str, seed: int, timeout_ms: int, ou
         model, reason = None, None
         if result == z3.sat:
             m = solver.model()
-            model = {str(d): m[d].as_long() for d in m.decls()}
+            # Only the variables (arity-0 constants); models may also contain interpretations
+            # of Z3's internal functions such as div0/mod0, which are not part of the answer.
+            model = {str(d): m[d].as_long() for d in m.decls() if d.arity() == 0}
         elif result == z3.unknown:
             reason = solver.reason_unknown()
         out.put((index, RunResult(strategy, seed, str(result), elapsed, reason, model)))
@@ -100,10 +102,16 @@ def run_z3(smt2: str, cfg: SolverConfig) -> list[RunResult]:
 
 
 def verdict(results: list[RunResult]) -> str:
-    """Aggregate verdict: "sat" or "unsat" if any run decided, else "unknown"."""
+    """Aggregate verdict over all runs.
+
+    "sat" / "unsat" if any run decided; otherwise "error" if any run crashed (its outcome is
+    unknown to us, so the formula must not be counted as unsolved); otherwise "unknown".
+    """
     outcomes = {r.result for r in results}
     if "sat" in outcomes:
         return "sat"
     if "unsat" in outcomes:
         return "unsat"
+    if "error" in outcomes:
+        return "error"
     return "unknown"

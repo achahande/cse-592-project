@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -17,7 +18,7 @@ from .generator import generate
 from .readable import render_clause, render_document
 from .smtlib import to_smtlib
 from .solver import SolverConfig, run_z3, verdict
-from .storage import UNKNOWN_TAG, format_id, next_id, write_benchmark
+from .storage import META_FILE, UNKNOWN_TAG, folder_name, format_id, next_id, parse_id, read_benchmark, write_benchmark
 
 
 @dataclass(frozen=True)
@@ -126,3 +127,35 @@ def run(
             stats.kept_unsolved += 1
 
     return stats
+
+
+def solver_config_from_meta(meta: dict) -> SolverConfig:
+    """The solver settings a benchmark was originally checked with."""
+    runs = meta["z3"]["runs"]
+    return SolverConfig(
+        timeout_s=meta["z3"]["timeout_s"],
+        seeds=tuple(sorted({r["seed"] for r in runs})),
+        strategies=tuple(dict.fromkeys(r["strategy"] for r in runs)),
+    )
+
+
+def recheck(folder: Path, solver: SolverConfig | None = None) -> tuple[str, str, Path]:
+    """Re-run Z3 on an existing benchmark; update meta.json and the -unknown folder tag.
+
+    Uses the benchmark's original solver settings unless `solver` is given.
+    Returns (old verdict, new verdict, folder path after any rename).
+    """
+    smt2, meta = read_benchmark(folder)
+    solver = solver or solver_config_from_meta(meta)
+    runs = run_z3(smt2, solver)
+    old, new = meta["z3_verdict"], verdict(runs)
+    meta["z3_verdict"] = new
+    meta["z3_timeout_s"] = solver.timeout_s
+    meta["z3"].update(version=z3.get_version_string(), timeout_s=solver.timeout_s, verdict=new,
+                      runs=[r.to_dict() for r in runs])
+    (folder / META_FILE).write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+
+    target = folder.with_name(folder_name(parse_id(folder.name), UNKNOWN_TAG if new == "unknown" else None))
+    if target != folder:
+        folder.rename(target)
+    return old, new, target
