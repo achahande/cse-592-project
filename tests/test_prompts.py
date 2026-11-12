@@ -5,7 +5,7 @@ from niabench.llm.prompts import PROMPTS_DIR, PromptTemplate, formula_values, lo
 from niabench.smtlib import to_smtlib
 from niabench.storage import FORMULA_FILE
 
-ALL_PROMPTS = sorted(str(p.relative_to(PROMPTS_DIR).with_suffix("")) for p in PROMPTS_DIR.rglob("*.txt"))
+ALL_PROMPTS = sorted(p.relative_to(PROMPTS_DIR).with_suffix("").as_posix() for p in PROMPTS_DIR.rglob("*.txt"))
 
 
 def _formula(with_mod: bool) -> Formula:
