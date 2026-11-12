@@ -42,15 +42,17 @@ def next_id(root: Path) -> int:
     return max(ids, default=0) + 1
 
 
-def write_benchmark(root: Path, bench_id: int, smt2: str, readable: str, meta: dict,
+def write_benchmark(root: Path, bench_id: int, smt2: str, readable: str | None, meta: dict,
                     tag: str | None = None) -> Path:
+    """Write a benchmark folder. `readable` may be None when no readable form exists."""
     folder = root / folder_name(bench_id, tag)
     folder.mkdir(parents=True, exist_ok=False)
-    (folder / FORMULA_FILE).write_text(smt2)
-    (folder / READABLE_FILE).write_text(readable)
-    (folder / META_FILE).write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+    (folder / FORMULA_FILE).write_text(smt2, encoding="utf-8")
+    if readable is not None:
+        (folder / READABLE_FILE).write_text(readable, encoding="utf-8")
+    (folder / META_FILE).write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return folder
 
 
 def read_benchmark(folder: Path) -> tuple[str, dict]:
-    return (folder / FORMULA_FILE).read_text(), json.loads((folder / META_FILE).read_text())
+    return (folder / FORMULA_FILE).read_text(encoding="utf-8"), json.loads((folder / META_FILE).read_text(encoding="utf-8"))

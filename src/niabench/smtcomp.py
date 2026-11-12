@@ -22,7 +22,7 @@ import urllib.request
 from collections import defaultdict
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
-from typing import Iterable, Mapping
+from typing import Callable, Iterable, Iterator, Mapping
 
 DATA_URL = "https://raw.githubusercontent.com/SMT-COMP/smt-comp.github.io/master/data/{name}"
 DECIDED = ("sat", "unsat")
@@ -95,18 +95,27 @@ def load_attempts(results_by_year: Mapping[int, Mapping], logic: str) -> dict[st
     return dict(attempts)
 
 
-def archive_sizes(archive: Path, logic: str) -> dict[str, int]:
-    """Size in bytes of every instance in an SMT-LIB release archive (`<logic>.tar.zst`)."""
+def iter_archive(archive: Path, logic: str, read: Callable[[str], bool] = lambda path: False
+                 ) -> Iterator[tuple[str, int, bytes | None]]:
+    """Stream an SMT-LIB release archive (`<logic>.tar.zst`) without unpacking it.
+
+    Yields (instance path, size in bytes, content) for every instance of `logic`;
+    content is read only for paths where `read(path)` is true, else None.
+    """
     import zstandard  # optional dependency: pip install -e ".[smtcomp]"
 
     prefix = f"non-incremental/{logic}/"
-    sizes = {}
     with archive.open("rb") as fh, zstandard.ZstdDecompressor().stream_reader(fh) as stream:
         with tarfile.open(fileobj=stream, mode="r|") as tar:
             for member in tar:
                 if member.isfile() and member.name.startswith(prefix):
-                    sizes[member.name[len(prefix):]] = member.size
-    return sizes
+                    path = member.name[len(prefix):]
+                    yield path, member.size, tar.extractfile(member).read() if read(path) else None
+
+
+def archive_sizes(archive: Path, logic: str) -> dict[str, int]:
+    """Size in bytes of every instance in an SMT-LIB release archive."""
+    return {path: size for path, size, _ in iter_archive(archive, logic)}
 
 
 @dataclass
