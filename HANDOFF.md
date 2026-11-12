@@ -66,6 +66,7 @@ API keys go in `.env` at the repo root. It's git-ignored and must never be commi
 
 ```sh
 DEEPSEEK_API_KEY=sk-...
+GEMINI_API_KEY=...
 ```
 
 ```sh
@@ -73,18 +74,27 @@ python scripts/ask_llm.py "What is 13 * 29?"
 python scripts/ask_llm.py --file benchmarks/synth/unbounded/000002-unknown/formula.txt \
     --system "Find integer values satisfying every constraint. Answer as 'x1 = ...' lines."
 python scripts/ask_llm.py --model deepseek-v4-pro --json "Hello"   # full response incl. usage
+python scripts/ask_llm.py --provider gemini "What is 13 * 29?"
 ```
 
 From Python:
 
 ```python
-from niabench.llm import call_deepseek, deepseek_client
+from niabench.llm import call_deepseek, call_gemini, deepseek_client, gemini_client
 call_deepseek("prompt", system="...", temperature=0.0).text   # one-off call
+call_gemini("prompt").text
 client = deepseek_client("deepseek-flash")                     # reuse for many calls
 client.complete(messages, max_tokens=4000)                     # -> LLMResponse
 ```
 
-- **Models:** `deepseek-flash` (default) and `deepseek-v4-pro`.
+- **Models:**
+  - DeepSeek: `deepseek-flash` (default) and `deepseek-v4-pro`.
+  - Gemini: `gemini-3.5-flash` (default). `client.list_models()` lists everything your key can use.
+- **Gemini free-tier limits (Nov 2026):**
+  - `gemini-3.5-flash` works.
+  - `gemini-3.8-flash` and `gemini-flash-latest` often return 503 ("high demand"). The client retries these automatically.
+  - Pro models return 429 with a quota of 0, so they need billing enabled.
+  - Free-tier rate limits will also constrain large experiment runs.
 - **Response:** an `LLMResponse` with `text`, the `reasoning` trace when the model returns one, `usage` (token counts) and `latency_s`. Record latency, because LLM time counts in our results.
 - **Hidden reasoning tokens:** `deepseek-flash` reasons before it answers, and those tokens count against `max_tokens`. In a test, 18 of 20 output tokens were reasoning. Don't set `max_tokens` low, or the answer gets cut off.
 - **Adding a provider:** write a module like `deepseek.py`. An OpenAI-compatible API needs only a base URL and a key name. Then register it in `PROVIDERS` in `scripts/ask_llm.py`.

@@ -8,6 +8,7 @@ Examples:
     python scripts/ask_llm.py --file benchmarks/synth/unbounded/000002-unknown/formula.txt \\
         --system "Find integer values satisfying every constraint. Answer as 'x1 = ...' lines."
     python scripts/ask_llm.py --model deepseek-v4-pro --json "Hello"
+    python scripts/ask_llm.py --provider gemini "What is 13 * 29?"
 """
 
 from __future__ import annotations
@@ -20,9 +21,13 @@ from pathlib import Path
 from niabench.llm import LLMError
 from niabench.llm.base import as_messages
 from niabench.llm.deepseek import MODELS as DEEPSEEK_MODELS, deepseek_client
+from niabench.llm.gemini import MODELS as GEMINI_MODELS, gemini_client
 
 # provider name -> (client factory, known models). Add new providers here.
-PROVIDERS = {"deepseek": (deepseek_client, DEEPSEEK_MODELS)}
+PROVIDERS = {
+    "deepseek": (deepseek_client, DEEPSEEK_MODELS),
+    "gemini": (gemini_client, GEMINI_MODELS),
+}
 
 
 def main() -> int:

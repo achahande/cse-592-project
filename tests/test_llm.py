@@ -88,3 +88,18 @@ def test_malformed_response(monkeypatch):
     monkeypatch.setattr(client, "_post", lambda payload: {"error": "?"})
     with pytest.raises(LLMError, match="malformed"):
         client.complete(as_messages("q"))
+
+
+def test_list_models(monkeypatch):
+    import json as _json
+
+    class FakeResponse(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    body = _json.dumps({"data": [{"id": "b-model"}, {"id": "a-model"}]}).encode()
+    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout: FakeResponse(body))
+    assert _client().list_models() == ["a-model", "b-model"]

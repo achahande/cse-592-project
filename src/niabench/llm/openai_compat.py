@@ -47,6 +47,19 @@ class OpenAICompatibleClient:
         body = self._post_with_retries(payload)
         return self._parse(body, time.perf_counter() - start)
 
+    def list_models(self) -> list[str]:
+        """Model ids available to this key (GET /models)."""
+        request = urllib.request.Request(
+            f"{self.base_url.rstrip('/')}/models",
+            headers={"Authorization": f"Bearer {self.api_key}"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout_s) as response:
+                body = json.loads(response.read())
+        except urllib.error.HTTPError as exc:
+            raise LLMError(f"HTTP {exc.code} from {self.base_url}: {exc.read().decode(errors='replace')[:500]}") from exc
+        return sorted(m["id"] for m in body.get("data", []))
+
     def _post_with_retries(self, payload: dict) -> dict:
         for attempt in range(self.max_retries + 1):
             try:
