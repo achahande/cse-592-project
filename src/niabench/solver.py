@@ -91,14 +91,26 @@ def run_z3(smt2: str, cfg: SolverConfig) -> list[RunResult]:
             break
         results[index] = result
 
-    for p in procs:
+    killed = set()
+    for i, p in enumerate(procs):
         if p.is_alive():
             p.kill()
+            killed.add(i)
         p.join()
+    while True:
+        try:
+            index, result = out.get(timeout=0.1)
+        except queue.Empty:
+            break
+        results.setdefault(index, result)
     out.close()
 
-    return [results.get(i, RunResult(s, seed, "killed", reason="hard deadline exceeded"))
-            for i, (s, seed) in enumerate(runs)]
+    def missing(i: int, strategy: str, seed: int) -> RunResult:
+        if i in killed:
+            return RunResult(strategy, seed, "killed", reason="hard deadline exceeded")
+        return RunResult(strategy, seed, "error", reason=f"worker exited with code {procs[i].exitcode} without a result")
+
+    return [results[i] if i in results else missing(i, s, seed) for i, (s, seed) in enumerate(runs)]
 
 
 def verdict(results: list[RunResult]) -> str:
