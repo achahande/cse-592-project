@@ -1,7 +1,10 @@
 """A quick Z3 screen over many instances: one run each, several at a time.
 
-Used to pick instances Z3 fails on from a large pool before the full check
-(every seed x strategy) on the few that are kept. Each run still goes through
+Used to narrow a large pool before the full check (every seed x strategy) on
+the instances the screen leaves. A single configuration can be badly biased:
+on VeryMax, the default strategy with seed 0 solved 1 of 45 instances that
+other seeds and the qfnia tactic solved, so screen results are only a
+pre-filter and the full check decides. Each run still goes through
 solver.run_z3, so it has a hard deadline in its own process. Results are
 appended to a CSV as they arrive, so an interrupted screen resumes where it
 stopped.

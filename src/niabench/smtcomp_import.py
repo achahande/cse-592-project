@@ -52,8 +52,8 @@ SUBSETS: dict[str, Subset] = {s.name: s for s in (
     Subset("real-ultimate", "UltimateAutomizer verification conditions (status unknown) no competition solver solved",
            tiers=(UNSOLVED_UNKNOWN,), families=(ULTIMATE,)),
     Subset("real-verymax", "VeryMax termination conditions (status sat, <= 20 KB) some competition solver solved "
-           "but a single 10 s Z3 run did not", tiers=(SOLVED_SAT,), families=(VERYMAX,), max_bytes=20_000,
-           screened="unknown", sample=50),
+           "but a single 10 s Z3 screen run did not", tiers=(SOLVED_SAT,), families=(VERYMAX,), max_bytes=20_000,
+           screened="unknown"),
 )}
 
 
