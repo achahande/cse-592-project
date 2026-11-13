@@ -11,6 +11,14 @@
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
+  % Math symbols typed as Unicode would otherwise be dropped under pdfLaTeX (Overleaf's default)
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\le}}    % less-or-equal
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}    % greater-or-equal
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}   % not-equal
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}      % minus sign
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}    % element-of
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\to}}    % right arrow
+  \DeclareUnicodeCharacter{2026}{\ldots}              % ellipsis
 \else % if luatex or xetex
   \usepackage{unicode-math} % this also loads fontspec
   \defaultfontfeatures{Scale=MatchLowercase}
@@ -85,6 +93,7 @@ Integer Arithmetic}
 
 \begin{document}
 \maketitle
+\vspace{-2.5em} % empty author/date otherwise leave a large gap
 
 \hypertarget{group}{%
 \section{Group}\label{group}}
