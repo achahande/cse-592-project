@@ -1,23 +1,14 @@
 # Milestone report
 
-- `milestone_report.pdf`: the current draft (3 pages including references). It covers every section the milestone handout asks for, so **it can be submitted as is** if nothing below gets done.
-- `milestone_report.md`: its source (Markdown, converted with pandoc).
-- `milestone_report.tex`: the same report as standalone LaTeX, generated from the Markdown. Edit this one if you prefer LaTeX or Overleaf; it compiles with **XeLaTeX** (not pdfLaTeX, because the text uses Unicode such as ≤, ³ and −).
+- `AI_Milestone.pdf`: **the final version**, compiled in Overleaf from `milestone_report.tex` (3 pages plus references).
+- `milestone_report.tex`: **the source of truth.** Edit this one. It compiles with **pdfLaTeX** (Overleaf's default); the Unicode math symbols it might contain (≤, ≥, ≠, −, …) are declared for pdfLaTeX in the preamble. XeLaTeX also works but switches the font to TeX Gyre Termes, which may change the page count.
+- `milestone_report.md`: the earlier Markdown draft. **Out of date**: it lacks the later edits (initial LLM runs, LinguaArray, verified citations). Don't regenerate the `.tex` from it with pandoc, or those edits are lost.
 
 **Deadline:** the original due date was Thu Nov 12, 11:59 pm. Any submission now uses **one late day from each of us**, and the cost is the same whether we submit at 9 am or 11:59 pm on **Fri Nov 13**. Late days allow at most 2 per deliverable. If one of us has none left, the penalty is 5 points on this 10% item.
 
 ## Rebuilding the PDF
 
-```sh
-pandoc reports/milestone/milestone_report.md -o reports/milestone/milestone_report.pdf \
-  --pdf-engine=xelatex -V mainfont="TeX Gyre Termes" -V monofont="DejaVu Sans Mono"
-```
-
-This needs pandoc, a TeX distribution with xelatex, and those two fonts (any serif and monospace font works). To regenerate the LaTeX file from the Markdown, use the same command with `-s -o reports/milestone/milestone_report.tex`.
-
-**Overleaf:** upload `milestone_report.tex` and set Menu → Compiler → **XeLaTeX**. If it complains about a font, change the `\setmainfont` / `\setmonofont` lines near the top to fonts it has, or delete them.
-
-The Markdown and the LaTeX are two copies of the same text. Pick one to edit and regenerate or drop the other, so they don't drift apart. Keep the report at 3 pages plus references.
+Upload `milestone_report.tex` to Overleaf and compile with pdfLaTeX. Check the Logs for errors: Overleaf continues past errors by default, which is how missing-character errors once silently dropped ≤ and − from the PDF. Keep the report at 3 pages plus references.
 
 ## How the draft maps to the handout
 
