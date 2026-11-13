@@ -1,0 +1,167 @@
+{
+  "id": "000030",
+  "ground_truth": "unknown",
+  "subset": {
+    "name": "math-open",
+    "description": "MathProblems with status unknown that no competition solver ever solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/SF_10.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 170944,
+    "sha256": "443b3b9416ff1fb59797ebd6cf95e0a79566d8ca3cfe59a43776de080e0d55a7",
+    "smtlib_status": "unknown",
+    "asserts": 5070
+  },
+  "competition": {
+    "tier": "unsolved-unknown",
+    "attempts": 13,
+    "solves": 0,
+    "best_solve_s": null,
+    "runs": [
+      {
+        "year": 2022,
+        "solver": "MathSAT-5.6.8_default",
+        "result": "unknown",
+        "wallclock_s": 1200.11
+      },
+      {
+        "year": 2022,
+        "solver": "Par4-wrapped-sq_default",
+        "result": "unknown",
+        "wallclock_s": 1200.06
+      },
+      {
+        "year": 2022,
+        "solver": "Yices 2.6.2 for SMTCOMP 2021_default",
+        "result": "unknown",
+        "wallclock_s": 1200.03
+      },
+      {
+        "year": 2022,
+        "solver": "cvc5-default-2022-07-02-b15e116-wrapped_sq",
+        "result": "unknown",
+        "wallclock_s": 1200.55
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0701_default",
+        "result": "unknown",
+        "wallclock_s": 1200.03
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0721_default",
+        "result": "unknown",
+        "wallclock_s": 1199.96
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0629_default",
+        "result": "unknown",
+        "wallclock_s": 205.408
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0715_default",
+        "result": "unknown",
+        "wallclock_s": 205.604
+      },
+      {
+        "year": 2022,
+        "solver": "z3-4.8.17_default",
+        "result": "unknown",
+        "wallclock_s": 1200.02
+      },
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 1.2183827699627727
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.2185704540461
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "timeout",
+        "wallclock_s": 1201.7374669669662
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "timeout",
+        "wallclock_s": 1203.7206582080107
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 101,
+    "num_clauses": 5070,
+    "max_degree": 5
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.05881760000193,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.06487560000096,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.148255600004632,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.043847000000824,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.034063899998728,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.097187200000917,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}

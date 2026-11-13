@@ -1,0 +1,155 @@
+{
+  "id": "000057",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "math-unsolved",
+    "description": "MathProblems with status sat that no competition solver ever solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/STC_0318.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 623,
+    "sha256": "35abebf240937bca40b38bd2ce27446bd838b9bc83671c8a0b5afe42c0f960f6",
+    "smtlib_status": "sat",
+    "asserts": 1
+  },
+  "competition": {
+    "tier": "unsolved-sat",
+    "attempts": 11,
+    "solves": 0,
+    "best_solve_s": null,
+    "runs": [
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.4062215640442446
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.2144964819308
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "timeout",
+        "wallclock_s": 1201.7123484651092
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "timeout",
+        "wallclock_s": 1201.7154522389174
+      },
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.4328285928349942
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.2485870220698
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "timeout",
+        "wallclock_s": 1201.7791558419121
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "timeout",
+        "wallclock_s": 1201.3685671429848
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "timeout",
+        "wallclock_s": 1201.7928846210707
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "timeout",
+        "wallclock_s": 1201.3059457140043
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "timeout",
+        "wallclock_s": 1201.3240074390196
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 3,
+    "num_clauses": 1,
+    "max_degree": 3
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.001747900001646,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.002186699995946,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.002075100004731,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.002309799994691,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.016105399998196,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.015373900001578,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}

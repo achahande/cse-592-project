@@ -1,0 +1,167 @@
+{
+  "id": "000111",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "math-unsolved",
+    "description": "MathProblems with status sat that no competition solver ever solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/STC_0894.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 623,
+    "sha256": "d74a29cc46c0c3d4c342187fd222aa4101975236212b417622e97f32abd2e60b",
+    "smtlib_status": "sat",
+    "asserts": 1
+  },
+  "competition": {
+    "tier": "unsolved-sat",
+    "attempts": 13,
+    "solves": 0,
+    "best_solve_s": null,
+    "runs": [
+      {
+        "year": 2022,
+        "solver": "MathSAT-5.6.8_default",
+        "result": "unknown",
+        "wallclock_s": 1200.01
+      },
+      {
+        "year": 2022,
+        "solver": "Par4-wrapped-sq_default",
+        "result": "unknown",
+        "wallclock_s": 1200.08
+      },
+      {
+        "year": 2022,
+        "solver": "Yices 2.6.2 for SMTCOMP 2021_default",
+        "result": "unknown",
+        "wallclock_s": 1200.02
+      },
+      {
+        "year": 2022,
+        "solver": "cvc5-default-2022-07-02-b15e116-wrapped_sq",
+        "result": "unknown",
+        "wallclock_s": 1200.03
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0701_default",
+        "result": "unknown",
+        "wallclock_s": 1200.03
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0721_default",
+        "result": "unknown",
+        "wallclock_s": 1199.28
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0629_default",
+        "result": "unknown",
+        "wallclock_s": 1200.11
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0715_default",
+        "result": "unknown",
+        "wallclock_s": 1200.04
+      },
+      {
+        "year": 2022,
+        "solver": "z3-4.8.17_default",
+        "result": "unknown",
+        "wallclock_s": 1200.11
+      },
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.4068183029303327
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.2175117360894
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "timeout",
+        "wallclock_s": 1201.7160304167774
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "timeout",
+        "wallclock_s": 1201.713587555103
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 3,
+    "num_clauses": 1,
+    "max_degree": 3
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.00483610000083,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.005671300001268,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.007071899999573,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.003699699998833,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.004841800000577,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.00453700000071,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}
