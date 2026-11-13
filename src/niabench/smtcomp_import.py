@@ -2,9 +2,10 @@
 
 Each subset is a named, reproducible selection from benchmarks/smtcomp/index.csv.
 Instances are written to benchmarks/smtcomp/<subset>/<id>/ like the synthetic
-benchmarks: the original file as formula.smt2, formula.txt when the formula
-is in the fragment our parser reads, and meta.json with the source and the
-instance's SMT-COMP history. Z3 verdicts are added later by re-checking.
+benchmarks: the original file as formula.smt2, formula.txt (from our parser,
+or through Z3 with renamed variables when the formula is outside our fragment),
+and meta.json with the source and the instance's SMT-COMP history. Z3 verdicts
+are added later by re-checking.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ from .readable import render_document
 from .simplify import simplify_formula
 from .smtcomp import SOLVED_SAT, UNSOLVED_SAT, UNSOLVED_UNKNOWN, Attempt, IndexRow, iter_archive
 from .smtlib import from_smtlib
+from .z3_formula import load_z3, render_z3_document
 from .storage import format_id, next_id, write_benchmark
 
 SOURCE = "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0"
@@ -74,7 +76,7 @@ def read_instances(archive: Path, logic: str, paths: Sequence[str]) -> dict[str,
 
 
 def instance_meta(bench_id: int, subset: Subset, seed: int, logic: str, row: IndexRow,
-                  attempts: Sequence[Attempt], smt2: str, formula: Formula | None) -> dict:
+                  attempts: Sequence[Attempt], smt2: str, formula_meta: dict | None) -> dict:
     meta = {
         "id": format_id(bench_id),
         "ground_truth": row.status,  # SMT-LIB :status; "unknown" may also be unsat
@@ -98,13 +100,34 @@ def instance_meta(bench_id: int, subset: Subset, seed: int, logic: str, row: Ind
                      for a in sorted(attempts, key=lambda a: (a.year, a.solver))],
         },
     }
-    if formula is not None:
-        meta["formula"] = {
+    if formula_meta is not None:
+        meta["formula"] = formula_meta
+    return meta
+
+
+def readable_form(smt2: str, title: str) -> tuple[str | None, dict | None]:
+    """formula.txt and meta.json["formula"] for an instance; (None, None) if neither our parser nor Z3 reads it."""
+    try:
+        formula: Formula = simplify_formula(from_smtlib(smt2))
+        return render_document(formula, title=title), {
             "num_vars": len(formula.variables),
             "num_clauses": len(formula.clauses),
             "max_degree": formula.degree(),
         }
-    return meta
+    except ValueError:
+        pass
+    try:
+        f = load_z3(smt2)
+        return render_z3_document(f, title=title), {
+            "parser": "z3",
+            "num_vars": len(f.variables),
+            "num_int_vars": len(f.int_names),
+            "num_bool_vars": len(f.bool_names),
+            "num_constraints": len(f.constraints),
+            "variables": f.original,  # name in formula.txt -> name in formula.smt2
+        }
+    except ValueError:
+        return None, None
 
 
 def import_subset(archive: Path, logic: str, rows: Sequence[IndexRow], attempts: Mapping[str, Sequence[Attempt]],
@@ -118,11 +141,7 @@ def import_subset(archive: Path, logic: str, rows: Sequence[IndexRow], attempts:
     folders = []
     for bench_id, row in enumerate(chosen, start=1):
         smt2 = texts[row.path]
-        try:
-            formula = simplify_formula(from_smtlib(smt2))
-        except ValueError:
-            formula = None  # outside our parser's fragment; no formula.txt
-        readable = render_document(formula, title=f"Benchmark {format_id(bench_id)}") if formula is not None else None
-        meta = instance_meta(bench_id, subset, seed, logic, row, attempts.get(row.path, []), smt2, formula)
+        readable, formula_meta = readable_form(smt2, title=f"Benchmark {format_id(bench_id)}")
+        meta = instance_meta(bench_id, subset, seed, logic, row, attempts.get(row.path, []), smt2, formula_meta)
         folders.append(write_benchmark(out_dir, bench_id, smt2, readable, meta))
     return folders

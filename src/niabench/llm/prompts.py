@@ -12,6 +12,7 @@ from ..readable import DIVISION_NOTE, render_constraints, uses_division
 from ..simplify import simplify_formula
 from ..smtlib import from_smtlib
 from ..storage import FORMULA_FILE
+from ..z3_formula import Z3Formula, load_z3, render_z3
 from .base import Message
 
 PROMPTS_DIR = Path(__file__).resolve().parents[3] / "prompts"
@@ -74,8 +75,23 @@ def formula_values(formula: Formula) -> dict[str, object]:
     }
 
 
+def z3_formula_values(formula: Z3Formula) -> dict[str, object]:
+    """Placeholder values for a formula read through Z3 (renamed variables, as in its formula.txt)."""
+    lines, division = render_z3(formula)
+    return {
+        "variables": ", ".join(formula.variables),
+        "num_vars": len(formula.variables),
+        "constraints": "\n".join(f"{i}. {line}" for i, line in enumerate(lines, start=1)),
+        "notes": DIVISION_NOTE if division else "",
+    }
+
+
 def prompt_for_benchmark(name: str, folder: Path, root: Path = PROMPTS_DIR) -> tuple[list[Message], PromptTemplate]:
-    """Fill the named prompt from a benchmark folder's formula.smt2."""
+    """Fill the named prompt from a benchmark folder's formula.smt2 (through Z3 if our parser cannot read it)."""
     template = load_prompt(name, root)
-    formula = from_smtlib((folder / FORMULA_FILE).read_text())
-    return template.render(**formula_values(formula)), template
+    smt2 = (folder / FORMULA_FILE).read_text(encoding="utf-8")
+    try:
+        values = formula_values(from_smtlib(smt2))
+    except ValueError:
+        values = z3_formula_values(load_z3(smt2))
+    return template.render(**values), template

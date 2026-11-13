@@ -43,8 +43,10 @@ def main() -> None:
             kind, outcome = "found", f"found {r['solution']} (bound {r['bound']})"
         elif r["complete"]:
             kind, outcome = "none in box", "no solution in the box"
-        else:
+        elif r["max_points"] is not None and r["points_checked"] >= r["max_points"]:
             kind, outcome = "point limit", f"no solution up to bound {r['bound']} (point limit)"
+        else:
+            kind, outcome = "too many variables", f"no solution up to bound {r['bound']} (too many variables to go further)"
         outcomes[kind] += 1
         print(f"[{i}/{len(folders)}] {folder}: {outcome}, {r.get('time_s', 0):.1f}s", flush=True)
     print(f"done: {dict(outcomes)}")
