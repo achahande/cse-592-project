@@ -1,0 +1,167 @@
+{
+  "id": "000020",
+  "ground_truth": "unknown",
+  "subset": {
+    "name": "real-ultimate",
+    "description": "UltimateAutomizer verification conditions (status unknown) no competition solver solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20230321-UltimateAutomizerSvcomp2023/ps5-ll.c_13.smt2",
+    "family": "20230321-UltimateAutomizerSvcomp2023",
+    "bytes": 2522,
+    "sha256": "8210d4887cc91c558d3eebd5d2f8f9c6faeafe097a0ef9487bd05f9528d0d606",
+    "smtlib_status": "unknown",
+    "asserts": 2
+  },
+  "competition": {
+    "tier": "unsolved-unknown",
+    "attempts": 13,
+    "solves": 0,
+    "best_solve_s": null,
+    "runs": [
+      {
+        "year": 2023,
+        "solver": "Yices 2 for SMTCOMP 2023_default",
+        "result": "unknown",
+        "wallclock_s": 1200.06
+      },
+      {
+        "year": 2023,
+        "solver": "Z3++_sq_0526_default",
+        "result": "unknown",
+        "wallclock_s": 203.342
+      },
+      {
+        "year": 2023,
+        "solver": "cvc5-default-2023-05-16-ea045f305_sq",
+        "result": "unknown",
+        "wallclock_s": 1200.03
+      },
+      {
+        "year": 2023,
+        "solver": "yices-ismt-sq-0526_default",
+        "result": "unknown",
+        "wallclock_s": 1199.62
+      },
+      {
+        "year": 2023,
+        "solver": "z3++0715_default",
+        "result": "unknown",
+        "wallclock_s": 203.105
+      },
+      {
+        "year": 2023,
+        "solver": "z3alpha_default",
+        "result": "unknown",
+        "wallclock_s": 1200.09
+      },
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.40762656508013606
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.6482518820558
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "timeout",
+        "wallclock_s": 1201.3876121919602
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "timeout",
+        "wallclock_s": 1201.2739935580175
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "timeout",
+        "wallclock_s": 1201.7848043530248
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "timeout",
+        "wallclock_s": 1201.2783365650102
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "timeout",
+        "wallclock_s": 1201.3005906159524
+      }
+    ]
+  },
+  "formula": {
+    "num_vars": 3,
+    "num_clauses": 3,
+    "max_degree": 5
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.014223800004402,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.010994500000379,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.003275900002336,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.012619799999811,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.010841099996469,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 2.0020839999997406,
+        "reason": "canceled",
+        "model": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "000011",
+  "ground_truth": "unknown",
+  "subset": {
+    "name": "real-ultimate",
+    "description": "UltimateAutomizer verification conditions (status unknown) no competition solver solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20230321-UltimateAutomizerSvcomp2023/ps4-ll.c_11.smt2",
+    "family": "20230321-UltimateAutomizerSvcomp2023",
+    "bytes": 2651,
+    "sha256": "28198535030c3a3586293aa59ed9886f4da38fd4f9d7a08e1be64aece01233dd",
+    "smtlib_status": "unknown",
+    "asserts": 1
+  },
+  "competition": {
+    "tier": "unsolved-unknown",
+    "attempts": 7,
+    "solves": 0,
+    "best_solve_s": null,
+    "runs": [
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.48038738197647035
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.5293398019858
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "timeout",
+        "wallclock_s": 1201.7448572400026
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "timeout",
+        "wallclock_s": 1201.32981564902
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "timeout",
+        "wallclock_s": 1201.8039738410152
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "timeout",
+        "wallclock_s": 1201.2574805360055
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "timeout",
+        "wallclock_s": 1201.2828275429783
+      }
+    ]
+  },
+  "formula": {
+    "parser": "z3",
+    "num_vars": 2,
+    "num_int_vars": 2,
+    "num_bool_vars": 0,
+    "num_constraints": 1,
+    "variables": {
+      "x1": "v_ULTIMATE.start_main_~y~0#1_BEFORE_CALL_14_const_-1673775940",
+      "x2": "v_ULTIMATE.start_main_~k~0#1_BEFORE_CALL_8_const_546211733"
+    }
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.012698199992883,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.00686080000014,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.004304800000682,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.014547500002664,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.011394000001019,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.011304699997709,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}

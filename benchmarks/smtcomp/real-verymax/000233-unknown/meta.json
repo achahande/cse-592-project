@@ -1,0 +1,304 @@
+{
+  "id": "000233",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "real-verymax",
+    "description": "VeryMax termination conditions (status sat, <= 20 KB) some competition solver solved but a single 10 s Z3 screen run did not",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20170427-VeryMax/ITS/From_T2__small15.t2__p23742_terminationG_0.smt2",
+    "family": "20170427-VeryMax",
+    "bytes": 17651,
+    "sha256": "aa5808eee487cb24034495a49d04265480547950d796ed3a994b391d40731b51",
+    "smtlib_status": "sat",
+    "asserts": 9
+  },
+  "competition": {
+    "tier": "solved-sat",
+    "attempts": 16,
+    "solves": 11,
+    "best_solve_s": 0.998,
+    "runs": [
+      {
+        "year": 2022,
+        "solver": "MathSAT-5.6.8_default",
+        "result": "sat",
+        "wallclock_s": 0.99753
+      },
+      {
+        "year": 2022,
+        "solver": "Par4-wrapped-sq_default",
+        "result": "sat",
+        "wallclock_s": 3.16818
+      },
+      {
+        "year": 2022,
+        "solver": "Yices 2.6.2 for SMTCOMP 2021_default",
+        "result": "unknown",
+        "wallclock_s": 1200.11
+      },
+      {
+        "year": 2022,
+        "solver": "cvc5-default-2022-07-02-b15e116-wrapped_sq",
+        "result": "sat",
+        "wallclock_s": 624.431
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0701_default",
+        "result": "sat",
+        "wallclock_s": 122.47
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0721_default",
+        "result": "sat",
+        "wallclock_s": 122.451
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0629_default",
+        "result": "sat",
+        "wallclock_s": 200.106
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0715_default",
+        "result": "sat",
+        "wallclock_s": 200.089
+      },
+      {
+        "year": 2022,
+        "solver": "z3-4.8.17_default",
+        "result": "sat",
+        "wallclock_s": 46.9971
+      },
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.6414954958017915
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 2.0841000580694526
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 183.59545048698783
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "timeout",
+        "wallclock_s": 1201.324203830969
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 550.2907579549355
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "timeout",
+        "wallclock_s": 1201.2832910621073
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "timeout",
+        "wallclock_s": 1201.3114602490095
+      }
+    ]
+  },
+  "formula": {
+    "parser": "z3",
+    "num_vars": 115,
+    "num_int_vars": 115,
+    "num_bool_vars": 0,
+    "num_constraints": 31,
+    "variables": {
+      "x1": "Nl1x^01",
+      "x2": "Nl1y^01",
+      "x3": "Nl1z^01",
+      "x4": "Nl1x^02",
+      "x5": "Nl1y^02",
+      "x6": "Nl1z^02",
+      "x7": "Nl1x^03",
+      "x8": "Nl1y^03",
+      "x9": "Nl1z^03",
+      "x10": "lam0n0",
+      "x11": "lam0n1",
+      "x12": "lam0n2",
+      "x13": "lam0n3",
+      "x14": "lam0n4",
+      "x15": "lam0n5",
+      "x16": "Nl1CT1",
+      "x17": "Nl1CT2",
+      "x18": "Nl1CT3",
+      "x19": "lam1n0",
+      "x20": "lam1n1",
+      "x21": "lam1n2",
+      "x22": "lam1n3",
+      "x23": "lam1n4",
+      "x24": "lam1n5",
+      "x25": "lam2n0",
+      "x26": "lam2n1",
+      "x27": "lam2n2",
+      "x28": "lam2n3",
+      "x29": "lam2n4",
+      "x30": "lam2n5",
+      "x31": "lam3n0",
+      "x32": "lam3n1",
+      "x33": "lam3n2",
+      "x34": "lam3n3",
+      "x35": "lam3n4",
+      "x36": "lam3n5",
+      "x37": "lam4n0",
+      "x38": "lam4n1",
+      "x39": "lam4n2",
+      "x40": "lam4n3",
+      "x41": "lam4n4",
+      "x42": "lam4n5",
+      "x43": "lam5n0",
+      "x44": "lam5n1",
+      "x45": "lam5n2",
+      "x46": "lam5n3",
+      "x47": "lam5n4",
+      "x48": "lam5n5",
+      "x49": "lam6n0",
+      "x50": "lam6n1",
+      "x51": "lam6n2",
+      "x52": "lam6n3",
+      "x53": "lam6n4",
+      "x54": "lam6n5",
+      "x55": "lam7n0",
+      "x56": "lam7n1",
+      "x57": "lam7n2",
+      "x58": "lam7n3",
+      "x59": "lam7n4",
+      "x60": "lam7n5",
+      "x61": "x^0",
+      "x62": "z^0",
+      "x63": "y^0",
+      "x64": "lam14n0",
+      "x65": "lam14n1",
+      "x66": "lam14n2",
+      "x67": "lam14n3",
+      "x68": "lam14n4",
+      "x69": "lam14n5",
+      "x70": "RFN1_CT",
+      "x71": "RFN1_x^0",
+      "x72": "RFN1_y^0",
+      "x73": "RFN1_z^0",
+      "x74": "lam18n0",
+      "x75": "lam18n1",
+      "x76": "lam18n2",
+      "x77": "lam18n3",
+      "x78": "lam18n4",
+      "x79": "lam18n5",
+      "x80": "lam12n0",
+      "x81": "lam12n1",
+      "x82": "lam12n2",
+      "x83": "lam12n3",
+      "x84": "lam12n4",
+      "x85": "lam12n5",
+      "x86": "lam13n0",
+      "x87": "lam13n1",
+      "x88": "lam13n2",
+      "x89": "lam13n3",
+      "x90": "lam13n4",
+      "x91": "lam13n5",
+      "x92": "lam16n0",
+      "x93": "lam16n1",
+      "x94": "lam16n2",
+      "x95": "lam16n3",
+      "x96": "lam16n4",
+      "x97": "lam16n5",
+      "x98": "lam17n0",
+      "x99": "lam17n1",
+      "x100": "lam17n2",
+      "x101": "lam17n3",
+      "x102": "lam17n4",
+      "x103": "lam17n5",
+      "x104": "lam11n0",
+      "x105": "lam11n1",
+      "x106": "lam11n2",
+      "x107": "lam11n3",
+      "x108": "lam11n4",
+      "x109": "lam11n5",
+      "x110": "lam15n0",
+      "x111": "lam15n1",
+      "x112": "lam15n2",
+      "x113": "lam15n3",
+      "x114": "lam15n4",
+      "x115": "lam15n5"
+    }
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.034531500001322,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.013423700002022,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.01818220000132,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 2.640699300005508,
+        "reason": "canceled",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.016554599998926,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.010600499997963,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}

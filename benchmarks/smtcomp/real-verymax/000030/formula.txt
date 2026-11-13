@@ -1,0 +1,23 @@
+# Benchmark 000030
+# Variables: x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25, x26, x27, x28, x29, x30, x31, x32, x33, x34, x35 (integers)
+# Every numbered constraint must hold.
+
+1. -10 <= x1
+2. x1 <= 10
+3. -10 <= x2
+4. x2 <= 10
+5. -10 <= x3
+6. x3 <= 10
+7. -10 <= x4
+8. x4 <= 10
+9. x5 >= 0 and x6 >= 0 and x7 >= 0 and x8 >= 0 and x9 >= 0 and 2*x5 + 1*x6 + 1*x7 + x10*x8 + x11*x9 - 1 > 0 and -x5 + (-x6) + x1*x8 + x3*x9 = 0 and -x5 + (-x7) + x2*x8 + x4*x9 = 0 or x12 >= 0 and x13 >= 0 and x14 >= 0 and x15 >= 0 and x16 >= 0 and 2*x12 + 1*x13 + 1*x14 + x10*x15 + x11*x16 + 1 - (x10 + x1*0) > 0 and -x12 + (-x13) + x1*x15 + x3*x16 - (0 + x1*(-2)) = 0 and -x12 + (-x14) + x2*x15 + x4*x16 - (0 + x1*10 + x2) = 0
+10. x5 >= 0 and x6 >= 0 and x7 >= 0 and x8 >= 0 and x9 >= 0 and 2*x5 + 1*x6 + 1*x7 + x10*x8 + x11*x9 - 1 > 0 and -x5 + (-x6) + x1*x8 + x3*x9 = 0 and -x5 + (-x7) + x2*x8 + x4*x9 = 0 or x17 >= 0 and x18 >= 0 and x19 >= 0 and x20 >= 0 and x21 >= 0 and 2*x17 + 1*x18 + 1*x19 + x10*x20 + x11*x21 + 1 - (x11 + x3*0) > 0 and -x17 + (-x18) + x1*x20 + x3*x21 - (0 + x3*(-2)) = 0 and -x17 + (-x19) + x2*x20 + x4*x21 - (0 + x3*10 + x4) = 0
+11. x10 + x1*x22 + x2*x23 <= 0
+12. x11 + x3*x22 + x4*x23 <= 0
+13. 1 + (-x23) <= 0
+14. x24 >= 0 and x25 >= 0 and x26 >= 0 and x27 >= 0 and x28 >= 0 and 2*x25 + 1*x26 + x10*x27 + x11*x28 - 1 > 0 and 1*x24 + (-x25) + x1*x27 + x3*x28 = 0 and -x25 + (-x26) + x2*x27 + x4*x28 = 0 or x29 >= 0 and x30 >= 0 and x31 >= 0 and x32 >= 0 and x33 >= 0 and 1*x30 + (-x31) + x10*x32 + x11*x33 - 1 > 0 and 1*x29 + 1*x31 + x1*x32 + x3*x33 = 0 and -x30 + 1*x31 + x2*x32 + x4*x33 = 0
+15. x10 + x1*x34 + x2*x35 <= 0
+16. x11 + x3*x34 + x4*x35 <= 0
+17. 2 + (-x34) + (-x35) <= 0
+18. 1 + (-x34) <= 0
+19. 1 + (-x35) <= 0

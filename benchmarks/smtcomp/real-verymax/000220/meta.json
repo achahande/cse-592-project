@@ -1,0 +1,358 @@
+{
+  "id": "000220",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "real-verymax",
+    "description": "VeryMax termination conditions (status sat, <= 20 KB) some competition solver solved but a single 10 s Z3 screen run did not",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20170427-VeryMax/ITS/From_T2__n-3.t2__p4217_edge_closing_0.smt2",
+    "family": "20170427-VeryMax",
+    "bytes": 5172,
+    "sha256": "87d51b23e9dfe8c19214793b9d3c2bd207ebd7b733e1455149765e4ff4e2afb3",
+    "smtlib_status": "sat",
+    "asserts": 7
+  },
+  "competition": {
+    "tier": "solved-sat",
+    "attempts": 16,
+    "solves": 15,
+    "best_solve_s": 0.096,
+    "runs": [
+      {
+        "year": 2022,
+        "solver": "MathSAT-5.6.8_default",
+        "result": "sat",
+        "wallclock_s": 14.5393
+      },
+      {
+        "year": 2022,
+        "solver": "Par4-wrapped-sq_default",
+        "result": "sat",
+        "wallclock_s": 0.126518
+      },
+      {
+        "year": 2022,
+        "solver": "Yices 2.6.2 for SMTCOMP 2021_default",
+        "result": "sat",
+        "wallclock_s": 0.095813
+      },
+      {
+        "year": 2022,
+        "solver": "cvc5-default-2022-07-02-b15e116-wrapped_sq",
+        "result": "sat",
+        "wallclock_s": 544.822
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0701_default",
+        "result": "sat",
+        "wallclock_s": 0.100836
+      },
+      {
+        "year": 2022,
+        "solver": "yices-ismt-0721_default",
+        "result": "sat",
+        "wallclock_s": 0.101247
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0629_default",
+        "result": "sat",
+        "wallclock_s": 200.036
+      },
+      {
+        "year": 2022,
+        "solver": "z3++0715_default",
+        "result": "sat",
+        "wallclock_s": 200.036
+      },
+      {
+        "year": 2022,
+        "solver": "z3-4.8.17_default",
+        "result": "sat",
+        "wallclock_s": 0.294582
+      },
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.4548695730045438
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 0.27204863680526614
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 0.6930999730248004
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "sat",
+        "wallclock_s": 0.3525388319976628
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 420.7367063530255
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "sat",
+        "wallclock_s": 0.37477165705058724
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "sat",
+        "wallclock_s": 0.30923783499747515
+      }
+    ]
+  },
+  "formula": {
+    "parser": "z3",
+    "num_vars": 33,
+    "num_int_vars": 33,
+    "num_bool_vars": 0,
+    "num_constraints": 29,
+    "variables": {
+      "x1": "Nl1x_5^01",
+      "x2": "Nl1y_6^01",
+      "x3": "Nl1x_5^02",
+      "x4": "Nl1y_6^02",
+      "x5": "Nl1x_5^03",
+      "x6": "Nl1y_6^03",
+      "x7": "lam0n0",
+      "x8": "lam0n1",
+      "x9": "lam0n2",
+      "x10": "lam0n3",
+      "x11": "Nl1CT1",
+      "x12": "Nl1CT2",
+      "x13": "Nl1CT3",
+      "x14": "lam1n0",
+      "x15": "lam1n1",
+      "x16": "lam1n2",
+      "x17": "lam1n3",
+      "x18": "lam2n0",
+      "x19": "lam2n1",
+      "x20": "lam2n2",
+      "x21": "lam2n3",
+      "x22": "lam3n0",
+      "x23": "lam3n1",
+      "x24": "lam3n2",
+      "x25": "lam3n3",
+      "x26": "FV_x_5^0_1",
+      "x27": "FV_y_6^0_1",
+      "x28": "lam7n0",
+      "x29": "lam7n1",
+      "x30": "lam7n2",
+      "x31": "lam7n3",
+      "x32": "FV_x_5^0_2",
+      "x33": "FV_y_6^0_2"
+    }
+  },
+  "z3_verdict": "sat",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "sat",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 2.173770000001241,
+        "reason": "canceled",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "sat",
+        "time_s": 0.0853486999985762,
+        "reason": null,
+        "model": {
+          "Nl1CT2": 2,
+          "Nl1x_5^01": 0,
+          "lam7n0": 14,
+          "lam0n3": 3,
+          "FV_y_6^0_1": -4,
+          "Nl1y_6^01": 1,
+          "lam3n0": 0,
+          "lam7n2": 7,
+          "lam7n1": 7,
+          "lam2n0": 0,
+          "lam0n1": 0,
+          "lam2n2": 1,
+          "lam1n2": 1,
+          "Nl1y_6^03": 0,
+          "FV_y_6^0_2": -2,
+          "lam2n1": 0,
+          "FV_x_5^0_1": 2,
+          "lam1n1": 0,
+          "lam3n1": 0,
+          "lam1n3": 0,
+          "lam1n0": 0,
+          "lam2n3": 0,
+          "FV_x_5^0_2": 0,
+          "lam3n3": 1,
+          "lam0n2": -5,
+          "Nl1y_6^02": 1,
+          "lam3n2": 0,
+          "Nl1x_5^02": 0,
+          "lam7n3": 14,
+          "Nl1CT3": -1,
+          "Nl1x_5^03": -1,
+          "Nl1CT1": 1,
+          "lam0n0": -5
+        }
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "sat",
+        "time_s": 1.3192325000054552,
+        "reason": null,
+        "model": {
+          "lam0n3": -1,
+          "FV_y_6^0_1": 1,
+          "lam2n2": 1,
+          "Nl1y_6^01": -1,
+          "Nl1y_6^02": -1,
+          "Nl1x_5^03": -1,
+          "Nl1y_6^03": 1,
+          "lam3n0": 1,
+          "lam0n0": 4,
+          "lam2n0": 0,
+          "FV_y_6^0_2": -1,
+          "lam1n2": 0,
+          "lam2n3": 0,
+          "lam3n3": 0,
+          "lam7n3": 2,
+          "FV_x_5^0_1": 2,
+          "lam1n0": 0,
+          "Nl1CT2": -1,
+          "lam2n1": 0,
+          "lam3n2": 0,
+          "lam7n1": 0,
+          "lam7n2": 0,
+          "FV_x_5^0_2": 4,
+          "Nl1x_5^01": -1,
+          "Nl1x_5^02": -1,
+          "lam0n2": 0,
+          "lam3n1": 0,
+          "lam1n1": 1,
+          "Nl1CT3": 1,
+          "lam0n1": -1,
+          "lam7n0": 2,
+          "lam1n3": 0,
+          "Nl1CT1": 1
+        }
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "sat",
+        "time_s": 0.6632562000013422,
+        "reason": null,
+        "model": {
+          "lam0n3": 2,
+          "FV_y_6^0_1": -1,
+          "lam2n2": 0,
+          "Nl1y_6^01": -1,
+          "Nl1y_6^02": 1,
+          "Nl1x_5^03": 0,
+          "Nl1y_6^03": 1,
+          "lam3n0": 0,
+          "lam0n0": 0,
+          "lam2n0": 1,
+          "FV_y_6^0_2": 0,
+          "lam1n2": 0,
+          "lam2n3": 0,
+          "lam3n3": 1,
+          "lam7n3": 2,
+          "FV_x_5^0_1": 8,
+          "lam1n0": 0,
+          "Nl1CT2": 0,
+          "lam2n1": 0,
+          "lam3n2": 0,
+          "lam7n1": 1,
+          "lam7n2": 0,
+          "FV_x_5^0_2": 8,
+          "Nl1x_5^01": -1,
+          "Nl1x_5^02": -1,
+          "lam0n2": 0,
+          "lam3n1": 0,
+          "lam1n1": 1,
+          "Nl1CT3": -2,
+          "lam0n1": 1,
+          "lam7n0": 1,
+          "lam1n3": 0,
+          "Nl1CT1": 7
+        }
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "sat",
+        "time_s": 0.08126759999868227,
+        "reason": null,
+        "model": {
+          "Nl1CT2": 2,
+          "Nl1x_5^01": 0,
+          "lam7n0": 14,
+          "lam0n3": 3,
+          "FV_y_6^0_1": -4,
+          "Nl1y_6^01": 1,
+          "lam3n0": 0,
+          "lam7n2": 7,
+          "lam7n1": 7,
+          "lam2n0": 0,
+          "lam0n1": 0,
+          "lam2n2": 1,
+          "lam1n2": 1,
+          "Nl1y_6^03": 0,
+          "FV_y_6^0_2": -2,
+          "lam2n1": 0,
+          "FV_x_5^0_1": 2,
+          "lam1n1": 0,
+          "lam3n1": 0,
+          "lam1n3": 0,
+          "lam1n0": 0,
+          "lam2n3": 0,
+          "FV_x_5^0_2": 0,
+          "lam3n3": 1,
+          "lam0n2": -5,
+          "Nl1y_6^02": 1,
+          "lam3n2": 0,
+          "Nl1x_5^02": 0,
+          "lam7n3": 14,
+          "Nl1CT3": -1,
+          "Nl1x_5^03": -1,
+          "Nl1CT1": 1,
+          "lam0n0": -5
+        }
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.022966999997152,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}

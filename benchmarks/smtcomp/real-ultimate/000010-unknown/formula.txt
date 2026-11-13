@@ -1,0 +1,8 @@
+# Benchmark 000010
+# Variables: |v_ULTIMATE.start_main_~y~0#1_BEFORE_CALL_14|, |__VERIFIER_assert_#in~cond|, |v_ULTIMATE.start_main_~k~0#1_BEFORE_CALL_8| (integers)
+# Every numbered constraint must hold.
+# div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+1. not (mod(3*|v_ULTIMATE.start_main_~y~0#1_BEFORE_CALL_14|^2 + 2*|v_ULTIMATE.start_main_~y~0#1_BEFORE_CALL_14|^3 + 3*|v_ULTIMATE.start_main_~y~0#1_BEFORE_CALL_14|^4, 4) = 0)
+2. not (2*|v_ULTIMATE.start_main_~y~0#1_BEFORE_CALL_14| + |v_ULTIMATE.start_main_~y~0#1_BEFORE_CALL_14|^2 + 1 = |v_ULTIMATE.start_main_~k~0#1_BEFORE_CALL_8|*|v_ULTIMATE.start_main_~y~0#1_BEFORE_CALL_14| + |v_ULTIMATE.start_main_~k~0#1_BEFORE_CALL_8|)
+3. |__VERIFIER_assert_#in~cond| = 0

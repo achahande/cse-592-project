@@ -1,0 +1,12 @@
+# Benchmark 000008
+# Variables: x1, x2, x3, x4, x5, x6 (integers)
+# Every numbered constraint must hold.
+# div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+1. not (mod(x1, 2) = 0)
+2. mod(x2, 2) = 0 or div(x1, 2) + mod(x3, 4294967296) + 1 = div(x2, 2)*mod(x4, 4294967296) + x5*mod(x4, 4294967296) + x6 + mod(x4, 4294967296)
+3. x1 < 0
+4. x2*mod(x4, 4294967296) = x1
+5. not (mod(x1, 2) = 0) and x1 < 0 or (mod(x2, 2) = 0 or 0 <= x2 or div(x1, 2) + mod(x3, 4294967296) = div(x2, 2)*mod(x4, 4294967296) + x5*mod(x4, 4294967296) + x6 + mod(x4, 4294967296)) and (div(x1, 2) + mod(x3, 4294967296) = div(x2, 2)*mod(x4, 4294967296) + x5*mod(x4, 4294967296) + x6 or x2 < 0 and not (mod(x2, 2) = 0))
+6. mod(x2, 2) = 0 or 0 <= x2
+7. div(x1, 2) + mod(x3, 4294967296) + 1 = div(x2, 2)*mod(x4, 4294967296) + x5*mod(x4, 4294967296) + x6

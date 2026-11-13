@@ -1,0 +1,7 @@
+# Benchmark 000023
+# Variables: |ULTIMATE.start_main_~y~0#1|, |ULTIMATE.start_main_~k~0#1| (integers)
+# Every numbered constraint must hold.
+# div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+1. not (|ULTIMATE.start_main_~k~0#1|*|ULTIMATE.start_main_~y~0#1| = |ULTIMATE.start_main_~y~0#1|^2)
+2. not (mod(6*|ULTIMATE.start_main_~y~0#1|^5 + 7*|ULTIMATE.start_main_~y~0#1|^4 + 10*|ULTIMATE.start_main_~y~0#1|^6 + |ULTIMATE.start_main_~y~0#1|^2, 12) = 0)

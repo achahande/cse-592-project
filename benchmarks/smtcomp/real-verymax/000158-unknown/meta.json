@@ -1,0 +1,170 @@
+{
+  "id": "000158",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "real-verymax",
+    "description": "VeryMax termination conditions (status sat, <= 20 KB) some competition solver solved but a single 10 s Z3 screen run did not",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20170427-VeryMax/ITS/From_T2__ex19.t2__p22343_edge_closing_0.smt2",
+    "family": "20170427-VeryMax",
+    "bytes": 7674,
+    "sha256": "ea68660701af001b72934aac02414fb2298aebb890646d820cd75560071ead16",
+    "smtlib_status": "sat",
+    "asserts": 7
+  },
+  "competition": {
+    "tier": "solved-sat",
+    "attempts": 4,
+    "solves": 3,
+    "best_solve_s": 1.929,
+    "runs": [
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.5379671910777688
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 1.9286843340378255
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 6.108602880034596
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 859.8343273750506
+      }
+    ]
+  },
+  "formula": {
+    "parser": "z3",
+    "num_vars": 53,
+    "num_int_vars": 53,
+    "num_bool_vars": 0,
+    "num_constraints": 25,
+    "variables": {
+      "x1": "Nl2x^01",
+      "x2": "Nl2y^01",
+      "x3": "Nl2x^02",
+      "x4": "Nl2y^02",
+      "x5": "Nl2x^03",
+      "x6": "Nl2y^03",
+      "x7": "lam0n0",
+      "x8": "lam0n1",
+      "x9": "lam0n2",
+      "x10": "lam0n3",
+      "x11": "lam0n4",
+      "x12": "lam0n5",
+      "x13": "Nl2CT1",
+      "x14": "Nl2CT2",
+      "x15": "Nl2CT3",
+      "x16": "lam1n0",
+      "x17": "lam1n1",
+      "x18": "lam1n2",
+      "x19": "lam1n3",
+      "x20": "lam1n4",
+      "x21": "lam1n5",
+      "x22": "lam2n0",
+      "x23": "lam2n1",
+      "x24": "lam2n2",
+      "x25": "lam2n3",
+      "x26": "lam2n4",
+      "x27": "lam2n5",
+      "x28": "lam3n0",
+      "x29": "lam3n1",
+      "x30": "lam3n2",
+      "x31": "lam3n3",
+      "x32": "lam3n4",
+      "x33": "lam3n5",
+      "x34": "FV_x^0_1",
+      "x35": "FV_y^0_1",
+      "x36": "lam7n0",
+      "x37": "lam7n1",
+      "x38": "lam7n2",
+      "x39": "lam7n3",
+      "x40": "lam8n0",
+      "x41": "lam8n1",
+      "x42": "lam8n2",
+      "x43": "lam8n3",
+      "x44": "lam8n4",
+      "x45": "lam8n5",
+      "x46": "lam9n0",
+      "x47": "lam9n1",
+      "x48": "lam9n2",
+      "x49": "lam9n3",
+      "x50": "lam9n4",
+      "x51": "lam9n5",
+      "x52": "FV_x^0_2",
+      "x53": "FV_y^0_2"
+    }
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.010318499997084,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.02049629999965,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.006042600005458,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.021271099998557,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.01659970000037,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.00614730000234,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}

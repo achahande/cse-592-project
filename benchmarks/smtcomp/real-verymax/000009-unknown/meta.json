@@ -1,0 +1,269 @@
+{
+  "id": "000009",
+  "ground_truth": "sat",
+  "subset": {
+    "name": "real-verymax",
+    "description": "VeryMax termination conditions (status sat, <= 20 KB) some competition solver solved but a single 10 s Z3 screen run did not",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20170427-VeryMax/CInteger/Stroeder_15__ChenFlurMukhopadhyay-SAS2012-Ex2.06_false-termination.c__p21137_edge_closing_0.smt2",
+    "family": "20170427-VeryMax",
+    "bytes": 10687,
+    "sha256": "f12539242eb4a68be0c4a966a1f47f892cc7f12656f2ce1477b40eab3d42fe47",
+    "smtlib_status": "sat",
+    "asserts": 7
+  },
+  "competition": {
+    "tier": "solved-sat",
+    "attempts": 17,
+    "solves": 11,
+    "best_solve_s": 21.692,
+    "runs": [
+      {
+        "year": 2023,
+        "solver": "Yices 2 for SMTCOMP 2023_default",
+        "result": "unknown",
+        "wallclock_s": 1200.02
+      },
+      {
+        "year": 2023,
+        "solver": "Z3++_sq_0526_default",
+        "result": "unknown",
+        "wallclock_s": 1200.1
+      },
+      {
+        "year": 2023,
+        "solver": "cvc5-default-2023-05-16-ea045f305_sq",
+        "result": "sat",
+        "wallclock_s": 621.698
+      },
+      {
+        "year": 2023,
+        "solver": "yices-ismt-sq-0526_default",
+        "result": "sat",
+        "wallclock_s": 143.494
+      },
+      {
+        "year": 2023,
+        "solver": "z3++0715_default",
+        "result": "sat",
+        "wallclock_s": 225.643
+      },
+      {
+        "year": 2023,
+        "solver": "z3alpha_default",
+        "result": "sat",
+        "wallclock_s": 21.6924
+      },
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.5590728800743818
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.2594262058847
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 713.5397728071548
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 607.4864835229237
+      },
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.531483736122027
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "timeout",
+        "wallclock_s": 1201.2751637429465
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 202.0465623170603
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "sat",
+        "wallclock_s": 738.0387238879921
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 626.052632529987
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "sat",
+        "wallclock_s": 38.03115875890944
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "sat",
+        "wallclock_s": 318.3401203479734
+      }
+    ]
+  },
+  "formula": {
+    "parser": "z3",
+    "num_vars": 74,
+    "num_int_vars": 74,
+    "num_bool_vars": 0,
+    "num_constraints": 26,
+    "variables": {
+      "x1": "Nl2main_x1",
+      "x2": "Nl2main_y1",
+      "x3": "Nl2main_x2",
+      "x4": "Nl2main_y2",
+      "x5": "Nl2main_x3",
+      "x6": "Nl2main_y3",
+      "x7": "lam0n0",
+      "x8": "lam0n1",
+      "x9": "lam0n2",
+      "x10": "lam0n3",
+      "x11": "lam0n4",
+      "x12": "lam0n5",
+      "x13": "lam0n6",
+      "x14": "Nl2CT1",
+      "x15": "Nl2CT2",
+      "x16": "Nl2CT3",
+      "x17": "lam1n0",
+      "x18": "lam1n1",
+      "x19": "lam1n2",
+      "x20": "lam1n3",
+      "x21": "lam1n4",
+      "x22": "lam1n5",
+      "x23": "lam1n6",
+      "x24": "lam2n0",
+      "x25": "lam2n1",
+      "x26": "lam2n2",
+      "x27": "lam2n3",
+      "x28": "lam2n4",
+      "x29": "lam2n5",
+      "x30": "lam2n6",
+      "x31": "lam3n0",
+      "x32": "lam3n1",
+      "x33": "lam3n2",
+      "x34": "lam3n3",
+      "x35": "lam3n4",
+      "x36": "lam3n5",
+      "x37": "lam3n6",
+      "x38": "FV_main_x_1",
+      "x39": "FV_main_y_1",
+      "x40": "lam7n0",
+      "x41": "lam7n1",
+      "x42": "lam7n2",
+      "x43": "lam7n3",
+      "x44": "lam7n4",
+      "x45": "lam7n5",
+      "x46": "lam8n0",
+      "x47": "lam8n1",
+      "x48": "lam8n2",
+      "x49": "lam8n3",
+      "x50": "lam8n4",
+      "x51": "lam8n5",
+      "x52": "lam8n6",
+      "x53": "lam9n0",
+      "x54": "lam9n1",
+      "x55": "lam9n2",
+      "x56": "lam9n3",
+      "x57": "lam9n4",
+      "x58": "lam9n5",
+      "x59": "lam9n6",
+      "x60": "lam10n0",
+      "x61": "lam10n1",
+      "x62": "lam10n2",
+      "x63": "lam10n3",
+      "x64": "lam10n4",
+      "x65": "lam10n5",
+      "x66": "lam11n0",
+      "x67": "lam11n1",
+      "x68": "lam11n2",
+      "x69": "lam11n3",
+      "x70": "lam11n4",
+      "x71": "lam11n5",
+      "x72": "lam11n6",
+      "x73": "FV_main_x_2",
+      "x74": "FV_main_y_2"
+    }
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.01540890000615,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.021971100002702,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.013920999997936,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.017198499997903,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.019441800002824,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.007786200003466,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}
