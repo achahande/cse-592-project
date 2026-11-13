@@ -1,0 +1,7 @@
+(set-logic QF_NIA)
+(set-info :status sat)
+(declare-const x1 Int)
+(declare-const x2 Int)
+(declare-const x3 Int)
+(assert (= (+ (- (+ (- (- (+ (- (+ (- (* (- 1) (* (* x1 x1) x1)) (* 18 (* (* x1 x1) x2))) (* 12 (* (* x1 x1) x3))) (* 108 (* (* x1 x2) x2))) (* 144 (* (* x1 x2) x3))) (* 48 (* (* x1 x3) x3))) (* 244 (* (* x2 x2) x2))) (* 489 (* (* x2 x2) x3))) (* 327 (* (* x2 x3) x3))) (* 73 (* (* x3 x3) x3))) 668))
+(check-sat)

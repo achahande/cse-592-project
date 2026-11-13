@@ -1,0 +1,5 @@
+# Benchmark 000082
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. 35*x1^3 - 39*x1^2*x3 + 15*x1*x3^2 + x2^3 + 6*x2^2*x3 + 12*x2*x3^2 + 6*x3^3 = 600

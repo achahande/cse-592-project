@@ -1,0 +1,203 @@
+{
+  "id": "000077",
+  "ground_truth": "sat",
+  "disguise_of": "math-solved-cubes/000077",
+  "disguise": {
+    "seed": 0,
+    "original": [
+      "x",
+      "y",
+      "z"
+    ],
+    "new": [
+      "x1",
+      "x2",
+      "x3"
+    ],
+    "matrix": [
+      [
+        -2,
+        -1,
+        0
+      ],
+      [
+        -3,
+        -2,
+        2
+      ],
+      [
+        -2,
+        -1,
+        1
+      ]
+    ],
+    "inverse": [
+      [
+        0,
+        1,
+        -2
+      ],
+      [
+        -1,
+        -2,
+        4
+      ],
+      [
+        -1,
+        0,
+        1
+      ]
+    ]
+  },
+  "formula": {
+    "num_vars": 3,
+    "num_clauses": 1,
+    "max_degree": 3
+  },
+  "subset": {
+    "name": "math-solved-cubes",
+    "description": "sums of three cubes (status sat) that some competition solver solved",
+    "seed": 0
+  },
+  "source": {
+    "release": "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0",
+    "logic": "QF_NIA",
+    "path": "20220315-MathProblems/STC_0756.smt2",
+    "family": "20220315-MathProblems",
+    "bytes": 623,
+    "sha256": "bd9353c3d6c2f0abd37b3fd5aba5bbc017d8091acd3c10f92e6a008f7d2e2b66",
+    "smtlib_status": "sat",
+    "asserts": 1
+  },
+  "competition": {
+    "tier": "solved-sat",
+    "attempts": 11,
+    "solves": 9,
+    "best_solve_s": 0.222,
+    "runs": [
+      {
+        "year": 2024,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.4187905299477279
+      },
+      {
+        "year": 2024,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 0.22221239120699465
+      },
+      {
+        "year": 2024,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 18.281967808958143
+      },
+      {
+        "year": 2024,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 665.103931310121
+      },
+      {
+        "year": 2025,
+        "solver": "SMTInterpol",
+        "result": "unknown",
+        "wallclock_s": 0.44200842920690775
+      },
+      {
+        "year": 2025,
+        "solver": "Yices2",
+        "result": "sat",
+        "wallclock_s": 0.29390967986546457
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha",
+        "result": "sat",
+        "wallclock_s": 0.4089121570577845
+      },
+      {
+        "year": 2025,
+        "solver": "Z3-alpha-base",
+        "result": "sat",
+        "wallclock_s": 0.642940242018085
+      },
+      {
+        "year": 2025,
+        "solver": "cvc5",
+        "result": "sat",
+        "wallclock_s": 421.6035100229783
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri",
+        "result": "sat",
+        "wallclock_s": 0.349888060009107
+      },
+      {
+        "year": 2025,
+        "solver": "z3siri-base",
+        "result": "sat",
+        "wallclock_s": 0.5833059580181725
+      }
+    ]
+  },
+  "z3_verdict": "unknown",
+  "z3_timeout_s": 10.0,
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "unknown",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.01106499999878,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.011858599995321,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.011920900004043,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.012023399998725,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.009991999999329,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.009983800002374,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+# Benchmark 000013
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. -7*x1^3 - 24*x1^2*x2 - 6*x1^2*x3 + 42*x1*x2^2 + 48*x1*x2*x3 + 12*x1*x3^2 - 73*x2^3 - 108*x2^2*x3 - 54*x2*x3^2 - 9*x3^3 = 147

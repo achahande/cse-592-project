@@ -1,0 +1,5 @@
+# Benchmark 000078
+# Variables: x1, x2, x3 (integers)
+# Every numbered constraint must hold.
+
+1. 34*x1^3 + 66*x1^2*x2 + 3*x1^2*x3 + 42*x1*x2^2 - 3*x1*x3^2 + 9*x2^3 + x3^3 = 781
