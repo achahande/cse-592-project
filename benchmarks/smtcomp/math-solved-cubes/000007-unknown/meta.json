@@ -151,5 +151,18 @@
         "model": null
       }
     ]
+  },
+  "enumeration_baseline": {
+    "bound_requested": 1000,
+    "max_points": null,
+    "bound": 4,
+    "points_checked": 486,
+    "complete": true,
+    "solution": {
+      "x": -3,
+      "y": 4,
+      "z": 4
+    },
+    "time_s": 0.000443900004029274
   }
 }

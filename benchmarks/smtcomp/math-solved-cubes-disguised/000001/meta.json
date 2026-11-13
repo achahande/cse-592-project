@@ -373,5 +373,18 @@
         }
       }
     ]
+  },
+  "enumeration_baseline": {
+    "bound_requested": 1000,
+    "max_points": null,
+    "bound": 4,
+    "points_checked": 405,
+    "complete": true,
+    "solution": {
+      "x1": 2,
+      "x2": -3,
+      "x3": -2
+    },
+    "time_s": 0.00047400000039488077
   }
 }
