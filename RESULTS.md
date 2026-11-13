@@ -4,6 +4,47 @@ A running record of experiments, newest first. Each entry gives enough detail to
 
 ---
 
+## 2026-11-12 · SMT-COMP QF_NIA set: competition history, Z3 4.16 and brute force
+
+**Setup**
+
+- **Instances:** SMT-LIB 2025 release, `QF_NIA` (25,452 instances), joined with SMT-COMP single-query results 2022–2026 (20-minute limit). Built and stored as described in HANDOFF.md, section "SMT-COMP benchmarks".
+- **Z3:** 4.16.0, 10 s per run, seeds 0–2 × {`default`, `qfnia`}, on one 24-thread Windows laptop.
+- **Brute force:** `fast_enumeration`, every point with |xᵢ| ≤ bound, with the box doubled from 1.
+
+**Competition history**
+
+- 189 instances have status sat but were never decided by any competition solver in 2022–2026. 133 are MathProblems, 56 VeryMax; the VeryMax ones are too large to prompt (median 320 KB).
+- Another 2,664 were never decided and have status unknown.
+
+**Outcome**
+
+| Subset | n | Z3 4.16 `sat` | Brute force found | Bound |
+|---|---|---|---|---|
+| `math-unsolved` | 133 | 0 | 0 (all 97 cube instances searched completely) | 300 |
+| `math-unsolved-disguised` | 111 | 0 | 0 (all 97 cube instances searched completely) | 300 |
+| `math-solved-cubes` | 100 | 24 | 98 | 1000 |
+| `math-solved-cubes-disguised` | 100 | 27 | 99 | 1000 |
+| `math-open` | 45 | 0 | 0 (the 7 cube instances searched completely) | 300 |
+| `real-ultimate` | 29 | 0 (28 unknown, 1 unsat) | — | — |
+| `real-verymax` | 237 | 191 (46 unknown) | — | — |
+
+Every Z3 model on the cube instances was checked to sum to k, translating disguised ones back with the stored change of variables (24 + 27 checked). No Z3 run crashed.
+
+**Takeaways**
+
+- **On the sums of three cubes some competitor solved, brute force beats Z3 by far:** 98/100 against 24/100. Most solutions are within ±16, and the largest found was (−358, −940, 957). This is the proposal's "dumb guesser" control, and on this family an LLM would have to beat brute force, not Z3.
+- **The `math-unsolved` cube instances have no solution with all |xᵢ| ≤ 300.** Their published solutions have up to 17 digits. An LLM success there would most likely be recall, which is what the disguised copies are for.
+- **Z3's success depends on form and configuration, not only on difficulty:**
+  - The disguise changes which cube instances Z3 solves: 16 in both forms, 8 only original, 11 only disguised.
+  - On VeryMax, `default`/seed 0 solved 1 of 45 instances that the other five configurations solved 21–31 of. So the one-run screen (237 of 2,028 unknown) was only a pre-filter, and the full check left 46 unknown.
+- **`real-verymax` gives 46 real "Z3 fails, a model exists" instances,** each solved by some competition solver within 20 minutes. They have roughly 45–120 variables (median 87 in a sample of 50), which suits the RQ2 partial-guess mode better than full models.
+- **Side finding:** `real-ultimate/000008` (`hard-ll.c_3`) is unsat in all 6 runs in under 0.01 s, while all 2023–24 competitors timed out or gave up. Not yet cross-checked with another solver.
+
+**Cost:** Z3 checks about 47 + 35 + 14 + 42 min; screen 7 min; brute force about 20 min. No LLM calls.
+
+---
+
 ## 2026-11-11 · Z3 on 800 synthetic benchmarks (n = 2–5)
 
 **Setup:** 100 benchmarks for each preset (bounded, unbounded) and each number of variables n ∈ {2, 3, 4, 5}. All other knobs are at their defaults: m = 3 clauses, k = 1, d = 3, D = 3. Z3 4.16.0, 10 s per run, seeds 0–2 × {`default`, `qfnia`}. Every instance is kept (`--solved-fraction 1`). Seeds are 102–105 (bounded) and 202–205 (unbounded). Stored in `benchmarks/synth/<preset>/n<k>/`. Configurations ran one at a time on a 10-core Mac. Total wall time was about 18 min.

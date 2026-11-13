@@ -7,14 +7,13 @@ Notes for anyone picking up the project. For the project overview, see [`README.
 - The proposal is written and in the repo.
 - Environment: Z3 4.16.0; the `z3-solver==4.16.0.0` pin is in `requirements.txt` and `pyproject.toml`.
 - **The synthetic benchmark generator is implemented and tested** (the `niabench` package, see below). It generates formulas, filters them with Z3, labels them by enumeration and saves them.
+- **The SMT-COMP `QF_NIA` set is built** (`benchmarks/smtcomp/`, see [SMT-COMP benchmarks](#smt-comp-benchmarks)): an index of all 25,452 instances with their 2022–2026 competition history, and seven subsets with Z3 4.16 verdicts. The MathProblems subsets also have a brute-force baseline and disguised copies.
+- **Answers can be checked** against any benchmark with `scripts/check_answer.py` (Z3 for files outside our own fragment).
 - **Open issue: the yield is low.** In a smoke test with the default knobs and a 5 s timeout, about 1 in 30–40 candidates came back `unknown`, for both presets. Tuning the knobs to raise that rate is the next step.
 
 ## Immediate TODO
 
-1. **Add a real-world (non-synthetic) benchmark set from SMT-COMP.**
-   - Collect `QF_NIA` instances from recent SMT-COMP years (SMT-LIB).
-   - Measure how Z3 4.16 does on them with our runner, and record which instances the competition solvers failed on.
-   - Store them in the same folder format, e.g. `benchmarks/smtcomp/`. Note that `smtlib.from_smtlib` only parses our own fragment, so real files may need Z3's parser instead.
+1. **Done: real-world benchmark set from SMT-COMP.** See [SMT-COMP benchmarks](#smt-comp-benchmarks).
 2. **Generate 1000 Z3-`unknown` synthetic benchmarks for initial LLM testing,** spread over 2–10 variables (`-n 2` … `-n 10`).
    - Include a share of Z3-solved ones as controls (`--solved-fraction`).
    - **Cost:** at a yield of about 1 in 8 (unbounded preset, 10 s timeout), this is roughly 8000 candidates. The pipeline currently runs one candidate at a time, so this needs hours. Running candidates in parallel first would help.
@@ -38,6 +37,13 @@ src/niabench/          Python package (benchmark generation)
   enumeration.py       bounded brute-force search (stratification and baseline)
   storage.py           on-disk benchmark folders
   pipeline.py          generate → filter → stratify → save
+  smtcomp.py           SMT-COMP results + SMT-LIB benchmark list + archive sizes → index, tiers
+  smtcomp_import.py    named subsets; import instances from the archive into the folder format
+  screen.py            quick parallel Z3 screen (one run per instance)
+  disguise.py          invertible integer change of variables + expansion (recall vs. reasoning)
+  fast_enumeration.py  vectorized brute-force baseline (numpy)
+  z3_formula.py        read, rename, render and check formulas outside our fragment, via Z3
+  answers.py           check an answer against any benchmark; parse `name = value` replies
   llm/                 LLM clients (provider-agnostic LLMResponse)
     base.py            Message, LLMResponse, LLMError
     env.py             .env loading (API keys)
@@ -50,9 +56,16 @@ scripts/
   generate_synth.py    command-line entry point for generation
   render_readable.py   (re)write formula.txt for existing benchmarks
   ask_llm.py           send a prompt (or a file) to an LLM and print the reply
-  recheck_z3.py        re-run Z3 on existing benchmarks; fix verdicts and -unknown tags
+  recheck_z3.py        run Z3 on unchecked or crashed benchmarks; set verdicts and -unknown tags
+  index_smtcomp.py     build benchmarks/smtcomp/index.csv
+  import_smtcomp.py    import a subset into benchmarks/smtcomp/<subset>/
+  screen_z3.py         screen a pool of instances (benchmarks/smtcomp/screen-z3.csv)
+  disguise_benchmarks.py  write disguised copies of a subset
+  enumerate_baseline.py   run the brute-force baseline, store it in meta.json
+  check_answer.py      does an answer satisfy every constraint?
 tests/                 pytest suite
 benchmarks/synth/      generated benchmarks: bounded/ and unbounded/
+benchmarks/smtcomp/    SMT-LIB QF_NIA instances: index.csv, screen-z3.csv and one folder per subset
 ```
 
 ## Setup
@@ -133,7 +146,7 @@ benchmarks/synth/bounded/000013-unknown/    Z3 returned unknown on every run
   meta.json       everything else
 ```
 
-List the unsolved ones with `ls -d benchmarks/synth/*/*-unknown`. Ids are unique within a preset whether or not there's a tag.
+List the unsolved ones with `ls -d benchmarks/*/*/*-unknown benchmarks/synth/*/*/*-unknown` (the second pattern covers the `n<k>` subfolders). Ids are unique within a preset whether or not there's a tag.
 
 `meta.json` fields:
 
@@ -148,6 +161,94 @@ List the unsolved ones with `ls -d benchmarks/synth/*/*-unknown`. Ids are unique
 | `formula` | Number of variables and clauses, maximum degree, and `readable`: the clauses as in `formula.txt`. |
 | `z3` | Z3 version, timeout, the aggregate `verdict` (`sat` / `unsat` / `unknown`) and every run (strategy, seed, result, time, `reason_unknown`, model if `sat`). |
 | `enumeration` | Search bound, points checked, any solution found, and the `stratum`. |
+
+## SMT-COMP benchmarks
+
+Real-world `QF_NIA` instances from SMT-LIB, each with its full SMT-COMP history, in `benchmarks/smtcomp/`. This answers the TA feedback below. Results are in [`RESULTS.md`](RESULTS.md).
+
+### Sources
+
+- **Instances:** `QF_NIA.tar.zst` from the [SMT-LIB 2025 release](https://zenodo.org/records/16740866) (191 MB, md5 `6a3ae3b7eb10688070c44922ccd940aa`, 25,452 instances, CC BY 4.0). Keep it **outside the repo**, e.g. `../data/QF_NIA.tar.zst`. Scripts read it as a stream and never unpack it.
+- **Competition results:** `results-sq-{2022..2026}.json.gz` and `benchmarks-2026.json.gz` from the `data/` folder of [SMT-COMP/smt-comp.github.io](https://github.com/SMT-COMP/smt-comp.github.io) (**`master`** branch). Downloaded on first use into `data/smtcomp/`, which is git-ignored.
+- **Extra packages:** `zstandard` and `numpy`, included in `pip install -e ".[dev]"`.
+
+### How the set was built
+
+```sh
+python scripts/index_smtcomp.py --archive ../data/QF_NIA.tar.zst                     # benchmarks/smtcomp/index.csv
+python scripts/import_smtcomp.py --archive ../data/QF_NIA.tar.zst --subset math-unsolved math-solved-cubes math-open
+python scripts/recheck_z3.py benchmarks/smtcomp                                        # full Z3 check (~47 min)
+python scripts/disguise_benchmarks.py benchmarks/smtcomp/math-unsolved --max-vars 30
+python scripts/disguise_benchmarks.py benchmarks/smtcomp/math-solved-cubes --max-vars 30
+python scripts/recheck_z3.py benchmarks/smtcomp/math-unsolved-disguised benchmarks/smtcomp/math-solved-cubes-disguised
+python scripts/enumerate_baseline.py benchmarks/smtcomp/math-solved-cubes benchmarks/smtcomp/math-solved-cubes-disguised --bound 1000
+python scripts/enumerate_baseline.py benchmarks/smtcomp/math-unsolved benchmarks/smtcomp/math-unsolved-disguised --bound 300
+python scripts/enumerate_baseline.py benchmarks/smtcomp/math-open --bound 300
+python scripts/screen_z3.py --archive ../data/QF_NIA.tar.zst --workers 12               # screen-z3.csv (~7 min)
+python scripts/import_smtcomp.py --archive ../data/QF_NIA.tar.zst --subset real-ultimate real-verymax
+python scripts/recheck_z3.py benchmarks/smtcomp/real-ultimate benchmarks/smtcomp/real-verymax
+```
+
+Times are from a 24-thread Windows laptop. Every Z3 check uses the same settings as the synthetic set: 10 s per run, seeds 0–2 × {`default`, `qfnia`}. Importing, disguising and indexing are reproducible: sampling is seeded and the change of variables depends only on the seed, subset and id.
+
+### Index tiers
+
+`benchmarks/smtcomp/index.csv` has one row per QF_NIA instance: SMT-LIB status, size, years run, attempts, solves, fastest solve and tier. Competition runs have a 20-minute limit.
+
+| Tier | Meaning | QF_NIA |
+|---|---|---|
+| `unsolved-sat` | no competition solver ever decided it (2022–2026); status sat | 189 |
+| `unsolved-unknown` | never decided; status unknown (may be unsat) | 2,664 |
+| `unsolved-unsat` | never decided; status unsat (no model to find) | 208 |
+| `solved-sat` | decided by at least one solver; status sat | 13,220 |
+| `solved-other` | decided by at least one solver; status unsat or unknown | 6,976 |
+| `not-run` | not run in any year 2022–2026 | 2,195 |
+
+### Subsets
+
+| Subset | n | What it is | Z3 4.16 | Brute force |
+|---|---|---|---|---|
+| `math-unsolved` | 133 | MathProblems, `unsolved-sat`: 97 sums of three cubes (x³+y³+z³ = k), 9 taxicab numbers, 27 magic/semi-magic squares of powers | 0 sat | none of the 97 cube instances has a solution with all \|xᵢ\| ≤ 300; the rest have too many variables |
+| `math-unsolved-disguised` | 111 | the 111 of the above with ≤ 30 variables, disguised | 0 sat | as above |
+| `math-solved-cubes` | 100 | seeded sample of the 643 `solved-sat` sums of three cubes | 24 sat | 98 within ±1000 |
+| `math-solved-cubes-disguised` | 100 | the same, disguised | 27 sat | 99 within ±1000 |
+| `math-open` | 45 | MathProblems, `unsolved-unknown`, incl. the 7 open sum-of-three-cubes cases below 1000 (114, 390, 627, 633, 732, 921, 975) | 0 sat | none within 300 for the 7; rest too large |
+| `real-ultimate` | 29 | UltimateAutomizer verification conditions, `unsolved-unknown`, 3–6 variables, `div`/`mod`/`let` | 28 unknown, 1 unsat | — |
+| `real-verymax` | 237 | VeryMax termination conditions, `solved-sat`, ≤ 20 KB, roughly 45–120 variables, that one screen run did not solve | 191 sat, **46 unknown** | — |
+
+**Disguise** (`niabench.disguise`): the variables are replaced by x = M·y, with M a random integer matrix with integer inverse, and every term is expanded into monomials. Integer solutions map one-to-one, so answers stay exactly checkable and translate back with M, which is stored in `meta.json`. `x^3 + y^3 + z^3 = 42` becomes a 10-term cubic that no longer looks like a sum of three cubes. Comparing original and disguised separates **recalling a published solution** from **finding one**.
+
+### Extra `meta.json` fields
+
+There is no `planted_model`. `ground_truth` is the SMT-LIB `:status`, and `unknown` may also be unsat.
+
+| Field | Contents |
+|---|---|
+| `subset` | Subset name, description and seed. |
+| `source` | Release, logic, original path (e.g. `20220315-MathProblems/STC_0042.smt2`), family, size, sha256 of the original file, status, assertion count. |
+| `competition` | Tier, attempts, solves, fastest solve, and every SMT-COMP run 2022–2026 (year, solver, result, wall time). |
+| `formula` | Variable and constraint counts. For files read through Z3: `"parser": "z3"` and `variables`, the renaming from `formula.txt` names (x1, …) to the names in `formula.smt2`. |
+| `disguise_of`, `disguise` | Disguised copies only: the original folder and the change of variables (`matrix`, `inverse`, variable names, seed). |
+| `enumeration_baseline` | Brute force (`scripts/enumerate_baseline.py`): bound requested and reached, points checked, `complete`, solution, time. `complete: false` with `max_points: null` means the formula had too many variables to search further. |
+
+### Checking answers
+
+```sh
+python scripts/check_answer.py benchmarks/smtcomp/math-solved-cubes/000001 x=1 y=1 z=2
+python scripts/check_answer.py benchmarks/smtcomp/real-verymax/000002-unknown --from-file reply.txt
+```
+
+Use the variable names shown in `formula.txt`. The checker uses `Formula.evaluate` for formulas in our fragment and Z3 for the rest (`niabench.answers`). `--from-file` reads `name = value` lines, such as the end of an LLM reply.
+
+### Caveats
+
+- **Never show `formula.smt2` to an LLM.** It is the original file, and its header names the problem (e.g. "Sum of three cubes"). Prompts are built from the parsed formula (`prompt_for_benchmark`), and `formula.txt` has a neutral title.
+- **Recall:** the `math-unsolved` answers are published results of large computer searches (k = 33 and 42 have 16–17-digit solutions). An LLM solving the original but not the disguised version is recall, not reasoning.
+- **Z3's success here is fragile.** Of the cube instances, 16 are solved in both forms, 8 only in the original and 11 only disguised. On VeryMax, `default`/seed 0 solved 1 of 45 instances that every other configuration solved 21–31 of. Use all 6 runs, not one.
+- **The screen is only a pre-filter** (one configuration). `real-verymax` contains everything it reported unknown, and the full check decides.
+- **Brute-force boxes are in each form's own variables,** so original and disguised results are not directly comparable. For example, `math-solved-cubes/000032` has no solution within ±1000 in the original form but one in the disguised form.
+- **`real-ultimate/000008` (`hard-ll.c_3`) is unsat in all 6 runs in under 0.01 s,** though every 2023–24 competitor timed out. Cross-check with cvc5 before claiming it.
+- **Don't oversubscribe the CPU.** Each check runs 6 Z3 processes at once, and the screen runs `--workers` at once. With too few free cores, runs time out and get labelled unknown.
 
 ## How generation works
 
@@ -197,7 +298,7 @@ T ::= c | x | c·T | T + T | T − T | T × T | div(T, c) | mod(T, c)    (c ≠ 
 2. **Generator improvements to consider:**
    - drop formulas that Z3's `simplify` makes trivial;
    - run candidates in parallel.
-3. **Build the SMT-COMP `QF_NIA` set** (see the TA feedback below).
+3. **Done: build the SMT-COMP `QF_NIA` set.** See [SMT-COMP benchmarks](#smt-comp-benchmarks).
 4. **Write the LLM harness:** prompt with the infix form, parse σ, check it, and add the RQ2 refine loop.
 
 ## Research ideas
@@ -241,6 +342,7 @@ T ::= c | x | c·T | T + T | T − T | T × T | div(T, c) | mod(T, c)    (c ≠ 
 - Use the published competition results to find instances that no competing solver solved, or that are marked `unknown`. These are the headline targets: an LLM-found model for one of them can be checked by substitution, and it would be a notable result.
 - Compare against the competition solvers' published results, not only against Z3.
 - These instances usually have no known model, so only successes can be counted. Report them separately from the synthetic split (dataset (b) in the proposal).
+- **Status:** done. See [SMT-COMP benchmarks](#smt-comp-benchmarks).
 
 ## Key related work
 

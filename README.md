@@ -41,13 +41,14 @@ Z3 returns `unknown` after 60 s. But 377 = 13 × 29, so the two factors must be 
 1. **Benchmark generation.** Fix a hidden assignment σ with magnitudes sampled log-uniformly over 1–10⁴. Generate random formulas from a quantifier-free NIA grammar (`+ − × ÷ mod`, comparisons, `∧ ∨ → ¬`). Pin each term to its value under σ, so every formula is satisfiable by construction.
 2. **Filtering.** Keep a formula only if Z3 returns `unknown` across several random seeds and both solver configurations (default and `QF_NIA`).
 3. **Stratification.** Label each instance *enumeration-easy* or *enumeration-hard* by running a bounded search for any solution with |xᵢ| ≤ B.
-4. **Evaluation.** Use a held-out split of the synthetic set, plus real SMT-LIB `QF_NIA` benchmarks on which Z3 returns `unknown`. Metrics are *solve rate* (RQ1) and *assist rate* (RQ2), reported per stratum. Refuted guesses are reported separately.
+4. **Evaluation.** Use a held-out split of the synthetic set, plus real SMT-LIB `QF_NIA` benchmarks with their SMT-COMP history (`benchmarks/smtcomp/`), including instances no competition solver solved. Metrics are *solve rate* (RQ1) and *assist rate* (RQ2), reported per stratum. Refuted guesses are reported separately.
 5. **Baselines.** Bounded enumeration, Z3 with a longer timeout and other tactics, and a pre-trained LLM prompted zero-shot and few-shot.
 
 ## Results so far
 
 See [`RESULTS.md`](RESULTS.md) for the full log.
 
+- **SMT-COMP set (no LLM yet):** 189 `QF_NIA` instances with status sat were never solved by any SMT-COMP solver in 2022–2026; 133 of them are famous number-theory problems (sums of three cubes, taxicab numbers, magic squares) whose answers are published, so we also built disguised copies to tell recall from reasoning. On sums of three cubes that competitors did solve, brute force finds 98/100 while Z3 4.16 finds 24/100. Among real-world VeryMax instances, 46 have a known solution but defeat Z3 in all six runs.
 - **First end-to-end test (one run):** with a naive prompt, `deepseek-flash` found a correct model for a 3-variable, degree-3 benchmark, x1 = 90, x2 = 210, x3 = −3, where brute-force search up to |xᵢ| ≤ 20 finds nothing. It took 312 s. Z3 solves the same benchmark in about 2 s with one of its three random seeds and times out with the other two, so this isn't yet a case of the LLM beating Z3.
 
 ## Setup
