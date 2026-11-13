@@ -36,10 +36,20 @@ class RunResult:
     result: str  # "sat" | "unsat" | "unknown" | "killed" | "error"
     time_s: float | None = None
     reason: str | None = None
-    model: dict[str, int] | None = field(default=None)
+    model: dict[str, int | bool | str] | None = field(default=None)
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def _model_value(v) -> int | bool | str:
+    import z3
+
+    if z3.is_int_value(v):
+        return v.as_long()
+    if z3.is_true(v) or z3.is_false(v):
+        return z3.is_true(v)
+    return str(v)
 
 
 def _worker(index: int, smt2: str, strategy: str, seed: int, timeout_ms: int, out: mp.Queue) -> None:
@@ -59,7 +69,7 @@ def _worker(index: int, smt2: str, strategy: str, seed: int, timeout_ms: int, ou
             m = solver.model()
             # Only the variables (arity-0 constants); models may also contain interpretations
             # of Z3's internal functions such as div0/mod0, which are not part of the answer.
-            model = {str(d): m[d].as_long() for d in m.decls() if d.arity() == 0}
+            model = {str(d): _model_value(m[d]) for d in m.decls() if d.arity() == 0}
         elif result == z3.unknown:
             reason = solver.reason_unknown()
         out.put((index, RunResult(strategy, seed, str(result), elapsed, reason, model)))

@@ -106,3 +106,10 @@ def test_recheck_never_checked_benchmark(tmp_path):
     assert (old, new, target) == (None, "sat", folder)
     meta = json.loads((folder / META_FILE).read_text(encoding="utf-8"))
     assert meta["z3_verdict"] == "sat" and len(meta["z3"]["runs"]) == 2
+
+
+def test_model_includes_boolean_variables():
+    smt2 = "(declare-const x Int)(declare-const p Bool)(assert (and p (= (* x x) 9)))"
+    runs = run_z3(smt2, SolverConfig(timeout_s=5, seeds=(0,), strategies=("default",)))
+    assert runs[0].result == "sat", runs[0]
+    assert runs[0].model["p"] is True and runs[0].model["x"] ** 2 == 9

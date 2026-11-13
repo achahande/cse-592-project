@@ -26,6 +26,8 @@ from .storage import format_id, next_id, write_benchmark
 
 SOURCE = "SMT-LIB 2025 release, non-incremental (https://zenodo.org/records/16740866), CC BY 4.0"
 MATH_PROBLEMS = "20220315-MathProblems"
+VERYMAX = "20170427-VeryMax"
+ULTIMATE = "20230321-UltimateAutomizerSvcomp2023"
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,7 @@ class Subset:
     name_prefix: str = ""  # keep only instances whose file name starts with this
     sample: int | None = None  # random sample of this size (seeded); None keeps all
     max_bytes: int | None = None
+    screened: str | None = None  # keep only instances with this result in the Z3 screen (see niabench.screen)
 
 
 SUBSETS: dict[str, Subset] = {s.name: s for s in (
@@ -46,17 +49,29 @@ SUBSETS: dict[str, Subset] = {s.name: s for s in (
            tiers=(SOLVED_SAT,), families=(MATH_PROBLEMS,), name_prefix="STC_", sample=100),
     Subset("math-open", "MathProblems with status unknown that no competition solver ever solved",
            tiers=(UNSOLVED_UNKNOWN,), families=(MATH_PROBLEMS,)),
+    Subset("real-ultimate", "UltimateAutomizer verification conditions (status unknown) no competition solver solved",
+           tiers=(UNSOLVED_UNKNOWN,), families=(ULTIMATE,)),
+    Subset("real-verymax", "VeryMax termination conditions (status sat, <= 20 KB) some competition solver solved "
+           "but a single 10 s Z3 run did not", tiers=(SOLVED_SAT,), families=(VERYMAX,), max_bytes=20_000,
+           screened="unknown", sample=50),
 )}
 
 
-def select(rows: Sequence[IndexRow], subset: Subset, seed: int = 0) -> list[IndexRow]:
-    """The subset's instances, sorted by path. Sampling depends only on the seed and the subset name."""
+def select(rows: Sequence[IndexRow], subset: Subset, seed: int = 0,
+           screen: Mapping[str, str] | None = None) -> list[IndexRow]:
+    """The subset's instances, sorted by path. Sampling depends only on the seed and the subset name.
+
+    `screen` maps instance paths to Z3 screen results; it is required by subsets with `screened` set.
+    """
+    if subset.screened is not None and screen is None:
+        raise ValueError(f"subset {subset.name!r} needs the Z3 screen results (run scripts/screen_z3.py first)")
     chosen = [
         r for r in rows
         if r.tier in subset.tiers
         and r.family in subset.families
         and r.path.rsplit("/", 1)[-1].startswith(subset.name_prefix)
         and (subset.max_bytes is None or (r.bytes is not None and r.bytes <= subset.max_bytes))
+        and (subset.screened is None or screen.get(r.path) == subset.screened)
     ]
     chosen.sort(key=lambda r: r.path)
     if subset.sample is not None and len(chosen) > subset.sample:
@@ -131,12 +146,12 @@ def readable_form(smt2: str, title: str) -> tuple[str | None, dict | None]:
 
 
 def import_subset(archive: Path, logic: str, rows: Sequence[IndexRow], attempts: Mapping[str, Sequence[Attempt]],
-                  subset: Subset, out_root: Path, seed: int = 0) -> list[Path]:
+                  subset: Subset, out_root: Path, seed: int = 0, screen: Mapping[str, str] | None = None) -> list[Path]:
     """Write the subset's instances to out_root/<subset name>/; the folder must be empty or absent."""
     out_dir = out_root / subset.name
     if next_id(out_dir) != 1:
         raise FileExistsError(f"{out_dir} already has benchmarks; delete it to re-import")
-    chosen = select(rows, subset, seed)
+    chosen = select(rows, subset, seed, screen)
     texts = read_instances(archive, logic, [r.path for r in chosen])
     folders = []
     for bench_id, row in enumerate(chosen, start=1):
