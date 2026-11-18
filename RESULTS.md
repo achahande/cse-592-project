@@ -45,6 +45,24 @@ Every Z3 model on the cube instances was checked to sum to k, translating disgui
 
 ---
 
+## 2026-11-18 · Clause count m = 3, 4, 5 (unbounded, n = 4)
+
+**Setup:** 100 benchmarks each with m = 4 and m = 5 clauses, stored in `benchmarks/synth/unbounded/n4_m4/` and `n4_m5/` (seeds 304, 305). Everything else is the same as the m = 3 set in `unbounded/n4/`: unbounded preset, n = 4, k = 1, d = 3, D = 3, Z3 4.16.0, 10 s per run, seeds 0–2 × {`default`, `qfnia`}. Run one batch at a time. Wall time was 326 s and 268 s.
+
+| m (clauses) | Z3 `unknown` | Seed-sensitive `sat` | `error` |
+|---|---|---|---|
+| 3 (`n4/`) | 11 | 12 | 0 |
+| 4 (`n4_m4/`) | 7 | 14 | 1 |
+| 5 (`n4_m5/`) | 6 | 13 | 0 |
+
+**Takeaways**
+
+- **More clauses did not make instances harder for Z3; if anything, the reverse.** The hypothesis that m = 3 leaves formulas under-constrained isn't supported at n = 4. With 100 per cell the difference between 11 and 6–7 is within noise, but there's no sign of improvement. More constraints probably give Z3 more to propagate.
+- **Z3 4.16 crashed natively in the `qfnia` tactic** on two m = 4 instances (exit −6, abort; exit −11, segfault). A recheck turned `000056` into `unknown`, so that crash was nondeterministic. **`000068` crashes again reproducibly**: a candidate Z3 bug report. Its verdict stays `error`, which is never counted as unsolved.
+- The generator's summary line used to count `error` verdicts as "Z3-solved". It now reports them separately.
+
+---
+
 ## 2026-11-11 · Z3 on 800 synthetic benchmarks (n = 2–5)
 
 **Setup:** 100 benchmarks for each preset (bounded, unbounded) and each number of variables n ∈ {2, 3, 4, 5}. All other knobs are at their defaults: m = 3 clauses, k = 1, d = 3, D = 3. Z3 4.16.0, 10 s per run, seeds 0–2 × {`default`, `qfnia`}. Every instance is kept (`--solved-fraction 1`). Seeds are 102–105 (bounded) and 202–205 (unbounded). Stored in `benchmarks/synth/<preset>/n<k>/`. Configurations ran one at a time on a 10-core Mac. Total wall time was about 18 min.

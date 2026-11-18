@@ -1,0 +1,151 @@
+{
+  "id": "000053",
+  "ground_truth": "sat",
+  "z3_verdict": "sat",
+  "z3_timeout_s": 10.0,
+  "planted_model": {
+    "x1": 1,
+    "x2": 3,
+    "x3": 2040,
+    "x4": 397000
+  },
+  "generator": {
+    "version": "0.1.0",
+    "seed": "305-52",
+    "config": {
+      "num_vars": 4,
+      "num_clauses": 5,
+      "max_clause_width": 1,
+      "max_depth": 3,
+      "max_degree": 3,
+      "magnitude_exp": 8.0,
+      "value_bound": null,
+      "min_degree": 2,
+      "eq_fraction": 0.8,
+      "negation_prob": 0.2,
+      "const_max": 10,
+      "leaf_var_prob": 0.7,
+      "stop_prob": 0.3,
+      "op_weights": [
+        [
+          "*",
+          3.0
+        ],
+        [
+          "+",
+          2.0
+        ],
+        [
+          "-",
+          2.0
+        ],
+        [
+          "scale",
+          1.0
+        ],
+        [
+          "div",
+          0.5
+        ],
+        [
+          "mod",
+          0.5
+        ]
+      ]
+    }
+  },
+  "formula": {
+    "num_vars": 4,
+    "num_clauses": 5,
+    "max_degree": 2,
+    "readable": [
+      "x2*x4 = 1191000",
+      "not ((x1 - x3)*(x4 + 7) - (-9 - (x4 + 7)) = -809100267)",
+      "-8*mod(x4, -3)*(x1 + 5) = -48",
+      "-3*x3 + x1^2 + x4 = 390881",
+      "-18*(x1 - x1)*(3 - x4 + mod(x3, 2)) <= mod(9*x1*(x4 - x4), 6)"
+    ]
+  },
+  "z3": {
+    "version": "4.16.0",
+    "timeout_s": 10.0,
+    "verdict": "sat",
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "sat",
+        "time_s": 0.010286209057085216,
+        "reason": null,
+        "model": {
+          "x4": 1,
+          "x3": -130293,
+          "x2": 1191000,
+          "x1": 1
+        }
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 3.0225855000317097,
+        "reason": "smt tactic failed to show goal to be sat/unsat (incomplete (theory arithmetic))",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "sat",
+        "time_s": 0.029319999972358346,
+        "reason": null,
+        "model": {
+          "x4": -7940,
+          "x3": -132940,
+          "x2": -150,
+          "x1": 1
+        }
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "sat",
+        "time_s": 0.01184625003952533,
+        "reason": null,
+        "model": {
+          "x4": 1,
+          "x3": -130293,
+          "x2": 1191000,
+          "x1": 1
+        }
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 3.149942290969193,
+        "reason": "smt tactic failed to show goal to be sat/unsat (incomplete (theory arithmetic))",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "sat",
+        "time_s": 0.026685499935410917,
+        "reason": null,
+        "model": {
+          "x4": -7940,
+          "x3": -132940,
+          "x2": -150,
+          "x1": 1
+        }
+      }
+    ]
+  },
+  "enumeration": {
+    "bound": 20,
+    "points_checked": 0,
+    "complete": false,
+    "solution": null,
+    "stratum": "unlabeled"
+  }
+}

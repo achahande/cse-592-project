@@ -1,0 +1,8 @@
+# Benchmark 000075
+# Variables: x1, x2, x3, x4 (integers)
+# Every numbered constraint must hold.
+
+1. x4 + x4 - 56 - (x2 - x2)*x2 = 11680258
+2. 42 - x2*x4*(x4 + x1) = 50220056918694611259
+3. (x2 - x2 + x4 - x2)*(x4 - x3) = 42652114789840
+4. x4 + 1 + x3^2 = 61268183

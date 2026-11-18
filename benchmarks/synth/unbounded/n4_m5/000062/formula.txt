@@ -1,0 +1,9 @@
+# Benchmark 000062
+# Variables: x1, x2, x3, x4 (integers)
+# Every numbered constraint must hold.
+
+1. 6 - (x1^2 + 35) = -3433638
+2. -1*(-4 - x3)*x3*x4 = 96985544811
+3. x1*(x2 - 6)*10*x4 = 84269212131100
+4. x1*x2 + x2 + x4 = 6215871
+5. not (x2*x3 = -500198)

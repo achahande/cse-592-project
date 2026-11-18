@@ -74,7 +74,7 @@ def main() -> None:
     out = args.out or REPO_ROOT / "benchmarks" / "synth" / args.preset
     stats = run(out, args.count, cfg, seed=args.seed, max_attempts=args.max_attempts)
     print(f"\nkept {stats.kept}/{stats.attempts} candidates "
-          f"({stats.kept_unsolved} Z3-unsolved, {stats.kept_solved} Z3-solved; "
+          f"({stats.kept_unsolved} Z3-unsolved, {stats.kept_solved} Z3-solved, {stats.kept_error} Z3-error; "
           f"duplicates {stats.duplicates}, verdicts {stats.by_verdict}) → {out}")
 
 

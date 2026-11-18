@@ -41,12 +41,13 @@ class Stats:
     attempts: int = 0
     kept_unsolved: int = 0
     kept_solved: int = 0
+    kept_error: int = 0  # a Z3 run crashed and none decided; not counted as solved or unsolved
     duplicates: int = 0
     by_verdict: dict[str, int] = field(default_factory=dict)
 
     @property
     def kept(self) -> int:
-        return self.kept_unsolved + self.kept_solved
+        return self.kept_unsolved + self.kept_solved + self.kept_error
 
 
 def _meta(bench_id: int, attempt_seed: str, cfg: PipelineConfig, formula, sigma, runs, enum) -> dict:
@@ -121,7 +122,9 @@ def run(
         folder = write_benchmark(out_dir, bench_id, smt2, readable, meta, tag=None if solved else UNKNOWN_TAG)
         log(f"attempt {stats.attempts}: z3 {result}, {enum.stratum} → {folder}")
         bench_id += 1
-        if solved:
+        if result == "error":
+            stats.kept_error += 1
+        elif solved:
             stats.kept_solved += 1
         else:
             stats.kept_unsolved += 1

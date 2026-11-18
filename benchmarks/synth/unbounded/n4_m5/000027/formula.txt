@@ -1,0 +1,9 @@
+# Benchmark 000027
+# Variables: x1, x2, x3, x4 (integers)
+# Every numbered constraint must hold.
+
+1. x4 + 9 + 6 - x4 + 27*x3^2 = 787184120263227
+2. -1*(x4^2 + x4 - x2) = -8
+3. 18*x1*x3 = 549619732159344
+4. 12*x4 + x2 + 5*x1 < -8*(x2 + x2)*(-50*x3)
+5. x3*(x3 + x1)*(x3 - x2) = -322294570305070301792
