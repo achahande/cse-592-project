@@ -4,6 +4,46 @@ A running record of experiments, newest first. Each entry gives enough detail to
 
 ---
 
+## 2026-11-22 · deepseek-flash on 10 Z3-unknown synthetic benchmarks
+
+**Setup**
+
+- **Benchmarks:** 10 picked at random (seed 592) from the 45 synthetic folders ending in `-unknown`, i.e. no `sat` in any of the 6 Z3 runs (4.16.0, 10 s, seeds 0–2 × {`default`, `qfnia`}).
+- **LLM:** `deepseek-flash` (DeepSeek API), default settings of `scripts/ask_llm.py`, one call per benchmark, run one at a time.
+- **Prompt:** `full_model/naive_v1`, sha256 `ca4896ea040656f0069f128901c7e7fa5677469104eb4a1fa7d4c8ac7ecc05b2`.
+- **Check:** `scripts/check_answer.py <folder> --from-file <reply>`.
+- **Raw data:** `results/2026-11-22-deepseek-flash-synth-unknown/`: the 10 replies and `runs.csv` (time, tokens, check result per run).
+
+**Outcome: 7 / 10 solved, 0 wrong answers, 3 with no answer**
+
+| # | Benchmark | Time | Completion tokens | `check_answer` |
+|---|---|---|---|---|
+| 1 | `bounded/n3/000069-unknown` | 116 s | 26,821 | solved |
+| 2 | `unbounded/000013-unknown` | 312 s | 65,536 | no answer |
+| 3 | `unbounded/n3/000039-unknown` | 100 s | 23,384 | solved |
+| 4 | `unbounded/n3/000048-unknown` | 221 s | 51,764 | solved |
+| 5 | `unbounded/n3/000071-unknown` | 276 s | 65,536 | no answer |
+| 6 | `unbounded/n4/000004-unknown` | 117 s | 27,785 | solved |
+| 7 | `unbounded/n4/000052-unknown` | 119 s | 30,464 | solved |
+| 8 | `unbounded/n4_m4/000058-unknown` | 99 s | 24,922 | solved |
+| 9 | `unbounded/n4_m5/000003-unknown` | 300 s | 65,536 | no answer |
+| 10 | `unbounded/n5/000075-unknown` | 63 s | 14,970 | solved |
+
+Benchmark paths are under `benchmarks/synth/`. Almost all completion tokens are reasoning tokens (all but 18–34 per solved run).
+
+**Takeaways**
+
+- **Every answer the model gave was correct.** All 7 replies satisfy every constraint, including values up to 8 digits (e.g. `x3 = -66980630`).
+- **The 3 failures ran out of output tokens.** Each used exactly 65,536 reasoning tokens and returned an empty reply, so they are unfinished rather than wrong. Rerunning them with a larger `--max-tokens`, if the API allows it, would show whether more budget helps.
+- **Not a fair comparison with Z3 yet.** Solved runs took 1–4 min per call, while each Z3 run had 10 s. Z3 with a similar time budget on these 7 is the matching baseline.
+- **Not yet checked:** whether the answers equal the planted models (in each `meta.json`) or are different valid models.
+
+**Cost:** 1,722 s of calls (about 29 min), 2,491 prompt and 396,718 completion tokens. At DeepSeek's listed prices for `deepseek-flash` this is about $0.24 off-peak, $0.48 at peak.
+
+**Not saved:** the reasoning traces. `ask_llm.py` writes only the final reply to stdout.
+
+---
+
 ## 2026-11-12 · SMT-COMP QF_NIA set: competition history, Z3 4.16 and brute force
 
 **Setup**

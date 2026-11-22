@@ -1,0 +1,11 @@
+run,benchmark,reply_file,model,prompt,prompt_sha256_prefix,time_s,prompt_tokens,completion_tokens,reasoning_tokens,check_answer
+1,benchmarks/synth/bounded/n3/000069-unknown,reply01.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,115.8,203,26821,26803,solved
+2,benchmarks/synth/unbounded/000013-unknown,reply02.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,312.4,209,65536,65536,no answer
+3,benchmarks/synth/unbounded/n3/000039-unknown,reply03.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,99.6,256,23384,23362,solved
+4,benchmarks/synth/unbounded/n3/000048-unknown,reply04.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,221.4,226,51764,51742,solved
+5,benchmarks/synth/unbounded/n3/000071-unknown,reply05.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,275.5,275,65536,65536,no answer
+6,benchmarks/synth/unbounded/n4/000004-unknown,reply06.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,116.5,264,27785,27759,solved
+7,benchmarks/synth/unbounded/n4/000052-unknown,reply07.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,118.5,264,30464,30436,solved
+8,benchmarks/synth/unbounded/n4_m4/000058-unknown,reply08.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,98.8,287,24922,24894,solved
+9,benchmarks/synth/unbounded/n4_m5/000003-unknown,reply09.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,300.4,260,65536,65536,no answer
+10,benchmarks/synth/unbounded/n5/000075-unknown,reply10.txt,deepseek-flash,full_model/naive_v1,ca4896ea0406,62.8,247,14970,14936,solved
