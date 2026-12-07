@@ -11,6 +11,10 @@ Examples:
     python scripts/ask_llm.py --provider gemini "What is 13 * 29?"
     python scripts/ask_llm.py --prompt full_model/naive_v1 --benchmark benchmarks/synth/unbounded/000013-unknown
     python scripts/ask_llm.py --prompt single_variable/naive_v1 --benchmark <folder> --show-prompt
+    python scripts/ask_llm.py --prompt full_model/naive_v1 --benchmark <folder> --save results/<run>/<id>
+
+For experiments always use --save: it keeps the reasoning trace, which the plain
+reply drops, so each answer can be audited later.
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from niabench.llm.base import as_messages
 from niabench.llm.deepseek import MODELS as DEEPSEEK_MODELS, deepseek_client
 from niabench.llm.gemini import MODELS as GEMINI_MODELS, gemini_client
 from niabench.llm.prompts import prompt_for_benchmark
+from niabench.llm.record import save_run
 
 # provider name -> (client factory, known models). Add new providers here.
 PROVIDERS = {
@@ -46,6 +51,9 @@ def main() -> int:
     p.add_argument("--temperature", type=float)
     p.add_argument("--max-tokens", type=int)
     p.add_argument("--json", action="store_true", help="print the full response as JSON")
+    p.add_argument("--save", type=Path, metavar="DIR",
+                   help="also save reply.txt, reasoning.txt and run.json (request + full response) in DIR; "
+                        "use this for every experiment run")
     args = p.parse_args()
 
     if (args.template is None) != (args.benchmark is None):
@@ -53,6 +61,7 @@ def main() -> int:
     if sum(x is not None for x in (args.prompt, args.file, args.template)) != 1:
         p.error("give exactly one of: a prompt, --file, or --prompt with --benchmark")
 
+    template = None
     if args.template:
         messages, template = prompt_for_benchmark(args.template, args.benchmark)
         print(f"[prompt {template.name} sha256 {template.sha256[:12]}]", file=sys.stderr)
@@ -70,6 +79,11 @@ def main() -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
+    if args.save:
+        save_run(args.save, messages, response, provider=args.provider,
+                 prompt=template.name if template else None, prompt_sha256=template.sha256 if template else None,
+                 benchmark=args.benchmark, temperature=args.temperature, max_tokens=args.max_tokens)
+        print(f"[saved to {args.save}]", file=sys.stderr)
     if args.json:
         print(json.dumps(response.to_dict(), indent=2, ensure_ascii=False))
     else:
