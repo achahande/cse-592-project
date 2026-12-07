@@ -1,0 +1,26 @@
+[claude.ai app, incognito chat, Opus 5.5, high effort. Second run of the same prompt. No tool box appears in this copy, but the reply says it tried every x2 from -1000 to 1000, which implies code ran, or a tool box was lost in copying. Counted as WITH tools.
+Pasted by the user on 2026-12-07. The constraint numbers were lost in copying; the prompt sent was prompts/01_bounded_n3_000069-unknown.txt.]
+
+The answer is x1 = 164, x2 = 807, x3 = -337.
+
+Method. Rewritten, the constraints are:
+
+9·x1·(x1 + x2) + 14·x3 = 1428478
+x1 + x2² + x3 = 651076
+x2 ≠ 13
+
+From the second equation, x3 = 651076 − x1 − x2². Putting that into the first equation gives a quadratic in x1:
+
+9x1² + (9x2 − 14)x1 + 14(651076 − x2²) − 1428478 = 0
+
+I tried every x2 from −1000 to 1000. A given x2 gives an integer x1 only when the quadratic's discriminant is a perfect square and the root divides out evenly. Only x2 = 807 worked in that range, so there may be other solutions with larger values of x2, but I only need one.
+
+Check:
+
+x1 + x2 = 971, and 9·164·971 = 1433196. Then 1433196 + 14·(−337) = 1433196 − 4718 = 1428478. ✓
+164 + 807² − 337 − 8 = 164 + 651249 − 345 = 651068. ✓
+The third constraint only requires x2 ≠ 13, and 807 ≠ 13. ✓
+
+x1 = 164
+x2 = 807
+x3 = -337

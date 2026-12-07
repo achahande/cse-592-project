@@ -30,3 +30,22 @@ def test_parse_error_is_reported_not_hung():
 def test_max_parallel_must_be_positive():
     with pytest.raises(ValueError):
         run_z3(SAT, SolverConfig(seeds=(0,)), max_parallel=0)
+
+
+def test_cvc5_sat_with_model_and_unsat():
+    cfg = SolverConfig(timeout_s=10, seeds=(0, 1), strategies=("cvc5",))
+    results = run_z3(SAT, cfg, max_parallel=2)
+    assert [(r.strategy, r.seed) for r in results] == [("cvc5", 0), ("cvc5", 1)]
+    assert all(r.result == "sat" and r.model["x"] * r.model["y"] == 6 and r.model["x"] > r.model["y"] > 0
+               for r in results)
+    assert verdict(run_z3(UNSAT, SolverConfig(timeout_s=10, seeds=(0,), strategies=("cvc5",)))) == "unsat"
+
+
+def test_cvc5_parse_error_is_reported():
+    results = run_z3("(assert (= x 1))", SolverConfig(timeout_s=10, seeds=(0,), strategies=("cvc5",)))
+    assert verdict(results) == "error"
+
+
+def test_unknown_strategy_rejected():
+    with pytest.raises(ValueError):
+        SolverConfig(strategies=("yices",))

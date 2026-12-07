@@ -1,11 +1,14 @@
 #!/usr/bin/env python
-"""Give Z3 a time budget comparable to an LLM's, on benchmarks it left unknown at 10 s.
+"""Give an SMT solver (Z3 or cvc5) a time budget comparable to an LLM's, on benchmarks Z3 left unknown at 10 s.
 
 Two experiments, run in sequence on each benchmark:
   long      a few long runs (default: both strategies, seed 0, 300 s, 2 at a time)
   restarts  many short runs (default: both strategies, seeds 0-14, 10 s, 4 at a time)
 
-Results go into meta.json as "z3_long" and "z3_restarts". The original 10 s verdict
+Results go into meta.json as "<solver>_long" and "<solver>_restarts" (e.g. "z3_long",
+"cvc5_restarts"). With --solver cvc5 there is one strategy, so the run counts are kept
+equal to Z3's by using seeds: long = seeds 0-1 x 300 s, restarts = seeds 0-29 x 10 s.
+The original 10 s verdict
 ("z3_verdict", "z3") and the folder's -unknown tag are left unchanged.
 
 --calibrate checks that running k copies at once does not slow each copy down: it runs
@@ -15,6 +18,7 @@ the solve times. Keep the machine otherwise idle (and plugged in) while measurin
 Examples:
     python scripts/z3_budget.py --calibrate benchmarks/synth/unbounded/n4_m4/000017:qfnia:1
     python scripts/z3_budget.py benchmarks/synth/bounded/n3/000069-unknown
+    python scripts/z3_budget.py --solver cvc5 --long-parallel 2 --restart-parallel 2 <folders>
 """
 
 from __future__ import annotations
@@ -26,9 +30,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import z3
-
-from niabench.solver import STRATEGIES, SolverConfig, run_z3, verdict
+from niabench.solver import CVC5, STRATEGIES, SolverConfig, run_z3, solver_version, verdict
 from niabench.storage import META_FILE, read_benchmark
 
 
@@ -38,7 +40,8 @@ def experiment(smt2: str, cfg: SolverConfig, max_parallel: int) -> dict:
     wall = time.monotonic() - start
     decided = [r.time_s for r in results if r.result in ("sat", "unsat")]
     return {
-        "version": z3.get_version_string(),
+        "solver": "cvc5" if cfg.strategies == (CVC5,) else "z3",
+        "version": solver_version(cfg.strategies[0]),
         "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "timeout_s": cfg.timeout_s,
         "seeds": list(cfg.seeds),
@@ -82,6 +85,7 @@ def calibrate(spec: str, widths: list[int]) -> None:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("benchmarks", nargs="*", type=Path)
+    p.add_argument("--solver", choices=["z3", "cvc5"], default="z3")
     p.add_argument("--calibrate", nargs="+", metavar="FOLDER:STRATEGY:SEED",
                    help="measure parallel slowdown on these fixed runs instead of running experiments")
     p.add_argument("--widths", type=int, nargs="+", default=[1, 2, 4], help="copies at once for --calibrate")
@@ -101,12 +105,17 @@ def main() -> None:
     if not args.benchmarks:
         p.error("give benchmark folders or --calibrate")
 
+    if args.solver == "z3":
+        strategies, long_seeds, restart_seeds = STRATEGIES, tuple(args.long_seeds), tuple(range(args.restart_seeds))
+    else:  # one strategy: double the seeds so the run counts match Z3's two strategies
+        n_long = 2 * len(args.long_seeds)
+        strategies, long_seeds, restart_seeds = (CVC5,), tuple(range(n_long)), tuple(range(2 * args.restart_seeds))
     experiments = {
-        "z3_long": (SolverConfig(timeout_s=args.long_timeout, seeds=tuple(args.long_seeds), strategies=STRATEGIES),
-                    args.long_parallel),
-        "z3_restarts": (SolverConfig(timeout_s=args.restart_timeout, seeds=tuple(range(args.restart_seeds)),
-                                     strategies=STRATEGIES),
-                        args.restart_parallel),
+        f"{args.solver}_long": (SolverConfig(timeout_s=args.long_timeout, seeds=long_seeds, strategies=strategies),
+                                args.long_parallel),
+        f"{args.solver}_restarts": (SolverConfig(timeout_s=args.restart_timeout, seeds=restart_seeds,
+                                                 strategies=strategies),
+                                    args.restart_parallel),
     }
     for folder in args.benchmarks:
         smt2, meta = read_benchmark(folder)

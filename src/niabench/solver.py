@@ -1,6 +1,9 @@
-"""Running Z3 on an SMT-LIB script under several seeds and strategies.
+"""Running SMT solvers on an SMT-LIB script under several seeds and strategies.
 
-Each run happens in its own process with a hard deadline, because Z3's own
+Strategies: Z3's default solver ("default"), Z3's QF_NIA tactic ("qfnia") and cvc5
+("cvc5"). The defaults, used by benchmark generation, are the two Z3 strategies.
+
+Each run happens in its own process with a hard deadline, because a solver's own
 timeout is not always honored on non-linear integer problems.
 """
 
@@ -11,7 +14,9 @@ import queue
 import time
 from dataclasses import asdict, dataclass, field
 
-STRATEGIES = ("default", "qfnia")
+STRATEGIES = ("default", "qfnia")  # Z3; the default for generation and filtering
+CVC5 = "cvc5"
+ALL_STRATEGIES = STRATEGIES + (CVC5,)
 
 
 @dataclass(frozen=True)
@@ -22,9 +27,9 @@ class SolverConfig:
     grace_s: float = 5.0  # extra wall time (process start-up, Z3 overrunning its timeout)
 
     def __post_init__(self) -> None:
-        unknown = set(self.strategies) - set(STRATEGIES)
+        unknown = set(self.strategies) - set(ALL_STRATEGIES)
         if unknown:
-            raise ValueError(f"unknown strategies {sorted(unknown)}; choose from {STRATEGIES}")
+            raise ValueError(f"unknown strategies {sorted(unknown)}; choose from {ALL_STRATEGIES}")
         if self.timeout_s <= 0 or not self.seeds:
             raise ValueError("need timeout_s > 0 and at least one seed")
 
@@ -52,8 +57,60 @@ def _model_value(v) -> int | bool | str:
     return str(v)
 
 
+def solver_version(strategy: str) -> str:
+    if strategy == CVC5:
+        from importlib.metadata import version
+
+        return version("cvc5")
+    import z3
+
+    return z3.get_version_string()
+
+
+def _cvc5_value(term) -> int | bool | str:
+    if term.isIntegerValue():
+        return term.getIntegerValue()
+    if term.isBooleanValue():
+        return term.getBooleanValue()
+    return str(term)
+
+
+def _run_cvc5(smt2: str, seed: int, timeout_ms: int) -> RunResult:
+    import cvc5
+
+    tm = cvc5.TermManager()
+    solver = cvc5.Solver(tm)
+    solver.setOption("produce-models", "true")
+    solver.setOption("tlimit-per", str(timeout_ms))
+    solver.setOption("seed", str(seed))
+    symbols = cvc5.SymbolManager(tm)
+    parser = cvc5.InputParser(solver, symbols)
+    parser.setStringInput(cvc5.InputLanguage.SMT_LIB_2_6, smt2, "formula")
+    # Run the declarations and assertions; check-sat ourselves to time it alone.
+    while not (cmd := parser.nextCommand()).isNull():
+        if str(cmd).startswith("(check-sat"):
+            break
+        cmd.invoke(solver, symbols)
+    start = time.perf_counter()
+    result = solver.checkSat()
+    elapsed = time.perf_counter() - start
+    model, reason = None, None
+    if result.isSat():
+        model = {str(t): _cvc5_value(solver.getValue(t)) for t in symbols.getDeclaredTerms()
+                 if not t.getSort().isFunction()}
+        outcome = "sat"
+    elif result.isUnsat():
+        outcome = "unsat"
+    else:
+        outcome, reason = "unknown", str(result.getUnknownExplanation())
+    return RunResult(CVC5, seed, outcome, elapsed, reason, model)
+
+
 def _worker(index: int, smt2: str, strategy: str, seed: int, timeout_ms: int, out: mp.Queue) -> None:
     try:
+        if strategy == CVC5:
+            out.put((index, _run_cvc5(smt2, seed, timeout_ms)))
+            return
         import z3
 
         for param in ("smt.random_seed", "sat.random_seed", "nlsat.seed"):

@@ -1,0 +1,18 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3, x4 that satisfy every constraint below.
+
+1. -6*x4*(-5*x3 + 1) < x3*(x4 + x4 + x4 + x3)
+2. -7*x1 + x1^2 - (x3 - 8 - (x4 - x4)) = 2856396
+3. -72*(x1*x4 + x2) = -280056312
+4. 3*x2*x4*(div(x1, -3) - x4) = -3360620448
+
+div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.

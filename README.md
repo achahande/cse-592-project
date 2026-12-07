@@ -54,6 +54,7 @@ See [`RESULTS.md`](RESULTS.md) for the full log.
 ## Setup
 
 - Z3 version **4.16.0** (Python bindings: `z3-solver==4.16.0.0`)
+- cvc5 version **1.4.2** (Python bindings: `cvc5==1.4.2`), the second solver for comparisons
 
 ```sh
 pip install -r requirements.txt

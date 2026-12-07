@@ -1,0 +1,5 @@
+run,benchmark,folder,model,setting,chat,tools_used,thinking_time_s,total_time_s,check_answer,notes
+01,benchmarks/synth/bounded/n3/000069-unknown,runs/01,claude-opus-5.5 (claude.ai app),high,incognito,no,64,,solved,"Thought for 1m 4s (app-reported); total not measured; method: eliminate x3, discriminant perfect square, modular sieve mod 5/7/11/13"
+01,benchmarks/synth/bounded/n3/000069-unknown,runs/01-with-tools-a,claude-opus-5.5 (claude.ai app),high,incognito,yes (Python via Bash),,,solved,"code execution was on; brute-force x2 in [-3000,3000] over the discriminant; not part of the tools-off comparison"
+01,benchmarks/synth/bounded/n3/000069-unknown,runs/01-with-tools-b,claude-opus-5.5 (claude.ai app),high,incognito,likely (search over x2 in [-1000,1000]),,,solved,"no tool box in the copy, but the described search implies code; not part of the tools-off comparison"
+02,benchmarks/synth/unbounded/000013-unknown,runs/02,claude-opus-5.5 (claude.ai app),high,incognito,no,679,,solved,"Thought for 11m 19s (app-reported); planted model; DeepSeek ran out of tokens and Z3 never solved this one; method: parity mod 8, reduce to quadratic in x3 per x2, scan x2"

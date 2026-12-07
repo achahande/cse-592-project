@@ -1,0 +1,15 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3 that satisfy every constraint below.
+
+1. x2*x3^2 - x2 != (x1 - x3)*(-8*x3) - (5*x1 - x1)
+2. 36*x1*(x2 + x2 + (-2*x3)) = 18606834647856
+3. x2*x3 - x1 - (x2 + 9 - 3) = 51722344301
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
