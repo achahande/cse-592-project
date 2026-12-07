@@ -4,59 +4,90 @@ A running record of experiments, newest first. Each entry gives enough detail to
 
 ---
 
-## 2026-12-07 · Z3 with a matched time budget on 3 DeepSeek-solved benchmarks
+## 2026-12-07 · Z3 with a matched time budget on all 7 DeepSeek-solved benchmarks
 
-**Question:** does Z3 solve benchmarks DeepSeek solved, if Z3 gets at least as much time as the LLM? This tests the main caveat of the 2026-11-22 entry (10 s per Z3 run vs. 1–4 min per LLM call).
+**Question:** does Z3 solve the benchmarks DeepSeek solved, if Z3 gets at least as much time as the LLM? This tests the main caveat of the 2026-11-22 entry (10 s per Z3 run vs. 1–4 min per LLM call).
 
 **Setup**
 
-- **Benchmarks:** 3 of the 7 that `deepseek-flash` solved on 2026-11-22 (runs #1, #3, #4 there):
+- **Benchmarks:** all 7 that `deepseek-flash` solved on 2026-11-22 (run numbers as in that entry). Paths are under `benchmarks/synth/`.
 
-  | Benchmark | Planted model | DeepSeek time | Completion tokens |
-  |---|---|---|---|
-  | `synth/bounded/n3/000069-unknown` | x1 = 164, x2 = 807, x3 = −337 | 116 s | 26,821 |
-  | `synth/unbounded/n3/000039-unknown` | x1 = 6,598, x2 = 16,152,418, x3 = 65,776 | 100 s | 23,384 |
-  | `synth/unbounded/n3/000048-unknown` | x1 = 14,807, x2 = 17,456,078, x3 = 2,964 | 221 s | 51,764 |
+  | # | Benchmark | Planted model | DeepSeek time | Completion tokens |
+  |---|---|---|---|---|
+  | 1 | `bounded/n3/000069-unknown` | x1 = 164, x2 = 807, x3 = −337 | 116 s | 26,821 |
+  | 3 | `unbounded/n3/000039-unknown` | x1 = 6,598, x2 = 16,152,418, x3 = 65,776 | 100 s | 23,384 |
+  | 4 | `unbounded/n3/000048-unknown` | x1 = 14,807, x2 = 17,456,078, x3 = 2,964 | 221 s | 51,764 |
+  | 6 | `unbounded/n4/000004-unknown` | x1 = −193,666, x2 = −1,256,753, x3 = 43, x4 = 1,381 | 117 s | 27,785 |
+  | 7 | `unbounded/n4/000052-unknown` | x1 = 2,751, x2 = −15,802, x3 = −66,980,630, x4 = 46 | 119 s | 30,464 |
+  | 8 | `unbounded/n4_m4/000058-unknown` | x1 = −4, x2 = 3,889,607, x3 = −2,856,344, x4 = −16 | 99 s | 24,922 |
+  | 10 | `unbounded/n5/000075-unknown` | x1 = 78,314, x2 = 8,737,345, x3 = 29,312,191, x4 = 108,348, x5 = −185 | 63 s | 14,970 |
 
-- **Z3:** 4.16.0, in two experiments run one after the other, on an otherwise idle Apple M5 laptop (4 performance + 6 efficiency cores) on AC power.
-  - **A, long runs:** 2 runs × 300 s ({`default`, `qfnia`}, seed 0), 2 at a time.
+- **Z3:** 4.16.0, in two experiments per benchmark, run one after the other, on an Apple M5 laptop (4 performance + 6 efficiency cores) on AC power.
+  - **A, long runs:** 2 runs × 300 s ({`default`, `qfnia`}, seed 0), side by side.
   - **B, restarts:** 30 runs × 10 s (seeds 0–14 × {`default`, `qfnia`}).
-- **How they ran:** 000069 ran alone, with B 4 at a time. 000039 and 000048 ran at the same time as each other, with B 2 at a time each. In both cases at most 4 Z3 processes ran at once.
+- **Parallelism:**
+  - **The final runs used at most 2 Z3 processes at once:** one benchmark at a time, with A's 2 runs side by side and B 2 at a time. That covers #1, #3, #4 and #6, the four Z3 never solved.
+  - **#7, #8 and #10 ran two benchmarks at once** (at most 4 Z3 processes).
+  - **The first runs of #1, #3, #4 and #6** used up to 4 processes at once, with the same outcome.
 - **Commands:**
-  - `python scripts/z3_budget.py benchmarks/synth/bounded/n3/000069-unknown`
-  - `python scripts/z3_budget.py --restart-parallel 2 <folder>`, two at once, for the other two.
+  - `python scripts/z3_budget.py --long-parallel 2 --restart-parallel 2 <folders>`, for the 2-process runs;
+  - `python scripts/z3_budget.py --restart-parallel 2 <folder>`, two at once, for #7, #8 and #10.
 - **Raw data:** `z3_long` and `z3_restarts` in each benchmark's `meta.json` (32 runs each). The original 10 s verdict and the `-unknown` tags are unchanged.
 
-**Calibration:** before the runs, we checked that running in parallel doesn't slow each run down. We timed a fixed (formula, strategy, seed) run alone and then as k identical copies at once (`z3_budget.py --calibrate`):
+**Calibration:** we timed a fixed (formula, strategy, seed) run alone and then as k identical copies at once (`z3_budget.py --calibrate`):
 
 | Fixed run | 1 at once | 2 at once | 4 at once |
 |---|---|---|---|
 | `unbounded/n4_m4/000017`, `qfnia`, seed 1 | 8.34 s | 1.03× | 1.08× |
 | `unbounded/n4_m5/000070`, `default`, seed 0 | 9.56 s | 1.02× | 1.02× |
 
-At most 8% slowdown at 4 at once, so the parallel results are comparable to sequential ones.
+Up to 4 at once, each run slows down by at most 8%. More than 4 at once is different; see "Efficiency cores" below.
 
-**Outcome: Z3 solves none of the 3 under either budget**
+**Outcome: DeepSeek 7 / 7. Z3 solves none with long runs and 3 with seed restarts.**
 
-| Benchmark | DeepSeek | Z3, original filter (6 × 10 s) | Z3, A (2 × 300 s = 600 s) | Z3, B (30 × 10 s = 300 s) |
-|---|---|---|---|---|
-| `bounded/n3/000069` | **solved**, 116 s | unknown | unknown (wall 300 s) | unknown (wall 81 s) |
-| `unbounded/n3/000039` | **solved**, 100 s | unknown | unknown (wall 300 s) | unknown (wall 151 s) |
-| `unbounded/n3/000048` | **solved**, 221 s | unknown | unknown (wall 300 s) | unknown (wall 151 s) |
+| # | Benchmark | DeepSeek | Z3, original filter (6 × 10 s) | Z3, A (2 × 300 s) | Z3, B (30 × 10 s) |
+|---|---|---|---|---|---|
+| 1 | `bounded/n3/000069` | **solved**, 116 s | unknown | unknown | unknown |
+| 3 | `unbounded/n3/000039` | **solved**, 100 s | unknown | unknown | unknown |
+| 4 | `unbounded/n3/000048` | **solved**, 221 s | unknown | unknown | unknown |
+| 6 | `unbounded/n4/000004` | **solved**, 117 s | unknown | unknown | unknown |
+| 7 | `unbounded/n4/000052` | **solved**, 119 s | unknown | unknown (+1 crash) | **sat**: 1 / 30 runs (`qfnia` seed 8, 6.1 s), +1 crash |
+| 8 | `unbounded/n4_m4/000058` | **solved**, 99 s | unknown | unknown | **sat**: 5 / 30 runs (seeds 3, 5, 7; 0.1–0.25 s) |
+| 10 | `unbounded/n5/000075` | **solved**, 63 s | unknown | unknown | **sat**: 2 / 30 runs (seed 2, both strategies, 4.6 s) |
 
-No Z3 run crashed; all 96 ended with `reason_unknown = timeout`.
+- **Every Z3 `sat` model passes `scripts/check_answer.py`.** On #7 and #8 Z3 found the planted model. On #10 it found a different valid one: x4 = −108,344, the other root of the constraint −4·x4 + x4² + … = 11,738,855,713, where the planted value is 108,348.
+- **Two crashes, both on #7:** `qfnia` seed 0 in A and `default` seed 9 in B (exit −11, segfault). The `default` seed 9 crash reproduces every time with the 10 s budget. Together with `n4_m4/000068`, that gives 2 reproducible Z3 4.16 crashes we could report to the Z3 developers.
+- **Every other unsolved run ended with `reason_unknown = timeout`,** except 3 B runs that gave up early with "incomplete (theory arithmetic)".
+
+**Efficiency cores change Z3's answer, not just its speed**
+
+On #10, seed 2 solves in 4.5 s when run alone, yet the original filter timed out on it. Original filter conditions: the same 10 s, seeds 0–2 × both strategies, all 6 runs at once.
+
+| `unbounded/n5/000075`, seed 2 | Result |
+|---|---|
+| Alone or 2–4 at once (performance cores), 10 s or 30 s | **sat**, 4.5–4.8 s |
+| 6 at once, 10 s (3 trials) | unknown in all 3 |
+| 6 at once, 30 s | unknown |
+| Alone, forced onto efficiency cores (`taskpolicy -b`), 10 s | unknown |
+| Alone, forced onto efficiency cores, 60 s | unknown (13× the 4.5 s solve time) |
+
+- **What this suggests:** on a slower core, Z3 doesn't take the same search path more slowly; it takes a different path and doesn't finish. Some part of Z3's strategy probably depends on elapsed time, but we haven't confirmed the mechanism.
+- **Consequence:** the generation filter ran 6 processes on a laptop with 4 performance cores, so **some `-unknown` labels may be artifacts of which core a run landed on.** #10 is one: under fair conditions Z3 solves it within the original 10 s budget.
+- **Fix before relying on labels:** re-run the filter with at most 4 Z3 processes at once (better: ≤ 2 while other work is running). Report "Z3 can't solve these" only for benchmarks re-checked this way.
 
 **Takeaways**
 
-- On these 3 benchmarks, the LLM's advantage is not explained by its larger time budget.
-- **A gave Z3 more time than DeepSeek used, on all 3.** Measured in wall time, that is 1.4× to 3× DeepSeek's time (1.4× on 000048, the closest case). Counting the time of both runs together, it is 2.7× to 6×.
-- **B gave Z3 1.4× to 3× DeepSeek's time,** as total solver time spread over 30 seeds and both strategies.
-- **Large numbers don't explain the failures.** 000069 has only small values (all |x| < 1000), yet Z3 fails on it too. The two unbounded ones have 8-digit values.
-- **3 benchmarks: still anecdotal, not a rate.**
+- **Z3 never solved #1, #3, #4 and #6 under any condition.** That held with 2 × 300 s (1.4–3× DeepSeek's wall time; 2.7–6× counting both runs) and with 30 × 10 s restarts (1.4–3× DeepSeek's time, in total solver time).
+- **Long runs never helped Z3; more seeds sometimes did.** Every Z3 solve took under 7 s with a lucky seed. Z3 also never solved a benchmark after running for a long time. This looks like a heavy-tailed runtime: a run either finishes fast or not at all.
+- **Score:**
+  - matched budget: DeepSeek 7, Z3 3;
+  - DeepSeek solved 4 benchmarks Z3 never did; Z3 solved none that DeepSeek missed;
+  - #10 arguably shouldn't count against Z3, since it was a filter artifact.
+- **Large numbers don't explain the failures.** #1 has only values below 1000, and Z3 fails on it under every condition.
 - **Next steps:**
-  - run the same experiment on the other 4 DeepSeek-solved benchmarks;
-  - read DeepSeek's reasoning traces to see how it found the values (`ask_llm.py --save` now keeps them; the 2026-11-22 batch did not);
-  - add a second solver (cvc5 or Yices) under the same budget.
+  - read DeepSeek's reasoning traces (`ask_llm.py --save` now keeps them; the 2026-11-22 batch did not);
+  - run a second solver (cvc5) and a second LLM;
+  - re-check the `-unknown` labels with ≤ 4 Z3 processes at once.
 
 ---
 
@@ -91,7 +122,7 @@ Benchmark paths are under `benchmarks/synth/`. Almost all completion tokens are 
 
 - **Every answer the model gave was correct.** All 7 replies satisfy every constraint, including values up to 8 digits (e.g. `x3 = -66980630`).
 - **The 3 failures ran out of output tokens.** Each used exactly 65,536 reasoning tokens and returned an empty reply, so they are unfinished rather than wrong. Rerunning them with a larger `--max-tokens`, if the API allows it, would show whether more budget helps.
-- **Not a fair comparison with Z3 yet.** Solved runs took 1–4 min per call, while each Z3 run had 10 s. Z3 with a similar time budget on these 7 is the matching baseline. (Done for #1, #3 and #4 on 2026-12-07: Z3 still returns unknown on all three; see that entry.)
+- **Not a fair comparison with Z3 yet.** Solved runs took 1–4 min per call, while each Z3 run had 10 s. Z3 with a similar time budget on these 7 is the matching baseline. (Done for all 7 on 2026-12-07: Z3 solves 3 with seed restarts and none with long runs; see that entry.)
 - **Not yet checked:** whether the answers equal the planted models (in each `meta.json`) or are different valid models.
 
 **Cost:** 1,722 s of calls (about 29 min), 2,491 prompt and 396,718 completion tokens. At DeepSeek's listed prices for `deepseek-flash` this is about $0.24 off-peak, $0.48 at peak.

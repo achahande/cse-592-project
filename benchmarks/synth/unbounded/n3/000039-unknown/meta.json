@@ -127,7 +127,7 @@
   },
   "z3_long": {
     "version": "4.16.0",
-    "date": "2026-12-07T20:58:17+00:00",
+    "date": "2026-12-07T21:55:42+00:00",
     "timeout_s": 300.0,
     "seeds": [
       0
@@ -146,7 +146,7 @@
         "strategy": "default",
         "seed": 0,
         "result": "unknown",
-        "time_s": 300.00673858303344,
+        "time_s": 300.00631775002694,
         "reason": "timeout",
         "model": null
       },
@@ -154,7 +154,7 @@
         "strategy": "qfnia",
         "seed": 0,
         "result": "unknown",
-        "time_s": 300.00698362494586,
+        "time_s": 300.0068855410209,
         "reason": "timeout",
         "model": null
       }
@@ -162,7 +162,7 @@
   },
   "z3_restarts": {
     "version": "4.16.0",
-    "date": "2026-12-07T21:00:49+00:00",
+    "date": "2026-12-07T21:58:13+00:00",
     "timeout_s": 10.0,
     "seeds": [
       0,
@@ -187,7 +187,7 @@
     ],
     "max_parallel": 2,
     "budget_s": 300.0,
-    "wall_s": 151.1,
+    "wall_s": 151.0,
     "verdict": "unknown",
     "first_solve_s": null,
     "runs": [
@@ -195,7 +195,7 @@
         "strategy": "default",
         "seed": 0,
         "result": "unknown",
-        "time_s": 10.00606708304258,
+        "time_s": 10.001878291950561,
         "reason": "timeout",
         "model": null
       },
@@ -203,7 +203,7 @@
         "strategy": "default",
         "seed": 1,
         "result": "unknown",
-        "time_s": 10.006471584027167,
+        "time_s": 10.002367458015215,
         "reason": "timeout",
         "model": null
       },
@@ -211,7 +211,7 @@
         "strategy": "default",
         "seed": 2,
         "result": "unknown",
-        "time_s": 10.006052125012502,
+        "time_s": 10.006105792010203,
         "reason": "timeout",
         "model": null
       },
@@ -219,7 +219,7 @@
         "strategy": "default",
         "seed": 3,
         "result": "unknown",
-        "time_s": 10.00140987499617,
+        "time_s": 10.005811999959406,
         "reason": "timeout",
         "model": null
       },
@@ -227,7 +227,7 @@
         "strategy": "default",
         "seed": 4,
         "result": "unknown",
-        "time_s": 10.002633625001181,
+        "time_s": 10.006256124994252,
         "reason": "timeout",
         "model": null
       },
@@ -235,7 +235,7 @@
         "strategy": "default",
         "seed": 5,
         "result": "unknown",
-        "time_s": 10.005402792012319,
+        "time_s": 10.005759250023402,
         "reason": "timeout",
         "model": null
       },
@@ -243,7 +243,7 @@
         "strategy": "default",
         "seed": 6,
         "result": "unknown",
-        "time_s": 10.005933375039604,
+        "time_s": 10.00587358395569,
         "reason": "timeout",
         "model": null
       },
@@ -251,7 +251,7 @@
         "strategy": "default",
         "seed": 7,
         "result": "unknown",
-        "time_s": 10.005680709029548,
+        "time_s": 10.005827584012877,
         "reason": "timeout",
         "model": null
       },
@@ -259,7 +259,7 @@
         "strategy": "default",
         "seed": 8,
         "result": "unknown",
-        "time_s": 10.00399837497389,
+        "time_s": 10.005742166016717,
         "reason": "timeout",
         "model": null
       },
@@ -267,7 +267,7 @@
         "strategy": "default",
         "seed": 9,
         "result": "unknown",
-        "time_s": 10.004329082963523,
+        "time_s": 10.005736749968491,
         "reason": "timeout",
         "model": null
       },
@@ -275,7 +275,7 @@
         "strategy": "default",
         "seed": 10,
         "result": "unknown",
-        "time_s": 10.00160133303143,
+        "time_s": 10.005579707969446,
         "reason": "timeout",
         "model": null
       },
@@ -283,7 +283,7 @@
         "strategy": "default",
         "seed": 11,
         "result": "unknown",
-        "time_s": 10.005609665997326,
+        "time_s": 10.005579916003626,
         "reason": "timeout",
         "model": null
       },
@@ -291,7 +291,7 @@
         "strategy": "default",
         "seed": 12,
         "result": "unknown",
-        "time_s": 10.005854832998011,
+        "time_s": 10.006034416030161,
         "reason": "timeout",
         "model": null
       },
@@ -299,7 +299,7 @@
         "strategy": "default",
         "seed": 13,
         "result": "unknown",
-        "time_s": 10.002600083011203,
+        "time_s": 10.005750541982707,
         "reason": "timeout",
         "model": null
       },
@@ -307,7 +307,7 @@
         "strategy": "default",
         "seed": 14,
         "result": "unknown",
-        "time_s": 10.036397083022166,
+        "time_s": 10.006115333002526,
         "reason": "timeout",
         "model": null
       },
@@ -315,7 +315,7 @@
         "strategy": "qfnia",
         "seed": 0,
         "result": "unknown",
-        "time_s": 10.010860249982215,
+        "time_s": 10.005743708985392,
         "reason": "timeout",
         "model": null
       },
@@ -323,7 +323,7 @@
         "strategy": "qfnia",
         "seed": 1,
         "result": "unknown",
-        "time_s": 10.006343125016429,
+        "time_s": 10.00645370798884,
         "reason": "timeout",
         "model": null
       },
@@ -331,7 +331,7 @@
         "strategy": "qfnia",
         "seed": 2,
         "result": "unknown",
-        "time_s": 10.002166917023715,
+        "time_s": 10.006154667004012,
         "reason": "timeout",
         "model": null
       },
@@ -339,7 +339,7 @@
         "strategy": "qfnia",
         "seed": 3,
         "result": "unknown",
-        "time_s": 10.002152415981982,
+        "time_s": 10.00258870900143,
         "reason": "timeout",
         "model": null
       },
@@ -347,7 +347,7 @@
         "strategy": "qfnia",
         "seed": 4,
         "result": "unknown",
-        "time_s": 10.005679540976416,
+        "time_s": 10.002337750047445,
         "reason": "timeout",
         "model": null
       },
@@ -355,7 +355,7 @@
         "strategy": "qfnia",
         "seed": 5,
         "result": "unknown",
-        "time_s": 10.028989250015002,
+        "time_s": 10.007590500055812,
         "reason": "timeout",
         "model": null
       },
@@ -363,7 +363,7 @@
         "strategy": "qfnia",
         "seed": 6,
         "result": "unknown",
-        "time_s": 10.053567416965961,
+        "time_s": 10.005815790966153,
         "reason": "timeout",
         "model": null
       },
@@ -371,7 +371,7 @@
         "strategy": "qfnia",
         "seed": 7,
         "result": "unknown",
-        "time_s": 10.003471083997283,
+        "time_s": 10.0062727080076,
         "reason": "timeout",
         "model": null
       },
@@ -379,7 +379,7 @@
         "strategy": "qfnia",
         "seed": 8,
         "result": "unknown",
-        "time_s": 10.005674000014551,
+        "time_s": 10.006200417003129,
         "reason": "timeout",
         "model": null
       },
@@ -387,7 +387,7 @@
         "strategy": "qfnia",
         "seed": 9,
         "result": "unknown",
-        "time_s": 10.006377166020684,
+        "time_s": 10.005984042014461,
         "reason": "timeout",
         "model": null
       },
@@ -395,7 +395,7 @@
         "strategy": "qfnia",
         "seed": 10,
         "result": "unknown",
-        "time_s": 10.005859791999683,
+        "time_s": 10.005841750011314,
         "reason": "timeout",
         "model": null
       },
@@ -403,7 +403,7 @@
         "strategy": "qfnia",
         "seed": 11,
         "result": "unknown",
-        "time_s": 10.002701458986849,
+        "time_s": 10.0056816249853,
         "reason": "timeout",
         "model": null
       },
@@ -411,7 +411,7 @@
         "strategy": "qfnia",
         "seed": 12,
         "result": "unknown",
-        "time_s": 10.004212250001729,
+        "time_s": 10.005700709007215,
         "reason": "timeout",
         "model": null
       },
@@ -419,7 +419,7 @@
         "strategy": "qfnia",
         "seed": 13,
         "result": "unknown",
-        "time_s": 10.004993750015274,
+        "time_s": 10.005534666997846,
         "reason": "timeout",
         "model": null
       },
@@ -427,7 +427,7 @@
         "strategy": "qfnia",
         "seed": 14,
         "result": "unknown",
-        "time_s": 10.00608495803317,
+        "time_s": 10.006117000011727,
         "reason": "timeout",
         "model": null
       }
