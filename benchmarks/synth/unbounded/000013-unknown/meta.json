@@ -124,5 +124,313 @@
     "complete": true,
     "solution": null,
     "stratum": "enumeration-hard"
+  },
+  "z3_long": {
+    "version": "4.16.0",
+    "date": "2026-12-07T22:30:40+00:00",
+    "timeout_s": 300.0,
+    "seeds": [
+      0
+    ],
+    "strategies": [
+      "default",
+      "qfnia"
+    ],
+    "max_parallel": 2,
+    "budget_s": 600.0,
+    "wall_s": 300.4,
+    "verdict": "unknown",
+    "first_solve_s": null,
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 300.088380125002,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 300.24882058397634,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
+  },
+  "z3_restarts": {
+    "version": "4.16.0",
+    "date": "2026-12-07T22:33:11+00:00",
+    "timeout_s": 10.0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "strategies": [
+      "default",
+      "qfnia"
+    ],
+    "max_parallel": 2,
+    "budget_s": 300.0,
+    "wall_s": 151.3,
+    "verdict": "unknown",
+    "first_solve_s": null,
+    "runs": [
+      {
+        "strategy": "default",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.01581900002202,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.011147708049975,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.016156000026967,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 3,
+        "result": "unknown",
+        "time_s": 10.005244833009783,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 4,
+        "result": "unknown",
+        "time_s": 10.010704540996812,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 5,
+        "result": "unknown",
+        "time_s": 10.012851207982749,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 6,
+        "result": "unknown",
+        "time_s": 10.00801649998175,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 7,
+        "result": "unknown",
+        "time_s": 10.010019084031228,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 8,
+        "result": "unknown",
+        "time_s": 10.011631166969892,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 9,
+        "result": "unknown",
+        "time_s": 10.029783915961161,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 10,
+        "result": "unknown",
+        "time_s": 10.011503749992698,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 11,
+        "result": "unknown",
+        "time_s": 10.020292542001698,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 12,
+        "result": "unknown",
+        "time_s": 10.013288583024405,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 13,
+        "result": "unknown",
+        "time_s": 10.014362665999215,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "default",
+        "seed": 14,
+        "result": "unknown",
+        "time_s": 10.02757237496553,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.010801124968566,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.004590875003487,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.005880874989089,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 3,
+        "result": "unknown",
+        "time_s": 10.017302332969848,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 4,
+        "result": "unknown",
+        "time_s": 10.039783750020433,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 5,
+        "result": "unknown",
+        "time_s": 10.004235124972183,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 6,
+        "result": "unknown",
+        "time_s": 10.022865083010402,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 7,
+        "result": "unknown",
+        "time_s": 10.011398000002373,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 8,
+        "result": "unknown",
+        "time_s": 10.010620250017382,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 9,
+        "result": "unknown",
+        "time_s": 10.010800542018842,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 10,
+        "result": "unknown",
+        "time_s": 10.06404950004071,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 11,
+        "result": "unknown",
+        "time_s": 10.084909332974348,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 12,
+        "result": "unknown",
+        "time_s": 10.01086216699332,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 13,
+        "result": "unknown",
+        "time_s": 10.005702959024347,
+        "reason": "timeout",
+        "model": null
+      },
+      {
+        "strategy": "qfnia",
+        "seed": 14,
+        "result": "unknown",
+        "time_s": 10.014511042041704,
+        "reason": "timeout",
+        "model": null
+      }
+    ]
   }
 }

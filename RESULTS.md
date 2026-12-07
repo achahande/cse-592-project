@@ -59,6 +59,26 @@ Up to 4 at once, each run slows down by at most 8%. More than 4 at once is diffe
 - **Two crashes, both on #7:** `qfnia` seed 0 in A and `default` seed 9 in B (exit −11, segfault). The `default` seed 9 crash reproduces every time with the 10 s budget. Together with `n4_m4/000068`, that gives 2 reproducible Z3 4.16 crashes we could report to the Z3 developers.
 - **Every other unsolved run ended with `reason_unknown = timeout`,** except 3 B runs that gave up early with "incomplete (theory arithmetic)".
 
+**The 3 benchmarks DeepSeek did not solve: Z3 fails on them too**
+
+Same setup (A and B, at most 2 Z3 processes at once, one benchmark at a time). On 2026-11-22 DeepSeek produced no answer on these: it used the whole 65,536-token output budget on reasoning, in 276–312 s.
+
+| # | Benchmark | Planted model | DeepSeek | Z3, A (2 × 300 s) | Z3, B (30 × 10 s) |
+|---|---|---|---|---|---|
+| 2 | `unbounded/000013-unknown` | x1 = −36, x2 = −639, x3 = −596 | no answer (token cap), 312 s | unknown | unknown |
+| 5 | `unbounded/n3/000071-unknown` | x1 = −82,341,274, x2 = 2,325,891, x3 = −3,437,610 | no answer (token cap), 276 s | unknown | unknown |
+| 9 | `unbounded/n4_m5/000003-unknown` | x1 = −227,367, x2 = 304, x3 = 92,835,450, x4 = −2,531,831 | no answer (token cap), 300 s | unknown | unknown (+2 crashes: `qfnia` seeds 9 and 14, exit −11) |
+
+**Across all 10 benchmarks of the 2026-11-22 batch, Z3's solves are a subset of DeepSeek's (inclusion, not a Venn diagram):**
+- DeepSeek solved 7;
+- Z3 (matched budget) solved 3, all among DeepSeek's 7;
+- the 3 DeepSeek missed are unsolved by Z3 as well.
+
+**Caveats:**
+- DeepSeek's 3 failures came from its token budget running out, not from wrong answers. A larger budget might change them.
+- `000013` has a small solution (all |x| < 640) and still defeats both. It's a good "hard for everyone" example.
+- One B run (`default` seed 5 on #9) stopped after 2.25 s with `reason_unknown = canceled`. The cause is unclear.
+
 **Efficiency cores change Z3's answer, not just its speed**
 
 On #10, seed 2 solves in 4.5 s when run alone, yet the original filter timed out on it. Original filter conditions: the same 10 s, seeds 0–2 × both strategies, all 6 runs at once.
@@ -80,12 +100,14 @@ On #10, seed 2 solves in 4.5 s when run alone, yet the original filter timed out
 - **Z3 never solved #1, #3, #4 and #6 under any condition.** That held with 2 × 300 s (1.4–3× DeepSeek's wall time; 2.7–6× counting both runs) and with 30 × 10 s restarts (1.4–3× DeepSeek's time, in total solver time).
 - **Long runs never helped Z3; more seeds sometimes did.** Every Z3 solve took under 7 s with a lucky seed. Z3 also never solved a benchmark after running for a long time. This looks like a heavy-tailed runtime: a run either finishes fast or not at all.
 - **Score:**
-  - matched budget: DeepSeek 7, Z3 3;
+  - matched budget, the 7 DeepSeek solved: DeepSeek 7, Z3 3;
+  - over all 10 benchmarks: DeepSeek 7, Z3 3, and Z3's solves are a subset of DeepSeek's;
   - DeepSeek solved 4 benchmarks Z3 never did; Z3 solved none that DeepSeek missed;
   - #10 arguably shouldn't count against Z3, since it was a filter artifact.
 - **Large numbers don't explain the failures.** #1 has only values below 1000, and Z3 fails on it under every condition.
 - **Next steps:**
   - read DeepSeek's reasoning traces (`ask_llm.py --save` now keeps them; the 2026-11-22 batch did not);
+  - rerun #2, #5 and #9 with a larger token budget;
   - run a second solver (cvc5) and a second LLM;
   - re-check the `-unknown` labels with ≤ 4 Z3 processes at once.
 
