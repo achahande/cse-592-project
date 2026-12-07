@@ -77,36 +77,59 @@ def _worker(index: int, smt2: str, strategy: str, seed: int, timeout_ms: int, ou
         out.put((index, RunResult(strategy, seed, "error", None, repr(exc))))
 
 
-def run_z3(smt2: str, cfg: SolverConfig) -> list[RunResult]:
-    """Run every (strategy, seed) combination concurrently and collect the results."""
+def run_z3(smt2: str, cfg: SolverConfig, max_parallel: int | None = None) -> list[RunResult]:
+    """Run every (strategy, seed) combination and collect the results.
+
+    At most `max_parallel` runs execute at once (default: all of them); the rest wait their
+    turn. Each run gets its own hard deadline of timeout + grace from its own start.
+    """
     runs = [(strategy, seed) for strategy in cfg.strategies for seed in cfg.seeds]
+    limit = len(runs) if max_parallel is None else max_parallel
+    if limit < 1:
+        raise ValueError("max_parallel must be at least 1")
     ctx = mp.get_context("spawn")
     out: mp.Queue = ctx.Queue()
     procs = [
         ctx.Process(target=_worker, args=(i, smt2, s, seed, int(cfg.timeout_s * 1000), out), daemon=True)
         for i, (s, seed) in enumerate(runs)
     ]
-    for p in procs:
-        p.start()
 
     results: dict[int, RunResult] = {}
-    deadline = time.monotonic() + cfg.timeout_s + cfg.grace_s
-    while len(results) < len(runs):
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            break
-        try:
-            index, result = out.get(timeout=remaining)
-        except queue.Empty:
-            break
-        results[index] = result
+    killed: set[int] = set()
+    pending = list(range(len(runs)))
+    running: dict[int, float] = {}  # index -> hard deadline
+    budget = cfg.timeout_s + cfg.grace_s
 
-    killed = set()
-    for i, p in enumerate(procs):
-        if p.is_alive():
-            p.kill()
-            killed.add(i)
-        p.join()
+    def drain(timeout: float) -> None:
+        try:
+            index, result = out.get(timeout=timeout)
+        except queue.Empty:
+            return
+        results.setdefault(index, result)
+
+    while pending or running:
+        while pending and len(running) < limit:
+            i = pending.pop(0)
+            procs[i].start()
+            running[i] = time.monotonic() + budget
+        next_deadline = min(running.values())
+        drain(max(0.0, min(next_deadline - time.monotonic(), 0.5)))
+        now = time.monotonic()
+        for i in list(running):
+            p = procs[i]
+            if i in results:
+                p.join()
+            elif not p.is_alive():
+                p.join()
+                drain(0.1)  # a result may still be in flight
+            elif now >= running[i]:
+                p.kill()
+                p.join()
+                killed.add(i)
+            else:
+                continue
+            del running[i]
+
     while True:
         try:
             index, result = out.get(timeout=0.1)

@@ -4,6 +4,47 @@ A running record of experiments, newest first. Each entry gives enough detail to
 
 ---
 
+## 2026-12-07 · Z3 with a matched time budget on one DeepSeek-solved benchmark
+
+**Question:** does Z3 solve a benchmark DeepSeek solved, if Z3 gets at least as much time as the LLM? This tests the main caveat of the 2026-11-22 entry (10 s per Z3 run vs. 1–4 min per LLM call).
+
+**Setup**
+
+- **Benchmark:** `synth/bounded/n3/000069-unknown` (n = 3, |x| ≤ 1000, planted model x1 = 164, x2 = 807, x3 = −337). `deepseek-flash` solved it in 116 s and 26,821 completion tokens (2026-11-22, run 1).
+- **Z3:** 4.16.0, in two experiments run one after the other on an otherwise idle Apple M5 laptop (4 performance + 6 efficiency cores) on AC power.
+  - **A, long runs:** 2 runs × 300 s ({`default`, `qfnia`}, seed 0), 2 at a time.
+  - **B, restarts:** 30 runs × 10 s (seeds 0–14 × {`default`, `qfnia`}), 4 at a time.
+- **Command:** `python scripts/z3_budget.py benchmarks/synth/bounded/n3/000069-unknown`.
+- **Raw data:** `z3_long` and `z3_restarts` in the benchmark's `meta.json` (all 32 runs). The original 10 s verdict and the `-unknown` tag are unchanged.
+
+**Calibration:** before the runs, we checked that running in parallel doesn't slow each run down. We timed a fixed (formula, strategy, seed) run alone and then as k identical copies at once (`z3_budget.py --calibrate`):
+
+| Fixed run | 1 at once | 2 at once | 4 at once |
+|---|---|---|---|
+| `unbounded/n4_m4/000017`, `qfnia`, seed 1 | 8.34 s | 1.03× | 1.08× |
+| `unbounded/n4_m5/000070`, `default`, seed 0 | 9.56 s | 1.02× | 1.02× |
+
+At most 8% slowdown at 4 at once, so the parallel results are comparable to sequential ones.
+
+**Outcome: Z3 does not solve it under either budget**
+
+| Solver | Runs | Total solver time | Wall time | Result |
+|---|---|---|---|---|
+| Z3, original filter | 6 × 10 s | 60 s | ~10 s | unknown |
+| Z3, A (long runs) | 2 × 300 s | 600 s | 300 s | unknown (both timed out) |
+| Z3, B (restarts) | 30 × 10 s | 300 s | 81 s | unknown (all 30 timed out) |
+| `deepseek-flash` | 1 call | — | 116 s | **solved** |
+
+No Z3 run crashed; all ended with `reason_unknown = timeout`.
+
+**Takeaways**
+
+- On this benchmark, the LLM's advantage is not explained by its larger time budget. Z3 got 5.2× the LLM's wall time in two long runs, and 2.6× its time as solver time spread over 30 seeds and both strategies, and still returned `unknown`.
+- The planted model has small values (all |x| < 1000), so the formula isn't hard because of large numbers.
+- **Single benchmark: an anecdote, not a rate.** Next step: the same experiment on the other 6 DeepSeek-solved benchmarks, about 7 minutes each.
+
+---
+
 ## 2026-11-22 · deepseek-flash on 10 Z3-unknown synthetic benchmarks
 
 **Setup**
@@ -35,7 +76,7 @@ Benchmark paths are under `benchmarks/synth/`. Almost all completion tokens are 
 
 - **Every answer the model gave was correct.** All 7 replies satisfy every constraint, including values up to 8 digits (e.g. `x3 = -66980630`).
 - **The 3 failures ran out of output tokens.** Each used exactly 65,536 reasoning tokens and returned an empty reply, so they are unfinished rather than wrong. Rerunning them with a larger `--max-tokens`, if the API allows it, would show whether more budget helps.
-- **Not a fair comparison with Z3 yet.** Solved runs took 1–4 min per call, while each Z3 run had 10 s. Z3 with a similar time budget on these 7 is the matching baseline.
+- **Not a fair comparison with Z3 yet.** Solved runs took 1–4 min per call, while each Z3 run had 10 s. Z3 with a similar time budget on these 7 is the matching baseline. (Done for #1 on 2026-12-07: Z3 still returns unknown; see that entry.)
 - **Not yet checked:** whether the answers equal the planted models (in each `meta.json`) or are different valid models.
 
 **Cost:** 1,722 s of calls (about 29 min), 2,491 prompt and 396,718 completion tokens. At DeepSeek's listed prices for `deepseek-flash` this is about $0.24 off-peak, $0.48 at peak.
