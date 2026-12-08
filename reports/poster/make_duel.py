@@ -45,7 +45,7 @@ def figure(cx, *, hair, hair_long, scar, beard, cloak, tunic, tabard, belt, pant
     s.append(f'<rect x="{cx-30}" y="196" width="60" height="22" fill="{YELLOW_D}"/>')
     s.append(f'<rect x="{cx-62}" y="74" width="124" height="128" rx="26" fill="{YELLOW}" stroke="{YELLOW_D}" stroke-width="3"/>')
     # hair
-    if hair_long:  # loose waves to the jaw, side-swept fringe
+    if hair_long is True:  # loose waves to the jaw, side-swept fringe
         s.append(f'<path d="M{cx-68},140 C{cx-74},70 {cx-30},48 {cx+4},48 C{cx+40},48 {cx+76},70 {cx+68},140 Z" fill="{hair}"/>')
         for m in (-1, 1):  # side locks with a wavy outer edge and scalloped ends
             x0 = cx + m*50
@@ -55,6 +55,17 @@ def figure(cx, *, hair, hair_long, scar, beard, cloak, tunic, tabard, belt, pant
         # fringe swept to one side
         s.append(f'<path d="M{cx-62},112 C{cx-40},84 {cx+10},78 {cx+60},96 C{cx+30},94 {cx},100 {cx-20},118 C{cx-30},104 {cx-46},106 {cx-62},112 Z" fill="{hair}"/>')
         s.append(f'<path d="M{cx-30},72 Q{cx+10},62 {cx+44},78" stroke="#5a3a24" stroke-width="4" fill="none" stroke-linecap="round"/>')
+    elif hair_long == "shaggy":  # side part on the viewer's left, fringe swept right, layered locks to the jaw
+        s.append(f'<path d="M{cx-66},186 L{cx-72},166 L{cx-80},150 L{cx-74},128 L{cx-82},106 C{cx-82},62 {cx-40},36 {cx+4},38 '
+                 f'C{cx+50},38 {cx+86},62 {cx+82},104 L{cx+88},126 L{cx+78},146 L{cx+84},168 L{cx+68},188 '
+                 f'L{cx+60},170 L{cx+56},150 L{cx+56},118 '
+                 f'L{cx+42},114 L{cx+32},102 L{cx+16},110 L{cx+6},98 L{cx-10},104 L{cx-28},88 '
+                 f'L{cx-52},98 L{cx-56},150 L{cx-60},172 Z" fill="{hair}"/>')
+        hl = "#6a4430"
+        for d in (f'M{cx-24},52 Q{cx+16},50 {cx+54},76', f'M{cx-30},66 Q{cx+10},66 {cx+44},96',
+                  f'M{cx-6},46 Q{cx+40},44 {cx+70},84', f'M{cx-70},110 Q{cx-66},140 {cx-70},162',
+                  f'M{cx+72},110 Q{cx+68},140 {cx+74},160', f'M{cx-34},60 Q{cx-56},70 {cx-64},96'):
+            s.append(f'<path d="{d}" stroke="{hl}" stroke-width="4" fill="none" stroke-linecap="round"/>')
     else:
         s.append(f'<path d="M{cx-70},150 C{cx-74},70 {cx-30},52 {cx},52 C{cx+30},52 {cx+74},70 {cx+70},150 '
                  f'L{cx+70},140 C{cx+66},148 {cx+52},148 {cx+50},140 L{cx+52},110 C{cx+20},98 {cx-20},106 {cx-52},116 '
@@ -84,7 +95,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-fa
 <defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720"><feGaussianBlur stdDeviation="9"/></filter></defs>
 <ellipse cx="300" cy="590" rx="150" ry="16" fill="#00000018"/>
 <ellipse cx="700" cy="590" rx="150" ry="16" fill="#00000018"/>
-{figure(300, hair="#3a2416", hair_long=False, scar=True, beard=False, cloak="#1c1512", tunic="#4a3628", tabard="#2a1e16",
+{figure(300, hair="#3a2416", hair_long="shaggy", scar=True, beard=False, cloak="#1c1512", tunic="#4a3628", tabard="#2a1e16",
         belt="#141010", pants="#3a302a", boots="#0f0c0a", saber="#ff2a2a", saber_side="left", brow_angle=5)}
 {figure(700, hair="#a8582a", hair_long=False, scar=False, beard=True, cloak="#a67c52", tunic="#efe3c6", tabard="#d8c59c",
         belt="#7a5230", pants="#e3d4b0", boots="#5a3c22", saber="#2a8cff", saber_side="right", brow_angle=-1)}
