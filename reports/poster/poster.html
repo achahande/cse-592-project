@@ -42,18 +42,12 @@
 
   main { padding: 0.5in 1in 0; }
   .band {
-    display: grid; grid-template-columns: auto 1fr auto; gap: 0.6in; align-items: center;
+    display: grid; grid-template-columns: auto 1fr; gap: 0.6in; align-items: center;
     background: var(--panel); border-radius: 0.25in; padding: 0.55in 0.7in; margin-bottom: 0.55in;
   }
   .band h2 { margin-top: 0; }
   .band .duel { height: 4.2in; display: block; }
   .lead { font-size: 1.15rem; }
-  .logos { display: grid; grid-template-columns: 1.6in 1.6in; gap: 0.2in; }
-  .logos figure { margin: 0; padding: 0.18in 0.15in 0.12in; text-align: center; }
-  .logos img[src$=".jpg"] { width: 0.95in; border-radius: 0.18in; }
-  .logos img { height: 0.95in; width: 1.3in; object-fit: contain; display: block; margin: 0 auto 0.06in; }
-  .logos figcaption { font-size: 0.78rem; font-weight: 700; }
-  .logos figcaption span { display: block; font-weight: 400; font-size: 0.66rem; color: var(--ink-2); }
   .formula .model { color: var(--ink-2); margin-top: 0.06in; }
   .callout { font-size: 1.1rem; color: var(--navy); }
   .venn { width: 100%; display: block; margin: 0.1in 0 0.15in; }
@@ -120,12 +114,6 @@
       <h2>In a Nutshell</h2>
       <p class="lead"><b>Satisfiability problems are everywhere.</b> Integer satisfiability sits at the heart of program verification and mathematics. It is <b>undecidable</b>, and rigid solvers fail on many cases. In this study we show that <b>frontier AI models are remarkably good at solving them.</b></p>
       <p class="lead">We compare <b>Claude Opus</b> and <b>DeepSeek</b> (<i>neural AI with reasoning</i>) with <b>Z3</b> and <b>cvc5</b> (<i>classic symbolic logic solvers</i>). AI solves satisfiability problems the solvers can't, including <b>difficult, world-class problems from the SMT Competition</b>.</p>
-    </div>
-    <div class="logos" aria-label="The four systems compared">
-      <figure><img src="logos/claude.svg" alt="Claude logo"></figure>
-      <figure><img src="logos/z3.jpg" alt="Z3 logo"></figure>
-      <figure><img src="logos/deepseek.svg" alt="DeepSeek logo"></figure>
-      <figure><img src="logos/cvc5.svg" alt="cvc5 logo"></figure>
     </div>
   </div>
 
@@ -195,12 +183,10 @@
         </g>
         <g font-size="34" fill="#555555" text-anchor="end">
         </g>
-        <g fill="#257de0">
-          <rect x="340" y="105" width="810" height="80" rx="8"/>
-          <rect x="340" y="230" width="630" height="80" rx="8"/>
-          <rect x="340" y="355" width="270" height="80" rx="8"/>
-        </g>
-        <rect x="340" y="480" width="4" height="80" fill="#9a9a9a"/>
+        <rect x="340" y="105" width="810" height="80" rx="8" fill="#D97757"/>
+        <rect x="340" y="230" width="630" height="80" rx="8" fill="#5786FE"/>
+        <rect x="340" y="355" width="270" height="80" rx="8" fill="#00A88F"/>
+        <rect x="340" y="480" width="4" height="80" fill="#555555"/>
         <g font-size="48" font-weight="800" fill="#191919">
           <text x="1166" y="162">9</text>
           <text x="986" y="287">7</text>
