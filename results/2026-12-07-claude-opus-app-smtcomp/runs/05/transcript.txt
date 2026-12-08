@@ -1,0 +1,52 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3, x4 that satisfy every constraint below.
+
+mod(2*x1*x2 + x3, 4294967296) = mod(x4, 4294967296)
+not (mod(x3 + 2*mod(x1, 2147483648)*x2, 4294967296) = mod(x4, 4294967296))
+mod(x1, 4294967296) <= mod(x3, 4294967296)
+not (2*mod(x1, 2147483648) <= mod(x3, 4294967296))
+
+div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
+
+Thought for 5s
+
+Comparing two modular expressions for a mismatch.
+
+Checking whether the two expressions can ever disagree.
+
+This system has no integer solution: constraints 1 and 2 contradict each other for every choice of x1, x2, x3 and x4.
+
+Why 1 and 2 conflict
+
+Write x1 = 2³¹·q + r, where r = mod(x1, 2³¹) and q = div(x1, 2³¹). Then:
+
+2·x1·x2 = 2·r·x2 + 2·2³¹·q·x2 = 2·r·x2 + 2³²·(q·x2)
+
+The extra term 2³²·(q·x2) is a multiple of 4294967296. So for all integers:
+
+2·x1·x2 + x3 ≡ x3 + 2·mod(x1, 2³¹)·x2 (mod 4294967296)
+
+The two left-hand sides are always equal mod 2³². If constraint 1 holds, the expression in constraint 2 also equals x4 mod 2³², so constraint 2 fails. If constraint 1 fails, constraint 2 can hold, but then constraint 1 does not. Constraints 3 and 4 do not change this.
+
+Best possible assignment
+
+At most three of the four constraints can hold at once. The values below satisfy constraints 1, 3 and 4:
+
+Constraint 1: 2·1·0 + 1 = 1, and x4 = 1, so it holds.
+Constraint 3: mod(x1) = 1 ≤ mod(x3) = 1, so it holds.
+Constraint 4: 2·mod(x1, 2³¹) = 2 ≤ 1 is false, so its negation holds.
+Constraint 2 fails, as the proof says it must.
+
+x1 = 1
+x2 = 0
+x3 = 1
+x4 = 1
