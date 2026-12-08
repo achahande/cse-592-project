@@ -1,0 +1,65 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3 that satisfy every constraint below.
+
+2*x1^3 - 9*x1^2*x3 + 15*x1*x3^2 - x2^3 + 6*x2^2*x3 - 12*x2*x3^2 - x3^3 = 837
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
+
+Thought for 52s
+
+Looking for an integer solution structure.
+
+Expanding cubic terms in two variables.
+
+Trying substitutions to simplify the cubic expression.
+
+Simplifying the cubic into a sum of cubes.
+
+Searching for cube combinations that fit the equation.
+
+Testing substitutions with a fixed difference between two variables.
+
+Testing more values for the remaining variable.
+
+Checking whether the sum of three cubes can work.
+
+Approach. Rewrite the polynomial as a combination of cubes, then solve the resulting sum-of-cubes equation.
+
+Step 1: the x2 terms. Expanding (x2 − 2x3)³ gives
+
+−x2³ + 6x2²x3 − 12x2x3² = −(x2 − 2x3)³ − 8x3³.
+
+Step 2: the x1 terms. Substitute x1 = z + x3 and expand. This gives
+
+2x1³ − 9x1²x3 + 15x1x3² − 9x3³ = z³ + (z − x3)³.
+
+Step 3: combine. Let
+
+z = x1 − x3
+w = x1 − 2x3 (so w = z − x3)
+y = x2 − 2x3
+
+The left side collects into z³ + w³ − y³. So the equation becomes
+
+z³ + w³ − y³ = 837.
+
+Step 4: find the cubes. Rearranging, z³ + w³ = 837 + y³. Taking y = 18 gives 837 + 5832 = 6669. This splits as 6669 = 8000 − 1331 = 20³ + (−11)³. So z = 20, w = −11, y = 18.
+
+Step 5: recover the variables.
+
+x3 = z − w = 31
+x1 = z + x3 = 51
+x2 = y + 2x3 = 80
+
+Check. z = 51 − 31 = 20, w = 51 − 62 = −11, y = 80 − 62 = 18. Then 8000 − 1331 − 5832 = 837, as required.
+
+x1 = 51
+x2 = 80
+x3 = 31
