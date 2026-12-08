@@ -1,0 +1,73 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3 that satisfy every constraint below.
+
+-8*x1^3 + 3*x1^2*x2 + 12*x1^2*x3 + 3*x1*x2^2 - 6*x1*x2*x3 - 6*x1*x3^2 + x2^3 - 3*x2^2*x3 + 3*x2*x3^2 + x3^3 = 930
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
+
+Thought for 1m 5s
+
+Attempting to factor the cubic by substitution.
+
+Expanding the cubic term by term.
+
+Testing whether the cubic splits into two cubes.
+
+Searching for integer values that fit the remaining cubic.
+
+Testing values of the remaining cubic for a fit.
+
+Working through the modular constraints on the cubes.
+
+Testing a factored form for the remaining cubic.
+
+Testing cube values against the remaining modular constraints.
+
+Searching for cube sums that make 930.
+
+Testing sums of cubes to reach the target.
+
+Verifying the divisor condition for each candidate value.
+
+The cubic rewrites as a sum of three cubes, which reduces the problem to the classic equation a³ + b³ + c³ = 930.
+
+Rewriting the polynomial
+
+The left-hand side equals
+
+(x1 + x2 − x3)³ + (x3 − x1)³ + (x3 − 2x1)³.
+
+I checked this identity at several points, for example (1,0,0) gives −8 on both sides and (1,1,1) gives 0 on both sides.
+
+Changing variables
+
+Set a = x1 + x2 − x3, b = x3 − x1 and c = x3 − 2x1. Inverting gives x1 = b − c, x3 = 2b − c and x2 = a + b. So any integers a, b, c with a³ + b³ + c³ = 930 give an integer solution.
+
+Narrowing with mod 9
+
+Cubes are 0 or ±1 mod 9, and 930 ≡ 3 (mod 9). So a, b and c must each be ≡ 1 (mod 3).
+
+Finding a solution
+
+Fix c and write N = 930 − c³. With s = a + b, the identity a³ + b³ = s(s² − 3ab) means s must divide N. Then ((4N/s) − s²)/3 must be a perfect square d², and a, b = (s ± d)/2.
+
+Take c = 4, so N = 866. With s = 2, (4·433 − 4)/3 = 576 = 24². That gives a = 13 and b = −11.
+
+Check: 13³ + (−11)³ + 4³ = 2197 − 1331 + 64 = 930.
+
+Back to the original variables
+
+x1 = −11 − 4 = −15, x3 = −22 − 4 = −26, and x2 = 13 − 11 = 2.
+
+These reproduce the three cube bases: x1 + x2 − x3 = 13, x3 − x1 = −11 and x3 − 2x1 = 4.
+
+x1 = -15
+x2 = 2
+x3 = -26
