@@ -53,16 +53,17 @@
     <text class="side-text" x="865" y="258">quoted the published answer.</text>
     <text class="side-text" x="865" y="288">Never solved at SMT-COMP.</text>
 
-    <rect x="845" y="350" width="320" height="200" rx="14" fill="#f4f5f7" stroke="#d0d3d8" stroke-width="2"/>
+    <rect x="845" y="350" width="320" height="230" rx="14" fill="#f4f5f7" stroke="#d0d3d8" stroke-width="2"/>
     <text class="side-head" x="865" y="390">No solution exists</text>
     <text class="side-text" x="865" y="428">2 verification conditions</text>
     <text class="side-text" x="865" y="458">(status unknown): both LLMs</text>
-    <text class="side-text" x="865" y="488">proved unsat; we checked.</text>
-    <text class="side-text" x="865" y="518">Z3, cvc5: unknown.</text>
+    <text class="side-text" x="865" y="488">proved unsat; we manually</text>
+    <text class="side-text" x="865" y="518">checked their proofs.</text>
+    <text class="side-text" x="865" y="548">Z3, cvc5: unknown.</text>
 
-    <rect x="845" y="580" width="320" height="140" rx="14" fill="#ffffff" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="8 6"/>
-    <text class="side-head" x="865" y="620">Unsolved by all</text>
-    <text class="side-text" x="865" y="658">k = 786 (never solved</text>
-    <text class="side-text" x="865" y="688">at SMT-COMP)</text>
+    <rect x="845" y="610" width="320" height="140" rx="14" fill="#ffffff" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="8 6"/>
+    <text class="side-head" x="865" y="650">Unsolved by all</text>
+    <text class="side-text" x="865" y="688">k = 786 (never solved</text>
+    <text class="side-text" x="865" y="718">at SMT-COMP)</text>
   </g>
 </svg>

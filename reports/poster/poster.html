@@ -133,7 +133,7 @@
     <!-- LEFT COLUMN -->
     <div>
       <section>
-        <h2>1 · AI attacking an undecidable problem</h2>
+        <h2>1 · Attacking an Undecidable Problem</h2>
         <p><b>Boolean satisfiability (SAT):</b> find true/false values that make a formula true.</p>
         <div class="box tint formula">
           <div>(a ∨ ¬b) ∧ (b ∨ c) ∧ (¬a ∨ ¬c)</div>
@@ -148,23 +148,23 @@
       </section>
 
       <section>
-        <h2>2 · SAT/SMT solvers</h2>
+        <h2>2 · SAT/SMT Solvers</h2>
         <p>A <b>SAT solver</b> handles only Boolean formulas. An <b>SMT solver</b> (<i>SAT Modulo Theories</i>) extends it with integers, reals, arrays, strings and more. <b>Z3</b> and <b>cvc5</b> are the leading ones.</p>
         <p>For undecidable theories, solvers have <b>no principled strategy</b>; they rely on heuristics, and often answer <b><i>unknown</i></b>. Even luck matters: Z3 solved some formulas with one random seed and failed with another.</p>
         <p class="callout">So: <b>where solvers give up, can AI help?</b></p>
       </section>
 
       <section>
-        <h2>3 · A synthetic benchmark generator</h2>
+        <h2>3 · A Synthetic Benchmark Generator</h2>
         <ul>
-          <li>Generates <b>unlimited integer-arithmetic formulas with a known solution</b>, at any size and difficulty, and keeps only those Z3 can't solve.</li>
+          <li>Our algorithm generates <b>unlimited integer-arithmetic benchmarks with known solutions</b>, at any size and difficulty, and keeps only those Z3 can't solve.</li>
           <li>Useful for <b>SMT solver testing</b>: every formula has a correct answer to check against.</li>
           <li><b>AI has never seen these instances</b>: they don't exist on the internet, so the models can't have been trained on them. Success means reasoning, not recall.</li>
         </ul>
       </section>
 
       <section>
-        <h2>4 · SMT Competition benchmarks</h2>
+        <h2>4 · SMT Competition Benchmarks</h2>
         <p>The annual <b>SMT Competition</b> ranks solvers on <b>SMT-LIB</b>, the standard benchmark library. Some of its hardest problems look tiny: <b>x³ + y³ + z³ = 450</b> has 3 variables and one equation, yet Z3 gives up.</p>
         <p>We drew <b>10 problems Z3 still can't solve</b>: 4 sums of three cubes, 2 program-verification conditions, 2 termination proofs (72–78 variables) and 2 cube equations <b>no competition solver has ever solved</b>.</p>
       </section>
@@ -172,7 +172,7 @@
         <h2>5 · Results</h2>
         <p class="small" style="font-size:0.85rem">Fair play: same plain prompt, <b>no code and no tools</b> for the LLMs. Each solver got at least the LLM's time: 2 × 300 s runs plus 30 × 10 s runs with different seeds. Every answer was checked exactly by substitution.</p>
 
-        <h3>5.1 · Neural vs Symbolic AI: synthetic benchmarks</h3>
+        <h3>5.1 · Neural vs Symbolic AI: Synthetic Benchmarks</h3>
         <figure style="margin:0.05in auto 0.1in; width:68%">
       <svg viewBox="0 0 1300 640" width="100%" role="img" aria-labelledby="barTitle barDesc">
         <title id="barTitle">Formulas solved, out of 10</title>
@@ -194,10 +194,6 @@
           <text x="315" y="527">cvc5</text>
         </g>
         <g font-size="34" fill="#555555" text-anchor="end">
-          <text x="315" y="190">LLM, no tools</text>
-          <text x="315" y="315">LLM, no tools</text>
-          <text x="315" y="440">SMT solver</text>
-          <text x="315" y="565">SMT solver</text>
         </g>
         <g fill="#257de0">
           <rect x="340" y="105" width="810" height="80" rx="8"/>
@@ -221,30 +217,33 @@
     <!-- RIGHT COLUMN -->
     <div>
       <section>
-        <h3>5.2 · Neural vs Symbolic AI: SMT Competition benchmarks</h3>
+        <h3>5.2 · Neural vs Symbolic AI: SMT Competition Benchmarks</h3>
         <img class="venn" src="venn_smtcomp.svg" alt="Venn diagram of SMT-COMP formulas solved by Claude, DeepSeek, Z3 and cvc5">
         <p><b>AI did more than find solutions.</b> On two open benchmarks (status <i>unknown</i>, never decided at the competition), both LLMs <b>proved that no solution exists</b>, e.g. 6n⁵ + 15n⁴ + 10n³ + 29n is divisible by 30 for every n. We verified both arguments. On SAS2012, Claude wrote a termination proof by hand and read all 72 values off it.</p>
       </section>
 
       <section>
-        <h2>6 · A New Hope: conclusions and future work</h2>
-        <p><b>Frontier AI solves integer-arithmetic problems that SMT solvers can't</b>, and because every answer can be checked, it is safe to use.</p>
-        <h3>Use case: our methodology</h3>
+        <h2>6 · A New Hope: Conclusions and Future Work</h2>
+        <p><b>Frontier AI solves integer-arithmetic problems that SMT solvers can't</b>, and because every answer (satisfying model) can be checked, it is safe to use.</p>
+        <h3>Use Case: Our Methodology</h3>
         <ol>
           <li>Run the SMT solver with <b>several random seeds</b> (cheap).</li>
           <li>If every seed fails, <b>ask a reasoning AI</b> (expensive).</li>
           <li><b>Check the answer:</b> substitute the model (sat) or verify the argument (unsat).</li>
         </ol>
         <p>It pays off for both <b>satisfiable and unsatisfiable</b> problems. Synthetic data keeps the test honest: models aren't trained on it, and its format isn't searchable.</p>
-        <h3>Future work</h3>
-        <p>Extend the method to theories that are <b>decidable but slow</b> (non-linear real arithmetic, bit-vectors) and to other <b>undecidable</b> ones (strings).</p>
+        <h3>Future Work</h3>
+        <ul>
+          <li>Extend the method to theories that are <b>decidable but slow</b> (non-linear real arithmetic, bit-vectors) and to other <b>undecidable</b> ones (strings).</li>
+          <li>Prompt the AI for a <b>Lean proof</b> of contradiction as its unsatisfiability verdict, so a machine can check it.</li>
+        </ul>
       </section>
     </div>
   </div>
 </main>
 
 <footer>
-  <b>References.</b> Y. Matiyasevich, Enumerable sets are Diophantine, 1970 · L. de Moura, N. Bjørner, Z3: An efficient SMT solver, TACAS 2008 · H. Barbosa et al., cvc5: A versatile and industrial-strength SMT solver, TACAS 2022 · C. Barrett, P. Fontaine, C. Tinelli, The SMT-LIB Standard, SMT-LIB 2025 release · C. Brix et al., Using GPUs and LLMs can be satisfying for nonlinear real arithmetic problems, VerifAI 2025 · K. Lv et al., LLM-guided quantified SMT solving over uninterpreted functions, AAAI 2026 · E. Lipparini et al., Boosting MCSat modulo nonlinear integer arithmetic via local search, CADE 2025 · D. Selsam et al., Learning a SAT solver from single-bit supervision, ICLR 2019. &nbsp;Code, data and every transcript: github.com/sryjksu/CSE-592-Project
+  <b>References.</b> Y. Matiyasevich, Enumerable sets are Diophantine, 1970 · L. de Moura, N. Bjørner, Z3: An efficient SMT solver, TACAS 2008 · H. Barbosa et al., cvc5: A versatile and industrial-strength SMT solver, TACAS 2022 · C. Barrett, P. Fontaine, C. Tinelli, The SMT-LIB Standard: Version 2.7, 2025 · C. Brix et al., Using GPUs and LLMs can be satisfying for nonlinear real arithmetic problems, VerifAI @ ICLR 2025 · K. Lv et al., LLM-guided quantified SMT solving over uninterpreted functions, AAAI 2026 · E. Lipparini et al., Boosting MCSat modulo nonlinear integer arithmetic via local search, CADE 2025 · D. Selsam et al., Learning a SAT solver from single-bit supervision, ICLR 2019 · A. R. Booker, Cracking the problem with 33, Research in Number Theory 5:26, 2019. &nbsp;Code, data and every transcript: github.com/sryjksu/CSE-592-Project
 </footer>
 </body>
 </html>
