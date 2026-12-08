@@ -1,0 +1,13 @@
+No integer solution exists.
+
+Indeed, let \(r=\mathrm{mod}(x_1,2147483648)\). Since \(4294967296=2\cdot2147483648\), we have
+\[
+2x_1x_2 \equiv 2r x_2 \pmod{4294967296}.
+\]
+Thus
+\[
+\mathrm{mod}(2x_1x_2+x_3,4294967296)
+=
+\mathrm{mod}(x_3+2r x_2,4294967296).
+\]
+So constraints 1 and 2 require the same residue to both equal and not equal \(\mathrm{mod}(x_4,4294967296)\), a contradiction.

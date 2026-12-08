@@ -1,0 +1,27 @@
+A solution is found by setting \(x_3=1\). Then the equation simplifies to:
+
+\[
+-(x_1-1)^3 - 3(x_2+1)(x_2+2) = 370
+\]
+
+Let \(A=x_1-1\) and \(B=x_2+1\). This becomes:
+
+\[
+A^3 + 3B(B+1) = -370
+\]
+
+Taking \(A=-10\) gives:
+
+\[
+3B(B+1) = -370 - (-1000) = 630
+\]
+
+\[
+B(B+1)=210
+\]
+
+A solution is \(B=14\), so \(x_1=A+1=-9\) and \(x_2=B-1=13\).
+
+x1 = -9
+x2 = 13
+x3 = 1

@@ -1,0 +1,1520 @@
+We need solve Diophantine cubic equation. Need find integers x1,x2,x3. Need reason. Let's denote.
+
+Equation:
+2x1^3 -9 x1^2 x3 +15 x1 x3^2 - x2^3 +6 x2^2 x3 -12 x2 x3^2 - x3^3 =837.
+
+Looks homogeneous cubic in x1,x2,x3? Check terms all degree 3 yes. Need integer vector. Homogeneous cubic equals 837. Need find point on cubic surface. Could use transformation substitutions.
+
+Let variables. Expression maybe determinant/norm-like? Group x1 terms: x1? 2a^3 -9a^2 c +15 a c^2 = c^3 *? Let t=x1/x3 maybe. x2 terms -b^3+6b^2 c -12b c^2 - c^3. Homogeneous.
+
+Try factor? Let c=x3. Polynomial in a=x1, b=x2. Maybe related to (a? + b?) cubic.
+
+Coefficients for x1: 2, -9, +15 for powers a^3,a^2c,ac^2, missing c^3. For x2: -1, +6, -12 and -c^3. Sum.
+
+Could diagonalize via substitution? Cubic form maybe represent norm in cubic field. Need find integer point for value 837=3^3*31? 837=27*31.
+
+Because homogeneous, if primitive x3 small perhaps. Need solve F=837. We can search rationally or transform.
+
+Let set x3=1, solve F(x1,x2,1)=837. Need integer x1,x2. Then scale if x3 not 1.
+
+F(a,b,c)= 2a^3 -9a^2 c+15 a c^2 - b^3+6b^2 c -12 b c^2 - c^3.
+
+Maybe complete cubes after linear transform. Consider terms involving a:
+2a^3 -9a^2 c +15ac^2. Let maybe let u= a-c? Set a=c+u. Compute.
+a=c+u.
+a^2=c^2+2cu+u^2; a^3=c^3+3c^2u+3cu^2+u^3.
+2a^3=2c^3+6c^2u+6cu^2+2u^3.
+-9a^2c=-9c^3-18c^2u-9cu^2.
++15ac^2=15c^3+15uc^2.
+Sum = (2-9+15)c^3 +(6-18+15)c^2u +(6-9)cu^2 +2u^3
+=8c^3+3c^2u -3cu^2+2u^3.
+
+b terms: -b^3+6b^2c-12bc^2 -c^3. Let b? b? Compute b=c+v perhaps b-c? Let b=c+v:
+b^3=c^3+3c^2v+3cv^2+v^3
+- b^3= -c^3-3c^2v-3cv^2-v^3
+6b^2c=6(c^2+2cv+v^2)c=6c^3+12c^2v+6cv^2
+-12bc^2=-12(c+v)c^2=-12c^3-12vc^2
+Sum for b terms plus -c^3:
+v^3: -v^3.
+c^3: -1+6-12-1 = -8 c^3.
+c^2v: -3+12-12 = -3 c^2v.
+cv^2: -3+6=3 c v^2.
+Plus? Let's re-evaluate: -b^3 +6b^2c -12bc^2 - c^3.
+Sub b=c+v:
+-b^3 = -c^3 -3c²v -3cv² - v³.
+6b²c =6(c²+2cv+v²)c =6c³+12c²v+6cv².
+-12bc²=-12c³ -12c²v.
+Then -c³. Sum c³: -1+6-12-1=-8 yes. c²v -3+12-12=-3. cv² -3+6=3. -v³.
+
+Total F = (8c³+3c²u-3cu²+2u³)+(-8c³-3c²v+3cv²-v³)
+= 3c²(u-v) -3c(u² -? for b term +3cv², so -3cu² +3cv² = -3c(u² - v²)) + (2u³ - v³).
+So F = 3c²(u-v) -3c(u-v)(u+v)+ (2u³-v³)
+=3c(u-v)[c-(u+v)] + (2u³-v³). where u=a-c, v=b-c.
+
+Not simple.
+
+Maybe substitute by translation to eliminate quadratic/linear? Homogeneous but one variable x3.
+
+Could search x3 small manually or derive modulo.
+
+Since F homogeneous cubic. Need find small integer solution. Values may be large but likely generated. Let's attempt computational reasoning manually. Need exact.
+
+We can use modular constraints and maybe solve by setting variables relations.
+
+Because homogeneous, if c≠0 then set t=x1/x3, s=x2/x3 rational, need F(t,s,1)=837/c^3. For c dividing cube root? 837 not cube. c could be 1,3 etc.
+
+Let's try small x3 values and solve elliptic? For fixed x3, cubic in x1,x2. Need integer solutions. Could search x3 small.
+
+Set x3=1. Need
+2x^3 -9x² +15x - y³+6y²-12y -1 = 837
+=> 2x³ -9x²+15x - y³+6y²-12y = 838.
+
+Complete cube for b terms? y? Let y=b. y³ -6y²+12y = (y-2)^3+8? Compute (y-2)^3 = y³-6y²+12y-8. Thus y³-6y²+12y = (y-2)^3+8. Our -y³+6y²-12y = -[(y-2)^3+8] = -(y-2)^3 -8.
+For x terms: 2x³-9x²+15x. Let x? Not cube.
+
+Equation F(x,y,1)=837:
+2x³-9x²+15x - (y-2)^3 -8 -1? Wait original includes - x3^3. We set x3=1. Expression x part + yterms -1. yterms = -y³+6y²-12y = -(y-2)^3 -8. Then plus -1. So F=2x³-9x²+15x -(y-2)^3 -9. Set 837 -> 2x³-9x²+15x -(y-2)^3 =846.
+Check previous: expression = xpart - y³+6y²-12y -1. Replace yterms: -(...+8)-1 => xpart -(y-2)^3 -9. yes =837 => xpart -(y-2)^3=846.
+
+Now xpart: 2x³-9x²+15x. Maybe transform x-? Let x? Complete via z? Compute maybe 2(x-? )^3 +? Let x = z + 3/2? But integer substitution x? Try x = z+1? 
+2(z+1)^3 -9(z+1)^2+15(z+1)
+=2(z³+3z²+3z+1)-9(z²+2z+1)+15z+15
+=2z³+6z²+6z+2 -9z²-18z-9+15z+15
+=2z³-3z²+3z+8.
+Not simple.
+
+Maybe xpart =? (x)(?) Quadratic 2x²-9x+15 discriminant 81-120=-39. It's related norm? Let u = x? Could factor with cubic field.
+
+Maybe other translation: let x = z+3? xpart 2(z+3)^3 -9(z+3)^2+15(z+3)
+Compute 2(z³+9z²+27z+27)-9(z²+6z+9)+15z+45
+=2z³+18z²+54z+54 -9z²-54z-81+15z+45
+=2z³+9z²+15z+18. no.
+
+Maybe choose x to make xpart cube-ish via Eisenstein? Coeff 2,-9,15.
+
+Alternative use modular search. Since x3 maybe 1. For x range, calculate y from equation. Let's test small x maybe generated from simple variables.
+
+Compute xpart for x values:
+x=0:0. equation -(y-2)^3 =846 => (y-2)^3=-846 not cube.
+x=1:2-9+15=8. Then -(Y)^3=846-8=838 => no (Y^3=-838).
+Wait original equation: xpart - Y³ =846, Y=y-2. So Y³ = xpart-846.
+x=2:16-36+30=10. Y³=-836 no.
+x=3:54-81+45=18. Y³=-828 no.
+x=4:128-144+60=44 Y³=-802.
+x=5:250-225+75=100 Y³=-746.
+x=6:432-324+90=198 Y³=-648 (not cube; -8^3=-512,-9^3=-729)
+x=7:686-441+105=350 Y³=-496.
+x=8:1024-576+120=568 Y³=-278.
+x=9:1458-729+135=864 Y³=18.
+x=10:2000-900+150=1250 Y³=404.
+x=11:2662-1089+165=1738 Y³=892 (9^3=729,10^3=1000)
+x=12:3456-1296+180=2340 Y³=1494
+x=13:4394-1521+195=3068 Y³=2222
+x=14:5488-1764+210=3934 Y³=3088
+x=15:6750-2025+225=4950 Y³=4104 (16^3=4096 close) Y? 4104=16^3+8 no.
+x=16:8192-2304+240=6128 Y³=5282 (17^3=4913,18=5832)
+x=17:9826-2601+255=7480 Y³=6634 (18^3=5832,19^3=6859)
+x=18:11664-2916+270=9018 Y³=8172 (20^3=8000,21^3=9261)
+x=19:13718-3249+285=10754 Y³=9908 (21^3=9261,22^3=10648)
+x=20:16000-3600+300=12700 Y³=11854 (22^3=10648,23^3=12167)
+x=21:18522-3969+315=14868 Y³=14022 (24^3=13824,25^3=15625)
+x=22:21296-4356+330=17270 Y³=16424
+x=23:24334-4761+345=19918 Y³=19072
+x=24:27648-5184+360=22824 Y³=21978 (28^3=21952 close)
+x=25:31250-5625+375=259... 31250-5625=25625+375=26000. Y³=25154 (29^3=24389,30^3=27000)
+x=26:35152-6084+390=29458. Y³=28612 (30^3=27000,31^3=29791)
+x=27:39366-6561+405=33210. Y³=32364 (31^3=29791,32^3=32768)
+x=28:43904-7056+420=37268. Y³=36422 (33^3=35937,34^3=39304)
+x=29:48778-7569+435=41644. Y³=40798 (34^3=39304,35^3=42875)
+x=30:54000-8100+450=46350. Y³=45504 (35^3=42875,36^3=46656)
+x=31:59582-8649+465=51398. Y³=50552 (37^3=50653 close)
+x=32:65536-9216+480=56800. Y³=55954 (38^3=54872,39^3=59319)
+x=33:71874-9801+495=62568. Y³=61722 (39^3=59319,40^3=64000)
+x=34:78608-10404+510=68714. Y³=67868 (40^3=64000,41^3=68921)
+x=35:85750-11025+525=75250. Y³=74404 (42^3=74088 close)
+x=36:93312-11664+540=82188. Y³=81342 (43^3=79507,44^3=85184)
+x=37:101306-12321+555=89540. Y³=88694 (44^3=85184,45^3=91125)
+x=38:109744-12996+570=97318. Y³=96472 (46^3=97336 close)
+x=39:118638-13689+585=105534. Y³=104688 (47^3=103823,48^3=110592)
+x=40:128000-14400+600=114200. Y³=113354 (48^3=110592,49^3=117649)
+None obvious.
+
+Maybe x3 not 1. Need systematic.
+
+Potential transformation to simpler cubic. Let's inspect form. Coefficients resemble expansion of (x1 + α x2 + β x3)^3? But cross coefficients no x1*x2 terms. It's a binary cubic in x1,x2 plus x3-dependent. Maybe can factor over rationals? Homogeneous cubic in three variables might factor? Let's try factor polynomial. Treat as polynomial in c with coefficients:
+c^3(-1) + c^2(15x1 -12x2) + c(-9x1² +6x2²) + (2x1³ - x2³). Maybe factor over Q? Perhaps (a x1 + b x2 + c*x3)*(quadratic). Check original no x1 x2 terms but could.
+
+Try factor as (αx1+βx2+γx3)(quadratic). Use symbolic maybe. Could be determinant of circulant? Let's attempt factor over Q linear factors. Set x3=0: 2x1³ - x2³. This factors over rationals? 2X³ - Y³ irreducible? Over Q if ratio cube=2, no. So no linear factor with x3? If factor linear L, x3=0 product of linear in x1,x2 times quadratic; if irreducible cubic in x1,x2, linear factor must only x3? Not likely.
+
+Maybe this is discriminant/norm of element in pure cubic field Q(cuberoot2). Indeed norm form of a + b∛2 + c∛4 maybe has coefficients. Norm(a + bα + cα²) for α³=2. Formula?
+Norm(a+bα+cα²) = a³ + 2b³ + 4c³ -6abc? Wait for α^3=2, norm = a³ + 2b³ + 4c³ -6abc? Actually for a+b∛2+c∛4: a³+2b³+4c³-6abc. Our form has many terms, perhaps linear substitution.
+
+Our F maybe norm in cubic field. Need represent 837. Could find small element norm 837. This is promising. The cubic form discriminant maybe -? Let's compute discriminant? Coeff not simple.
+
+Maybe transform via change of basis to norm. The polynomial F has no x1x2 terms but includes x3 with x1,x2. Could be binary cubic plus x3 terms.
+
+Let's use algebra. General homogeneous cubic F. We seek integer solution. Since F=837. We can use modular/CRT search manually with x3 small and bounds? Need exact.
+
+Could simulate mentally? We can derive a way to reduce to Thue equation.
+
+Set x3 maybe can choose to eliminate x1²x3 etc by shifting x1 relative to x3. Earlier u=x1-x3 gave F=3c(u-v)(c-u-v)+2u³-v³? Let's rederive with u=x1-c, v=x2-c:
+F=3c²(u-v)-3c(u²-v²)+2u³-v³
+=3c(u-v)(c-u-v)+2u³-v³. Correct.
+
+Let w = c-u-v = c-(x1-c)-(x2-c)=3c-x1-x2. Then F=(u-v)*3c*w +2u³-v³. Maybe choose u=v to simplify. If x1=x2, then F=2x1³-x1³ -? Let's set u=v and c maybe. Then F=2u³-u³ = u³ plus 3c term zero. Wait if u=v, F = u³. Since 2u³-v³ with v=u =u³. And original? If x1-c = x2-c => x1=x2. Let's verify F(x,x,c)=? x1=x2=a. Original x1 coeffs + x2 coeffs:
+2a³-9a²c+15ac² -a³+6a²c-12ac² -c³ = a³ -3a²c+3ac² -c³ = (a-c)³. Ah nice. Then F=(x1-x3)³ if x1=x2? Set a=c+u -> u³. Great.
+
+We need 837 not cube. But perhaps near x1≈x2.
+
+If choose x1=x2, F=(x1-x3)^3. 837 not cube. Need perturb.
+
+Maybe other simple relations. If x1=0: F=-x2³+6x2²c-12x2c²-c³. Complete: Let y=x2-c? We computed b terms = -8c³-3c²v+3cv²-v³. Not cube. If x2? If x2=c? Then F=2x1³ -9x1²c+15x1c²+? b=c terms: -c³+6c³-12c³-c³=-8c³? plus. Maybe.
+
+If x1=x3? u=0: F= -3c² v +3c v² -v³? plus? F=3c²(-v?) wait formula u=0: -3c²v+3c v² -v³ = -v³+3cv²-3c²v = -(v-c?) Let's compute maybe -((v-c)^3 - c^3?) Let v=x2-c. F=-v³+3cv²-3c²v = -(v³-3cv²+3c²v)= -[(v-c)^3 - c^3? (v-c)^3=v³-3cv²+3c²v-c³. Negative = - ( (v-c)^3 + c³? Actually v³-3cv²+3c²v = (v-c)^3 + c³. So F= -[(v-c)^3+c³]. v-c=x2-2c. F= - (x2-2c)^3 - c³? Not simple.
+
+If x2=x3? v=0: F=3c²u-3cu²+2u³. With u=x1-c. =? no.
+
+Maybe the equation was generated by random simple variables; could be x3 large. Need solve.
+
+Let's use modular constraints and maybe implement manual search intelligent.
+
+Because homogeneous, solutions may have common factor? If c≠0, scale primitive. 837 has prime factors 3^3*31. If solution with gcd g, then g³ divides F, so g³ |837 => g=1 or3? Since 837/27=31 not cube. g=1 or g maybe? g³ divides 837 means g=1 only? 3³=27 divides 837 but g=3 possible if F divisible by27 and 837 has 27*31 yes, quotient31. g=3 allowed if F/g³=31? Wait if variables all divisible 3, F/g³ =837/g³. For g=3, reduced F=31. So any solution with gcd including 3 corresponds to primitive solution F=31 scaled by3. g= maybe? g^3 must divide 837, max g=3. So can search primitive for values 31 or837.
+
+Modulo 3: F? Coeff maybe. F mod3: terms 2=-1, -9=0,15=0, -x2^3, 6=0,-12=0,-x3^3. F ≡ -(x1^3 + x2^3+x3^3) mod3? 2x1³ ≡ -x1³; yes. For RHS 837≡0. x³≡x mod3, so x1+x2+x3≡0 mod3 necessary. If primitive F=31≡1 mod3? Then -(sum)≡1 => sum≡2 mod3. Could.
+
+Maybe use finite differences with x1,x2.
+
+Reformulate in u,v,c. F=3c(u-v)(c-u-v)+2u³-v³. Let d=u-v = x1-x2. Then u=v+d. Compute maybe.
+F=3c d (c - (2v+d)) + 2(v+d)^3 - v^3
+=3c d(c-2v-d)+2(v³+3v²d+3vd²+d³)-v³
+= v³ +6v²d+6vd²+2d³ +3cd(c-2v-d)
+= v³ + d(6v²+6vd+2d²) +3c²d -6cdv -3cd²
+= v³ + d[... -6cv + ...] +3c²d.
+Maybe solve for v? For fixed c,d, cubic in v plus linear. Since c enters linearly? Original in c? Actually F as polynomial in c: 3c d(c-2v-d)+ (2u³-v³)=3d c² -3d(2v+d)c + const. Quadratic in c (not cubic due cancellation). Nice! Wait x3=c appears quadratic. That can help solve for c given u,v:
+F = 3d c² -3d(u+v)c + 2u³-v³ (since u+v=2v+d). In original formula 3c(u-v)(c-u-v)+2u³-v³ =3d c² -3d(u+v)c+2u³-v³. Yes.
+
+Given x1,x2, solve quadratic in c. Discriminant:
+D = [ -3d(u+v)]² -4(3d)(2u³-v³-F)? Eq 3d c² -3d(u+v)c +(2u³-v³-F)=0.
+Discriminant Δ = 9 d²(u+v)² -12 d(2u³-v³-F). Need perfect square square? and divisibility.
+
+Alternatively choose c to minimize.
+
+Maybe diagonalize quadratic part in u,v? Hmm.
+
+Another idea: Since F quadratic in x3, solve for x3 as function of x1,x2. For F=837:
+3(x1-x2) x3² -3(x1-x2)(x1+x2?) Wait u+v = x1-x3 + x2-x3? Need revert. Formula with c=x3, u=x1-c, v=x2-c, d=x1-x2. Then u+v = x1+x2-2c. The quadratic:
+F=3d c² -3d(u+v)c + (2u³-v³)
+But u+v includes c, wait I used formula F=3c d(c-u-v)+2u³-v³, where c-u-v = c - (x1-c) - (x2-c)=3c-x1-x2. Let's recompute polynomial in c carefully. u=x1-c, v=x2-c, d=u-v=x1-x2 (independent c). F=3 c d (c-u-v) + 2u³-v³. c-u-v = c - (x1-c+x2-c)=3c-x1-x2. So F=3d c(3c-x1-x2)+2(x1-c)³ -(x2-c)³. The latter has c³ terms? Expand 2(x1-c)^3 -(x2-c)^3 =2(x1³-3x1²c+3x1c²-c³) - (x2³-3x2²c+3x2c²-c³) = 2x1³-x2³ +(-6x1²+3x2²)c +(6x1-3x2)c² +(-2+1)c³ = base + ... -c³. Meanwhile 3d c(3c-x1-x2)=9d c² -3d(x1+x2)c. c² coeff:9d+6x1-3x2 =9(x1-x2)+6x1-3x2=15x1-12x2. c³ -1. Original c quadratic? Wait c³ coefficient -1, not canceled? Earlier formula 3c d(c-u-v) but u,v depend on c, and I incorrectly treated c-u-v as linear with c plus u,v not c? Actually c-u-v=3c-x1-x2, so product c*d*linear includes c² not c? c*(c-u-v)=c(3c-x1-x2), no c³, plus 2u³-v³ has -c³. So F is cubic in c due to -c³ indeed. I had c³ separately. The quadratic formula only for fixed u,v where c not same? u,v defined with c, so no.
+
+Alternative use coordinates u=x1-c, v=x2-c, and c independent. F=3c(u-v)(c-u-v)+2u³-v³ = -3c(u-v)(u+v-c)+2u³-v³. This is cubic in c? Expand =3c²(u-v)-3c(u²-v²)+2u³-v³. Wait c-u-v = c-(u+v); so 3c d(c - (u+v)) =3c²d -3c d(u+v). Yes c² only. No c³. Because c, u, v are independent coordinates; original x1,x2 expressed c+u,c+v, and coefficients c³ canceled. Good! So in (u,v,c), F is quadratic in c! Great. So formula:
+F = 3 d c² - 3 d (u+v)c + 2u³ - v³, d=u-v.
+This is independent c cubic? c² coefficient.
+
+Check with x1=c+u,x2=c+v. Earlier I derived F=3c²(u-v)-3c(u²-v²)+2u³-v³. Yes.
+
+Thus choose u=x1-c, v=x2-c. But for any x1,x2,c u=x1-c.
+
+We can solve for c given u,v:
+F = 3(u-v)c² -3(u²-v²)c +2u³-v³.
+Notice u²-v²=(u-v)(u+v). If d=u-v.
+Then F = d[3c² -3(u+v)c] +2u³-v³.
+
+For given x1,x2 maybe d? But u,v depend on c; not easier.
+
+Maybe set d=u-v = x1-x2. Then v=u-d. F=3d c² -3d(2u-d)c +2u³-(u-d)³. This is cubic in u plus c. Could solve for c if d small.
+
+Alternatively treat d=x1-x2. Express x1=c+u, x2=c+u-d. Then d independent. Original F? Let's set d=x1-x2, s maybe x1+x2? Since F symmetric? x1 and x2 not symmetric. Coordinates d and maybe u? F = d[3c²-3(2u-d)c] + 2u³-(u-d)³.
+Compute cubic in u:
+2u³ - (u³ -3u²d+3ud² -d³)= u³+3u²d-3ud²+d³. This equals? (u+d?) maybe.
+F = u³+3du²-3d²u+d³ +3dc² -6duc +3d²c.
+Group maybe F = (u? + d? )? Let w=u? Notice u+d = x1-c + (x1-x2)=2x1-x2-c. Not.
+
+If d=0, F=u³ (consistent with v=u). For small d, close to cube. Need 837 near a cube. Let u around 9 (9³=729),10³=1000. Could d nonzero.
+
+Maybe solve by fixing d=x1-x2. Then equation in u,c:
+F = 3d c² -3d(2u-d)c + [u³+3d u²-3d²u+d³] =837.
+This is quadratic in c. For fixed d,u, discriminant must be square:
+Δ = [ -3d(2u-d)]² -4*3d*(constant-837)
+=9d²(2u-d)² -12d( u³+3du²-3d²u+d³ -837).
+Simplify maybe cubic in u. Let's compute for small d.
+
+d=0: F=u³. Need 837 cube? no.
+
+d=1:
+constant = u³+3u²-3u+1. F=3c² -3(2u-1)c + const.
+Equation 3c² -3(2u-1)c + (u³+3u²-3u+1-837)=0. Discriminant D = 9(2u-1)² -12(u³+3u²-3u-836)? because 3c² a=3; b=-3(2u-1); c0=... Δ = b² -4*3*c0 =9(2u-1)² -12 c0.
+=9(4u²-4u+1) -12(u³+3u²-3u-836)
+=36u²-36u+9 -12u³-36u²+36u+10032
+= -12u³ + (36u²-36u²) +(-36u+36u)+10041
+=10041 -12u³.
+Need Δ = k². So k² +12u³ =10041. This is Mordell; u likely small. u³ ≤836.75 so u≤9. Test u integers:
+u=9: 10041-12*729=10041-8748=1293 not square.
+u=8:10041-12*512=10041-6144=3897 no
+u=7:10041-4116=5925 no (77²=5929 close)
+u=6:10041-2592=7449 no
+u=5:10041-1500=8541 no
+u=4:10041-768=9273 no
+u=3:10041-324=9717 no
+u=2:10041-96=9945 no
+u=1:10029 no
+u=0:10041 no
+negative u increases. Could be square for negative too: equation k²=10041-12u³. For u negative, RHS >. Need factor? Could have solutions. But d=1 possible.
+
+For d general, discriminant as cubic. Maybe search over small d.
+
+Another route: Since F=837 relatively small, variables maybe not huge. We can brute force manually with modular/computer-like? Need find one.
+
+Let's use modular arithmetic to narrow and maybe manually run some search.
+
+Maybe use substitution to diagonalize the quadratic in c for fixed d. Let set y = c - (2u-d)/? Complete square:
+F = 3d [c² -(2u-d)c] + const.
+c - (2u-d)/2 = c - u + d/2. Let h = 2c -2u + d = 2c -2(x1-c)? Wait. Complete:
+3d(c - (2u-d)/2)^2 + constant.
+F = 3d (c - u + d/2)^2 + [u³+3du²-3d²u+d³ - 3d(2u-d)^2/4?].
+Maybe not.
+
+Can exploit modulo: F mod d? Since d=x1-x2. F = d[...] + 2u³-v³. Mod d, u≡v, so F≡ u³ mod d. But u = x1-c =? mod d maybe x1-c, and x1≡x2 mod d. Not.
+
+Maybe try find small solution through actual search mentally. We can test x3 small c. For each c, cubic in x1,x2. Maybe use x1≈x2 because if x1=x2 then cube; 837 close to cubes. If x1-x2 is small, we can parameterize.
+
+Consider d=x1-x2. For d small, use equation in u=x1-c, c. Could search d=1 etc. Since 837 and cubes, likely d small if variables moderate. Let's test d=1 thoroughly maybe.
+
+d=1 equation:
+F = 3c² -3(2u-1)c + u³+3u²-3u+1 =837.
+Let complete square: multiply 12? Discriminant k²=10041-12u³. Need k same parity as 3(2u-1)? c = [3(2u-1) ± sqrtΔ]/(6) (from 3c² -3(2u-1)c + c0=0). Need Δ=k².
+
+We can solve k² +12u³ =10041. This is Mordell. Factor over integers? Let's find integer u possibly negative. For u ≥0 test above none. For u negative let u=-m, m≥1:
+k² =10041 +12m³. Need m perhaps. Mod? Need m maybe up to? k≈√(12)m^{3/2}. Infinite. Need another constraint c integer: c = [3(-2m-1) ± k]/6 = [-(6m+3) ± k]/6. k must ±? numerator divisible6.
+
+Equation k² = 10041+12m³. Mod3: RHS 0, so k divisible3. Let k=3l. Then 9l²=10041+12m³ => divide3? 3l²=3347+4m³. Mod? 3347 mod? 3347= ? 31*108? 31*108=3348-? 31*107=3317. Not. Mod3: 4m³ +3347 ≡ m³ +2 (3347 mod3=2) ≡0 => m³≡1 mod3 => m≡1 mod3. Good.
+
+Try m=1: k²=10053 not square. m=4:10041+768=10809 no (104²=10816 close). m=7:10041+4116=14157 (119²=14161 close!). m=10:10041+12000=22041 no. m=13:10041+12*2197=10041+26364=36405 (191²=36481). m=16:10041+49152=59193 no. Could be.
+
+Maybe d small not.
+
+Alternatively use cubes. If d=0 no. d might be 3 etc.
+
+We can formulate F as determinant of binary cubic? Maybe original generated by a known parameter. Let's see if F can be transformed to simpler norm of cubic field. The polynomial in x1 alone with x3: 2x1³-9x1²x3+15x1x3². Let α = x1/x3. The cubic 2t³-9t²+15t perhaps has discriminant negative. It is derivative of? Could be related to cubic field with discriminant -39? Note quadratic discriminant of derivative 2t²-6t+5? Wait derivative 6t²-18t+15=3(2t²-6t+5), discr 36-40=-4. Interesting! Derivative has discriminant -4. The cubic 2t³-9t²+15t has depressed form after t = y + 3/2. Compute discriminant? For A=2,B=-9,C=15,D=0. Cubic discriminant B²C² -4AC³ -4B³D -27A²D² +18ABCD =81*225 -4*2*3375 =18225-27000=-8775 = -? 8775= 225*39 =15²*39. Discriminant negative.
+
+Maybe shift x1=(y+? c)/? to get a simple cubic. Let x1 maybe (y+3c)/? derivative min at x=3/2 c. Let set y=2x1-3x3. Then x1=(y+3c)/2; need parity. Compute x part maybe simplifies.
+
+Compute 2x1³ -9x1²c +15x1c². Let x = (z+3c)/2. Let use c maybe. This is 2*(...)/8? Let z=2x1-3c. Compute symbolic.
+
+x1=(z+3c)/2.
+Term 2x1³ = (z+3c)^3/4.
+-9x1²c = -9 c (z+3c)²/4.
++15x1c² = 15c²(z+3c)/2 = [30c²(z+3c)]/4.
+Sum numerator /4:
+(z+3c)^3 -9c(z+3c)^2 +30c²(z+3c).
+Let A=z+3c. First two: A²(A-9c)+30c² A = A[A²-9cA+30c²]. Put z? A=z+3c.
+A²=z²+6zc+9c². -9cA=-9zc-27c². +30c². Bracket=z²+(6z c-9z c)=z²-3zc +(9-27+30)c²= z²-3zc+12c².
+A*B=(z+3c)(z²-3zc+12c²)= z³ +? z² terms: -3z²c+3z²c cancel. z terms:12z c² -9z c²=3z c². c³:36c³. So numerator = z³+3z c²+36c³.
+Thus x1 part = (z³+3z c²+36c³)/4 = z³/4 + (3/4)z c²+9c³.
+
+Yikes denominator. But maybe x2 shift.
+
+Alternatively set y=2x1-3x3. Since derivative discriminant -4, cubic relates to Chebyshev? 2t³-9t²+15t =? let t= (y+3)/2, x part times? For c=1, xpart=(y³+3y+36)/4? Check with x= (y+3)/2. For c=1, 2x³-9x²+15x = (y³+3y+36? wait c=1: z=y, c=1 -> (y³+3y+36)/4. Test x=0 y=-3: numerator -27-9+36=0 yes. x=1 y=-1: (-1-3+36)/4=32/4=8 yes.
+
+Need integer y same parity as? x integer => y odd.
+
+x2 part -x2³+6x2²c-12x2c²-c³. Complete cube: Let w=x2-2c? We computed b terms? Set y2=x2-2c. Then x2=y2+2c.
+Compute -x2³+6x2²c-12x2c²-c³.
+Expand:
+x2³=(y+2c)³=y³+6y²c+12yc²+8c³; - = -y³-6y²c-12yc²-8c³.
+6x2²c=6(y²+4yc+4c²)c=6y²c+24yc²+24c³.
+-12x2c²=-12yc²-24c³.
+-c³.
+Sum: -y³; y²c -6+6=0; yc² -12+24-12=0; c³ -8+24-24-1=-9. So x2 part = -(x2-2c)³ -9c³. Nice.
+
+Thus F = [2x1³-9x1²c+15x1c²] -(x2-2c)³ -9c³.
+And with y=2x1-3c: x1 part=(y³+3y c²+36c³)/4.
+So 4F = y³+3y c²+36c³ -4(x2-2c)³ -36c³ = y³ +3y c² -4 z³ where z=x2-2c. c³ cancels! Wow.
+Thus
+4F = (2x1-3x3)^3 + 3(2x1-3x3)x3^2 - 4(x2-2x3)^3.
+Let's verify. Great. So F=837 => 4F=3348:
+A^3 + 3 A c² -4 B^3 =3348, where A=2x1-3c, c=x3, B=x2-2c.
+And x1 integer requires A≡? A=2x1-3c => A+3c even => A≡ c mod2? Since 3c≡c mod2, A≡ -3c? equation 2x1=A+3c even so A+3c even => A≡3c mod2 => A≡c mod2. Similarly B=x2-2c has no parity constraint; x2=B+2c integer any B.
+
+This is much simpler: A³ +3A c² -4B³ =3348. Or A(A²+3c²) -4B³ =3348. Need A,c same parity.
+
+Can factor maybe in Eisenstein integers? A³+3A c² = A(A²+3c²). Note -4B³.
+
+Also original 837*4.
+
+Now equation in A,B,c. Homogeneous? A and c are linear combos of x1,c, so yes degree3, but F expression.
+
+We can set c maybe small. It resembles Mordell.
+
+Equation A³ +3A c² -4B³=3348. Since A³ - (∛4 B)³... If c=0, A³ -4B³=3348. Need solve. If A≈∛4 B.
+
+Also note A=2x1-3c. Parity A≡c mod2.
+
+This equation might factor as norm in Q? A³+3Ac² =? Norm in Eisenstein? a³+3ab². Actually Norm(A + c√-3)? =A²+3c², times A. Not.
+
+Could try small B or A. Since c can be large.
+
+Modulo maybe.
+
+Let's search for simple. If c=0: A³ -4B³=3348. We can test B. A≈cuberoot4 B. B small. B=1: A³=3352 no (15³=3375). B=2:4*8=32, A³=3380 no (15³=3375, +5). B=-? B=-1: A³=3344 no. B=-2: A³=3316 no. B=3:4*27=108, A³=3456 no. B=4:256, A³=3604 no. B=5:500, A³=3848 (15³=3375,16³=4096). B=-3: A³=3348-108? Wait A³=3348+4B³? Equation A³ -4B³=3348 => A³=3348+4B³. B=-1:3348-4=3344; B=-3:3348-108=3240; B=-7:3348-1372=1976; maybe.
+
+But c likely not 0? We can search A,B,c.
+
+Equation modulo 4: A³+3Ac² ≡? RHS 3348 divisible4? 3348/4=837 yes. Mod4. A³ +3A c² = A(A²+3c²). Mod4. Need ≡0. If c even: A²+3c² ≡ A² mod4. A*A²=A³ mod4. Need A even? So A even. If c even and A even works. Parity A≡c means both even. Then x1? If c even and A even, x1 integer. If A odd, A³ mod4=1 or3, not 0.
+If c odd: c²≡1. A²+3 ≡ A²-1 mod4. A(A²-1) always? If A even: A²=0, A*( -1) ≡ -A mod4. A=0 mod? Need A≡0 mod4? If A odd: A²=1, factor0 mod4. So possibilities. Since A≡c mod2, c odd => A odd, works automatically. Thus if c odd, A odd. If c even, A even and mod4 may impose.
+
+Maybe solution generated with c maybe 2? Let's fix c small and solve A³+3A c² -4B³=3348. This is Thue.
+
+For fixed c, equation A³ + p A =3348+4B³. We can search B/A.
+
+Alternatively solve for A roughly B∛4. We can try small c.
+
+c=0 handled.
+c=1: Equation A³+3A -4B³=3348. A odd. We can complete? Let test A small. A≈∛(3348+4B³). For B. Since F originally with c=1, previous d search maybe equivalent. Let's try B values.
+Equation A³+3A =3348+4B³.
+Test B=0: A³+3A=3348. A=14:2744+42=2786; A=15:3375+45=3420 close. no.
+B=1:3352; A=15 gives3420, no.
+B=-1:3344; no.
+B=5:3348+500=3848. A=15 ->3420 (A³+3A), A=16 ->4096+48=4144. no.
+B=9:3348+2916=6264. A=18:5832+54=5886;19:6859+57=6916. no.
+Could be larger.
+
+Maybe use factorization: A³+3A = A(A²+3). RHS =4(B³+837). Since 837? For c=1, equation A(A²+3)=4(B³+837). A odd, A²+3≡4 mod8? A odd A²≡1 mod8, A²+3≡4 mod8, product divisible4 yes.
+
+Try c=2. Parity A even. Let A=2a. Equation 8a³ +12a*4? Wait 3A c²=3*(2a)*4=24a. So 8a³+24a -4B³=3348. Divide4: 2a³+6a -B³=837. So B³ = 2a³+6a-837. Original x? Maybe. Mod? Need B^3. This is cubic. A even.
+
+c=2, equation original: A³+12A -4B³=3348. A even. Let A=2a: 8a³+24a -4B³=3348 -> divide4: 2a³+6a -B³=837, so B³ =2a³+6a-837. Need find integer a. Rearrange B³+837=2a(a²+3). Since 837? This resembles c=0? Test a. We can solve a³ approx B³/2. Maybe B negative? RHS 2a³+6a-837. For a≥? Need cube.
+
+Try a=8:1024+48-837=235 no. a=9:1458+54-837=675 no. a=10:2000+60-837=1223 (10³=1000,11³=1331). a=11:2662+66-837=1891 (12³=1728,13³=2197). a=12:3456+72-837=2691 (14³=2744 close!). a=13:4394+78-837=3635 (15³=3375,16³=4096). a=14:5488+84-837=4735 (17³=4913 close). a=15:6750+90-837=6003 (18³=5832,19³=6859). a=16:8192+96-837=7451 (19³=6859,20³=8000). a=17:9826+102-837=9091 (20³=8000,21³=9261). a=18:11664+108-837=10935 (22³=10648,23³=12167). a=19:13718+114-837=12995 (23³=12167,24³=13824). a=20:16000+120-837=15283 (24³=13824,25³=15625). a=21:18522+126-837=17811 (26³=17576,27=19683). a=22:21296+132-837=20591 (27³=19683,28³=21952). a=23:24334+138-837=23635 (28³=21952,29³=24389). a=24:27648+144-837=26955 (30³=27000 close! difference -45). a=25:31250+150-837=30563 (31³=29791,32³=32768). a=26:35152+156-837=34471 (32³=32768,33³=35937). a=27:39366+162-837=38691 (34³=39304). a=28:43904+168-837=43235 (35³=42875,36³46656). a=29:48778+174-837=48115 (36³=46656,37³=50653). a=30:54000+180-837=53343 (37³=50653,38³=54872). a=31:59582+186-837=58931 (38³=54872,39³=59319). a=32:65536+192-837=649? 65536+192=65728-837=64891 (40³=64000,41³=68921). a=33:71874+198-837=71235 (41³=68921,42³=74088). a=34:78608+204-837=77975 (42³=74088,43³=79507). a=35:85750+210-837=85123 (44³=85184 close!). a=36:93312+216-837=927? 93312+216=93528-837=92691 (45³=91125,46³=97336). No.
+
+Could be negative a. Not immediate.
+
+Maybe we can use modular arithmetic to find solution with c small by trying B modulo. But no computer.
+
+Could solve with known algorithms manually? Let's think of transformation further. Equation A³+3Ac² -4B³=3348. Maybe set rational r=A/B, s=c/B. Then B³ (r³+3rs²-4)=3348. Need integer B. The cubic form in A,c,B might factor over algebraic? r³+3rs² = Norm? Consider (A+c√-3)(...) = A²+3c². Multiplying by A. It's norm of A+c√-3 in Q(√-3) times A. But with B cube.
+
+Maybe substitute A = m^2 -3n²? There is identity for numbers of form A³+3Ac² =? It is real part of (A + c√-3)^3? Compute (A + c√-3)^3 real = A³ -9A c², not +3. (A + c√3)? Not.
+
+Actually A(A²+3c²) = Norm(A + c√-3) * A. Not norm in cubic.
+
+Maybe use c to make 4B³ close. Since B=x2-2c. For any chosen B,c, need A solves A³+3c²A =3348+4B³. The left f(A)=A(A²+3c²) monotone. Could search small c/B. Root A ≈ ∛(4B³)=∛4 B ≈1.587B plus correction due c. Thus A/B ≈1.587. Maybe variables not huge.
+
+Let's derive modulo useful. Original F=837. RHS odd. Mod2: F mod2 =? A³+3A c² -4B³ ≡ A³ + A c² = A(A²+c²) mod2. Need 3348 even 0. If A odd, A²+c²? For parity A≡c, if both odd, A²+c²≡0 mod2, okay. If both even A even. So parity consistent.
+
+Modulo3 original F? Equation A³ +0 -4B³ ≡ A³ - B³ ≡ (A-B)^3? Mod3. RHS 3348 mod3 =0. Since x³≡x, A-B≡0 mod3. Thus A≡B mod3. Important. Check from F mod? Original F mod3 = -sum x; but now A=2x1-3c≡-x1 mod3, B≡x2+ c? Wait x2-2c≡x2+c, congruence A≡B => -x1≡x2+c => x1+x2+c≡0 mod3. Matches necessary. Good.
+
+Modulo9 maybe. RHS 3348 mod9: 3+3+4+8=18 =>0. Equation A³+3Ac² -4B³ ≡0 mod9. Also A≡B mod3.
+
+Modulo31? Since 3348=4*837=4*27*31=108*31? Actually 4*837=3348=108*31? 31*108=3348 yes. Maybe equation mod31 has nice factor. Need A³+3Ac² -4B³ ≡0 mod31. This is a norm curve. Factor? Treat ratio r=A/B (if B not0). r³+3r c²/B² -4. Not linear.
+
+Maybe 3348 chosen from simple A,B,c. Let's test plausible small c and B by using congruence A≈. We can systematically search c up to maybe 20 manually? Need find.
+
+Maybe there is a simple solution with c like 5, B like 10, A like 20. Let's compute equation for integer A,B,c.
+
+We can exploit equation solve for c²:
+3A c² = 3348 +4B³ - A³
+=> c² = (3348+4B³-A³)/(3A), with A divides numerator and same parity. For small A,B.
+
+Since A≈1.587B, let define k = A -? We can search B and possible A near ∛4 B. The correction due c² term increases for positive A, so for c²≥0:
+If A>0, require 3348+4B³ ≥ A³. Thus A³ ≤4B³+3348. For B positive, A roughly ≤∛4 B. For negative A, c² denominator negative? Need numerator negative. Variables can be negative.
+
+Maybe try c small and B. Let's derive modulo A: From equation, 4B³ ≡3348 mod A. Since A≈1.587B. gcd possibilities.
+
+Could also solve for B: B³ = (A³+3Ac²-3348)/4. For small c and A, B near A/∛4≈0.63A. Let A= maybe chosen x1? We can search A range manually for small c. Since c term shifts A. If c small, B≈(A³/4)^(1/3)=A/∛4. Need A and B integer.
+
+Let's try c=1. Equation A³+3A -4B³=3348. Mod? A odd. We can search B around A/1.587. Let's compute by B values maybe larger. But maybe simple: use near cubes. For c=1, f(A)=A³+3A. Need f(A)-3348 =4B³. Test A values and see if quarter is cube. We can compute f(A) for A moderate.
+
+Since A odd. A likely positive. For A=15, f=3420, difference72 -> B³=18 not.
+A=17:4913+51=4964 diff1616/4=404 no.
+A=19:6859+57=6916 diff3568/4=892.
+A=21:9261+63=9324 diff5976/4=1494.
+A=23:12167+69=12236 diff8888/4=2222.
+A=25:15625+75=15700 diff12352/4=3088.
+A=27:19683+81=19764 diff16416/4=4104.
+A=29:24389+87=24476 diff21128/4=5282.
+A=31:29791+93=29884 diff26536/4=6634.
+A=33:35937+99=36036 diff32688/4=8172.
+A=35:42875+105=42980 diff39632/4=9908.
+A=37:50653+111=50764 diff47416/4=11854.
+A=39:59319+117=59436 diff56088/4=14022.
+These numbers match previous x? Indeed c=1, B=x2-2. A=2x1-3 odd. Previous y. We had no cubes.
+
+Continue maybe solution not too high. B ~ A/∛4. We need value q=(A³+3A-3348)/4 be perfect cube. Evaluate q around B³. Let's instead for B integer, compute A root.
+
+For c=1, B from 0 upward. For each B, need A³+3A = 3348+4B³. Since f increasing. We can test A near (4B³+3348)^(1/3). Difference between consecutive f ~3A². To check many manually hard.
+
+Maybe use factorization for c=1:
+A³+3A = A(A²+3). Note A²+3 =4 mod? If A odd. Let g=gcd(A,A²+3)=gcd(A,3). Since gcd(A,A²+3)=gcd(A,3). Thus product. RHS 4(B³+837). We can factor. For A not divisible3, gcd=1; A and A²+3 coprime, one maybe 4 times cube? This can constrain but complex.
+
+Maybe solution c is larger not 1.
+
+Could use modular search with a small script mentally? We have time but no actual execution. Need find exact.
+
+Could ask internal arithmetic. Maybe simulate using reasoning and some manual search, but need robust.
+
+Let's attempt use known elliptic curve? Equation A³+3Ac² -4B³=3348 is a Mordell surface. Maybe there is an obvious solution from small variables in original. Let's try random simple x. We know if x1=x2 then F=(x1-x3)^3. 837 not cube, but choose d small.
+
+Maybe variables generated randomly by problem creator, maybe not too large. Let's brute force small x3 and x1,x2 using equation F. Could manually with modular? Maybe use transformed equation and search c.
+
+Let's try find small solution via transformed equation. Variables A,c,B with A≡c mod2 and A≡B mod3. And x1=(A+3c)/2, x2=B+2c. c can be small even/odd.
+
+We can search over c and B small. Maybe solution c around few. Let's do systematic for c from 0 to maybe 10, but B range maybe moderate. Use equation solve for A:
+A³+3c² A = 3348+4B³.
+For each B, A near cube root. We can compute q(B)=3348+4B³ and find if q equals A(A²+3c²).
+
+For fixed c, define A approximately ∛(4B³)=α B. For positive B. If c small, α≈1.587. We can search integer B and compute A candidates. Need B maybe tens. Let's create table of cubes and compute.
+
+Maybe use equation solve for B: 4B³ = A³+3c²A-3348. For each A (parity), B near A/∛4. Could test q_B perfect cube.
+
+Let's start with small c and B. But c may not small. Need strategy.
+
+Modulo constraints can narrow. Mod9: A≡B mod3. Let's enumerate mod9 possibilities for c. Equation A³+3Ac²-4B³ ≡0 mod9. Cubes mod9: 0,±1. 3Ac² term only matters mod9 depending A mod3, c mod3.
+
+If A not divisible3, A²≡1,4,7? Let's table maybe.
+
+Modulo31: Since RHS 0. For A≡B mod3 not enough.
+
+Could use equation modulo 7 etc.
+
+Maybe exploit c parity. Let's search c even case by dividing. If c even and A even (x1 integer). Let c=2k, A=2a. Equation:
+8a³ + 3*(2a)*(4k²) -4B³ =3348
+8a³+24a k² -4B³=3348
+divide4: 2a³+6a k² -B³=837.
+So B³ = 2a³ +6a k² -837. This is same as original? For k=1 (c=2) we had.
+
+c odd: A odd. c=2k+1. Equation A³+3A(4k²+4k+1)-4B³=3348. Mod? Maybe set A? Not.
+
+Could the solution have c=3? Parity A odd (c odd). Equation A³+27A-4B³=3348. A≡B mod3. Test small A. Need B³=(A³+27A-3348)/4. A odd, A mod3? Since A≡B mod3. Let's test A around positive. For A=15:3375+405-3348=432/4=108 not cube. A=17:4913+459-3348=2024/4=506. A=19:6859+513-3348=4024/4=1006. A=21:9261+567-3348=6480/4=1620. A=23:12167+621-3348=9440/4=2360. A=25:15625+675-3348=12952/4=3238. A=27:19683+729-3348=17064/4=4266. A=29:24389+783-3348=21824/4=5456. A=31:29791+837-3348=27280/4=6820. A=33:35937+891-3348=33480/4=8370. A=35:42875+945-3348=40472/4=10118. A=37:50653+999-3348=48304/4=12076. A=39:59319+1053-3348=57024/4=14256. None cubes maybe A=39 q 24.24^3 (24³=13824,25³=15625). For negative A possible. Positive A large q grows ~A³/4, cube root ~A/∛4. We need check candidates B≈0.63A. For A=39, B≈24.57, q near between 24³ and25³. Could hit eventually.
+
+Maybe use modulo to test q perfect cube. For c=3, A odd and A≡B mod3. If A not multiple3, then B same nonzero mod3. Cubes mod9 of B nonmultiple are ±1. Compute q=(A³+27A-3348)/4. Mod? Hard.
+
+Let's step back. Perhaps use algebraic identity to parameterize solutions because equation is A(A²+3c²)-4B³=N. This is an Elliptic curve if c fixed. But we just need one point.
+
+Could use "Mordell's equation" search manually with modular constraints and small N. Maybe variables generated not too huge; use a quick pseudo-code mentally? Could enumerate c and B up to 100 with calculators manually? 100* maybe too many. Need smarter.
+
+Maybe use modulo prime and solve for A,B given c; then manually try.
+
+Another possibility: Since this is an automatically generated constraint problem, solution might be found by choosing x1,x2,x3 random in a modest range and computing RHS. The RHS 837 is result, likely small so variables might be very small or cancellation. They might have generated coefficients and chose random -5..5 variables, yielding 837 due cancellation? Let's test small x original directly. Because homogeneous cubic, random small can yield hundreds.
+
+Let's brute force original for x3 in -5..5, x1,x2 in -10..10 maybe manually? Need better.
+
+Use transformed equation with c small. Try c=0..10 and B in range maybe -20..20. That's 400 checks; possible with structured table. Let's do.
+
+Equation: Given c,B, compute Q = 3348 + 4B³. Need A³ + 3c² A = Q. Define g(A)=A³+3c²A. For c small. Since A tied parity: A≡c mod2. Also A≡B mod3.
+
+We can for each c compute candidate B roughly. Instead for each c and A candidate, check B³. Let's create table of h(A,c)=A³+3c²A-3348 over 4 = B³. For c small. B integer requires numerator divisible4. Parity ensures? If A≡c mod2, A³+3c²A: if both odd, odd +3*odd*odd = odd+odd=even; divisible? Need mod4. Check earlier.
+
+Let's search c=0..5 with A range maybe -30..40. We can compute h/4 and compare to cubes. Tedious but let's do systematically maybe solution appears.
+
+First c=0: need B³=(A³-3348)/4. A even? A≡c mod2 => A even. Let A=2a, B³=2a³-837. We tested for c=0 indirectly? Previously c=0 equation A³-4B³=3348. Let's enumerate a small.
+a=9:2*729-837=621 (8³=512,9³=729)
+10:2000-837=1163
+11:2662-837=1825
+12:3456-837=2619 (13³=2197,14³2744)
+13:4394-837=3557 (15³=3375,16³4096)
+14:5488-837=4651 (16³4096,17³4913)
+15:6750-837=5913 (18³5832,19³6859)
+16:8192-837=7355 (19³6859,20³8000)
+17:9826-837=8989 (20³8000,21³9261)
+18:11664-837=10827 (22³10648,23³12167)
+19:13718-837=12881 (23³12167,24³13824)
+20:16000-837=15163 (24³13824,25³15625)
+21:18522-837=17685 (26³17576,27³19683) close!
+22:21296-837=20459
+23:24334-837=23497
+24:27648-837=26811 (30³27000 close)
+25:31250-837=30413 (31³29791,32³32768)
+26:35152-837=34315 (32³32768,33³35937)
+27:39366-837=38529 (34³39304)
+No small. Negative a: a=-1: -2-837=-839 not cube. a=-9:-1458-837=-2295 ( -13³=-2197, -14³=-2744). Could.
+
+c=1: A odd. Need B³ = (A³+3A-3348)/4. We computed q for odd A 15..39. Also need A≡B mod3. Let's list q and check against cubes near. For A positive:
+A=1: (1+3-3348)/4=-3344/4=-836 (not cube; -9³=-729,-10³=-1000)
+3: (27+9-3348=-3312)/4=-828
+5:125+15-3348=-3208/4=-802
+7:343+21-3348=-2984/4=-746
+9:729+27-3348=-2592/4=-648 (not cube, -8³=-512,-9³=-729)
+11:1331+33-3348=-1984/4=-496
+13:2197+39-3348=-1112/4=-278
+15:72
+Wait earlier q=(3420-3348)/4=18, not 72. Let's recalc: A=15, A³+3A=3375+45=3420; -3348=72; /4=18. Yes q=18.
+A=17:4913+51=4964-3348=1616/4=404.
+A=19:6859+57=6916-3348=3568/4=892.
+A=21:9261+63=9324-3348=5976/4=1494.
+A=23:12167+69=12236-3348=8888/4=2222.
+A=25:15625+75=15700-3348=12352/4=3088.
+A=27:19683+81=19764-3348=16416/4=4104.
+A=29:24476-3348=21128/4=5282.
+A=31:29791+93=29884-3348=26536/4=6634.
+A=33:35937+99=36036-3348=32688/4=8172.
+A=35:42875+105=42980-3348=39632/4=9908.
+A=37:50653+111=50764-3348=47416/4=11854.
+A=39:59319+117=59436-3348=56088/4=14022.
+Compare q to cubes: A=39, q=14022, 24³=13824,25³=15625. none. A=41:68921+123=69044-3348=65696/4=16424 (25³=15625,26³17576)
+A=43:79507+129=79636-3348=76288/4=19072 (26³17576,27³19683)
+A=45:91125+135=91260-3348=87912/4=21978 (28³=21952 close diff26)
+A=47:103823+141=103964-3348=100616/4=25154 (29³24389,30³27000)
+A=49:117649+147=117796-3348=114448/4=28612 (30³27000,31³29791)
+A=51:132651+153=132804-3348=129456/4=32364 (31³29791,32³32768)
+A=53:148877+159=149036-3348=145688/4=36422 (33³35937 diff485)
+A=55:166375+165=166540-3348=163192/4=40798 (34³39304,35³42875)
+A=57:185193+171=185364-3348=182016/4=45504 (35³42875,36³46656)
+A=59:205379+177=205556-3348=202208/4=50552 (37³50653 close -101)
+A=61:226981+183=227164-3348=223816/4=55954 (38³54872,39³59319)
+A=63:250047+189=250236-3348=246888/4=61722 (39³59319,40³64000)
+A=65:274625+195=274820-3348=271472/4=67868 (40³64000,41³68921)
+A=67:300763+201=300964-3348=297616/4=74404 (42³74088 close)
+A=69:328509+207=328716-3348=325368/4=81342 (43³79507,44³85184)
+A=71:357911+213=358124-3348=354776/4=88694 (44³85184,45³91125)
+A=73:389017+219=389236-3348=385888/4=96472 (46³97336 close)
+A=75:421875+225=422100-3348=418752/4=104688 (47³103823,48³110592)
+A=77:456533+231=456764-3348=453416/4=113354 (48³110592,49³117649)
+A=79:493039+237=493276-3348=489928/4=122482 (49³117649,50³125000)
+A=81:531441+243=531684-3348=528336/4=132084 (50³125000,51³132651 close)
+A=83:571787+249=572036-3348=568688/4=142172 (52³140608,53³148877)
+A=85:614125+255=614380-3348=611032/4=152758 (53³148877,54³157464)
+A=87:658503+261=658764-3348=655416/4=163854 (54³157464,55³166375)
+A=89:704969+267=705236-3348=701888/4=175472 (55³166375,56³175616 close) q=175472, difference -144 from 56³.
+A=91:753571+273=753844-3348=750496/4=187624 (57³185193,58³195112)
+A=93:804357+279=804636-3348=801288/4=200322 (58³195112,59³205379)
+A=95:857375+285=857660-3348=854312/4=213578 (59³205379,60³216000)
+A=97:912673+291=912964-3348=909616/4=227404 (61³226981 close +423)
+A=99:970299+297=970596-3348=967248/4=241812 (62³238328,63³250047)
+No.
+
+Maybe c=1 has large solution. Need not.
+
+Let's search c=2. A even, let A=2a. Equation B³=2a³+6a-837 (since c=2,k=1). We enumerated a 8..36 positive. Need also A=2a, B mod3: A≡B mod3 => B≡2a mod3. Let's continue more systematically for a perhaps. q(a)=2a³+6a-837. Need perfect cube.
+
+For a=1:-829 not. a=5:250+30-837=-557. a=6:432+36-837=-369. a=7:686+42-837=-109. a=8:235 (6³=216,7³=343)
+a=9:675 (8³=512,9³=729)
+a=10:1223 (10³=1000,11³1331)
+a=11:1891 (12³1728,13³2197)
+a=12:2691 (14³2744 close -53)
+a=13:3635 (15³3375,16³4096)
+a=14:4735 (17³4913 close -178)
+a=15:6003 (18³5832 diff171)
+a=16:7451 (19³6859,20³8000)
+a=17:9091 (20³8000,21³9261)
+a=18:10935 (22³10648,23³12167)
+a=19:12995 (23³12167,24³13824)
+a=20:15283 (24³13824,25³15625)
+a=21:17811 (26³17576 diff235)
+a=22:20591 (27³19683,28³21952)
+a=23:23635 (28³21952,29³24389)
+a=24:26955 (30³27000 diff -45)
+a=25:30563 (31³29791,32³32768)
+a=26:34471 (32³32768,33³35937)
+a=27:38691 (34³39304)
+a=28:43235 (35³42875 diff360)
+a=29:48115 (36³46656,37³50653)
+a=30:53343 (37³50653,38³54872)
+a=31:58931 (39³59319 close -388)
+a=32:64891 (40³64000,41³68921)
+a=33:71235 (41³68921,42³74088)
+a=34:77975 (42³74088,43³79507)
+a=35:85123 (44³85184 close -61)
+a=36:92691 (45³91125,46³97336)
+a=37:100? 2*50653=101306 +222-837=100691 (46³97336,47³103823)
+a=38:2*54872=109744+228-837=109135 (47³103823,48³110592)
+a=39:2*59319=118638+234-837=118035 (48³110592,49³117649 diff386)
+a=40:128000+240-837=127403 (50³125000,51³132651)
+a=41:2*68921=137842+246-837=137251 (51³132651,52³140608)
+a=42:2*74088=148176+252-837=147591 (52³140608,53³148877)
+a=43:2*79507=159014+258-837=158435 (54³157464,55³166375)
+a=44:2*85184=170368+264-837=169795 (55³166375,56³175616)
+a=45:2*91125=182250+270-837=181683 (56³175616,57³185193)
+a=46:2*97336=194672+276-837=194111 (57³185193,58³195112 close -1001)
+a=47:2*103823=207646+282-837=207091 (59³205379,60³216000)
+a=48:2*110592=221184+288-837=220635 (60³216000,61³226981)
+a=49:2*117649=235298+294-837=234755 (61³226981,62³238328)
+a=50:250000+300-837=249463 (62³238328,63³250047 close -584)
+a=51:2*132651=265302+306-837=264771 (64³262144,65³274625)
+a=52:2*140608=281216+312-837=280691 (65³274625,66³287496)
+a=53:2*148877=297754+318-837=297235 (66³287496,67³300763)
+a=54:2*157464=314928+324-837=314415 (68³314432 close -17!) Close but not.
+a=55:2*166375=332750+330-837=332243 (69³328509,70³343000)
+a=56:2*175616=351232+336-837=350731 (70³343000,71³357911)
+a=57:2*185193=370386+342-837=369891 (71³357911,72³373248)
+a=58:2*195112=390224+348-837=389735 (73³389017 diff718)
+a=59:2*205379=410758+354-837=410275 (74³405224,75³421875)
+a=60:432000+360-837=431523 (75³421875,76³438976)
+a=61:2*226981=453962+366-837=453491 (76³438976,77³456533)
+a=62:2*238328=476656+372-837=476191 (78³474552,79³493039)
+a=63:2*250047=500094+378-837=499635 (79³493039,80³512000)
+a=64:2*262144=524288+384-837=523835 (80³512000,81³531441)
+a=65:2*274625=549250+390-837=548803 (81³531441,82³551368)
+a=66:2*287496=574992+396-837=574551 (83³571787,84³592704)
+a=67:2*300763=601526+402-837=601091 (84³592704,85³614125)
+a=68:2*314432=628864+408-837=628435 (85³614125,86³636056)
+a=69:2*328509=657018+414-837=656595 (87³658503 close -1908)
+a=70:686000+420-837=685583 (88³681472,89³704969)
+This is not efficient.
+
+Maybe c larger.
+
+Could use modular constraints to solve equation modulo a prime and then maybe infer small variables. But final requires one solution; we can derive with extensive manual search if we can use some pseudo-execution. As ChatGPT no code, but can perform logical calculations. Could simulate some search with modular and tables.
+
+Let's try use the fact RHS 837 = 9³ -? 837 = 9^3+108 = 10^3-163. The form in (u,v,c) if d small.
+
+Maybe solution with x1,x2,x3 very simple. Let's test original small systematically. Since if x3=1, we searched x1 0..40 for y cube none. But x1 could negative. However because F homogeneous and values, maybe x3=1 and x1 around 10? We can solve cubic in x2; maybe not.
+
+Let's use transformed equation and look for small c but we can automate mentally via modular arithmetic. Suppose solution small, c ∈ [-5,5], B ∈ [-10,10]. We haven't fully tested. Let's do a table search for c=-5..5, B=-10..10 by computing Q=3348+4B³ and checking if A solves A³+3c²A=Q. We can compute Q for B. For each Q, solve A near cube root; c term.
+
+Let's list cubes B -10..10:
+-1000,-729,-512,-343,-216,-125,-64,-27,-8,-1,0,1,8,27,64,125,216,343,512,729,1000.
+4B³:
+-4000,-2916,-2048,-1372,-864,-500,-256,-108,-32,-4,0,4,32,108,256,500,864,1372,2048,2916,4000.
+Q=3348+:
+B=-10: -652
+-9:432
+-8:1300
+-7:1976
+-6:2484
+-5:2848
+-4:3092
+-3:3240
+-2:3316
+-1:3344
+0:3348
+1:3352
+2:3380
+3:3456
+4:3604
+5:3848
+6:4212
+7:4720
+8:5396
+9:6264
+10:7348.
+
+For each c, k=3c². Need A³ + k A = Q. For small c, k values: c=0 k0; c=±1 k=3; ±2 k=12; ±3 k=27; ±4 k=48; ±5 k=75.
+
+We can for each Q and k find integer A. Since A≈cube root Q. We can check using B and candidates A. We already c=1 mostly. Let's search B -10..10 all c.
+
+For each B, Q, need A such that A³ + kA=Q. We can solve approximate cube root and test.
+
+c=0: A³=Q. None? Check Q list: any perfect cubes? 432 no,1300,1976,2484,2848,3092,3240,3316,3344,3348,3352,3380,3456 (15³=3375, 16³=4096),3604,3848,4212,4720,5396,6264,7348. None obvious. Negative -652 no. So no B in [-10,10].
+
+c=±1 k=3. For Q list, A³+3A. Compute function for A -10..15:
+A=-10: -1000-30=-1030
+-9:-729-27=-756
+-8:-512-24=-536
+-7:-343-21=-364
+-6:-216-18=-234
+-5:-125-15=-140
+-4:-64-12=-76
+-3:-27-9=-36
+-2:-8-6=-14
+-1:-1-3=-4
+0:0
+1:4
+2:8+6=14
+3:27+9=36
+4:64+12=76
+5:125+15=140
+6:216+18=234
+7:343+21=364
+8:512+24=536
+9:729+27=756
+10:1000+30=1030
+11:1331+33=1364
+12:1728+36=1764
+13:2197+39=2236
+14:2744+42=2786
+15:3375+45=3420
+Compare Q list none? Q=3456 close to3420, Q=2848 between. None exactly? 3092 no, 3240 no, 3380 no (between 2786,3420). 3604 next A=16:4096+48=4144, no. Negative Q -652 between -756,-536 none. So no B -10..10.
+
+c=±2 k=12. Compute A³+12A for A range. Need Q up to7348. A candidates maybe -10..19. Let's table:
+A=-10: -1000-120=-1120
+-9:-729-108=-837
+-8:-512-96=-608
+-7:-343-84=-427
+-6:-216-72=-288
+-5:-125-60=-185
+-4:-64-48=-112
+-3:-27-36=-63
+-2:-8-24=-32
+-1:-1-12=-13
+0=0
+1=1+12=13
+2=8+24=32
+3=27+36=63
+4=64+48=112
+5=125+60=185
+6=216+72=288
+7:343+84=427
+8:512+96=608
+9:729+108=837
+10:1000+120=1120
+11:1331+132=1463
+12:1728+144=1872
+13:2197+156=2353
+14:2744+168=2912
+15:3375+180=3555
+16:4096+192=4288
+17:4913+204=5117
+18:5832+216=6048
+19:6859+228=7087
+20:8000+240=8240
+Compare Q list: 3456 no (between2912,3555); 3604; 3848; 4212 no; 4720; 5396; 6264; 7348. None. Note Q=837? no.
+Negative Q -652 between -837,-608 no.
+
+c=±3 k=27. A³+27A. Table A -10..20:
+-10: -1000-270=-1270
+-9:-729-243=-972
+-8:-512-216=-728
+-7:-343-189=-532
+-6:-216-162=-378
+-5:-125-135=-260
+-4:-64-108=-172
+-3:-27-81=-108
+-2:-8-54=-62
+-1:-1-27=-28
+0 0
+1=28
+2=8+54=62
+3=27+81=108
+4=64+108=172
+5=125+135=260
+6=216+162=378
+7=343+189=532
+8=512+216=728
+9=729+243=972
+10=1000+270=1270
+11=1331+297=1628
+12=1728+324=2052
+13=2197+351=2548
+14=2744+378=3122
+15=3375+405=3780
+16=4096+432=4528
+17=4913+459=5372
+18=5832+486=6318
+19=6859+513=7372
+20=8000+540=8540.
+Compare Q: 3456? between3122,3780; 3604; 3848; 4212; 4720; 5396 close to5372; 6264 vs Q6264? Wait Q for B=9 is 6264. Our A=18 gives 6318, A? 17 gives5372. 6264 no. Q=7348 close to7372 (B=10? Q=7348). No.
+
+c=±4 k=48. Table A -10..20:
+A=-10: -1000-480=-1480
+-9:-729-432=-1161
+-8:-512-384=-896
+-7:-343-336=-679
+-6:-216-288=-504
+-5:-125-240=-365
+-4:-64-192=-256
+-3:-27-144=-171
+-2:-8-96=-104
+-1:-1-48=-49
+0 0
+1 49
+2 8+96=104
+3 27+144=171
+4 64+192=256
+5 125+240=365
+6 216+288=504
+7 343+336=679
+8 512+384=896
+9 729+432=1161
+10 1000+480=1480
+11 1331+528=1859
+12 1728+576=2304
+13 2197+624=2821
+14 2744+672=3416
+15 3375+720=4095
+16 4096+768=4864
+17 4913+816=5729
+18 5832+864=6696
+19 6859+912=7771
+20 8000+960=8960
+Q list: 3456 between2821,4095; 3380; 2848; 3092; 3240; 3604; 3848; 4212; 4720; 5396; 6264; 7348. None? Q=3604 no; Q=3848 no; Q=4720; Q=5396; Q=6264 between5729,6696; Q=7348. No.
+
+c=±5 k=75. Table A -10..20:
+A=-10: -1000-750=-1750
+-9:-729-675=-1404
+-8:-512-600=-1112
+-7:-343-525=-868
+-6:-216-450=-666
+-5:-125-375=-500
+-4:-64-300=-364
+-3:-27-225=-252
+-2:-8-150=-158
+-1:-1-75=-76
+0 0
+1=76
+2=8+150=158
+3=27+225=252
+4=64+300=364
+5=125+375=500
+6=216+450=666
+7=343+525=868
+8=512+600=1112
+9=729+675=1404
+10=1000+750=1750
+11=1331+825=2156
+12=1728+900=2628
+13=2197+975=3172
+14=2744+1050=3794
+15=3375+1125=4500
+16=4096+1200=5296
+17=4913+1275=6188
+18=5832+1350=7182
+19=6859+1425=8284
+20=8000+1500=9500
+Q list: Q=2848 no, 3092 no, 3240 no, 3456,3604,3848 (near3794),4212,4720,5396,6264,7348 (near7182/8284). None.
+
+No solution c ±1..5, B ±10. Could be larger.
+
+Let's check c values further with small B via table Q. Since Q for B small fixed; for each Q, we can test c variable? Equation A³+3c²A=Q. For a given A, c²=(Q-A³)/(3A). Maybe easier for B small and A near cube root. But c may be large.
+
+Maybe solution not tiny.
+
+We can use modular constraints to perform a targeted search. Let's derive equation mod something to find small relation.
+
+From A³+3Ac²-4B³=3348. Mod4 gave parity. Mod8? Cubes mod8 0,±1. RHS 3348 mod8 = 4. Consider c even: c² divisible4. 3Ac² mod8 depends. Parity A even. Let c=2k, A=2a. Divide equation by4: 2a³+6a k² - B³=837. Mod? 837 mod? This equation might be similar. Mod2: B³≡? 2a³ even,6ak² even, RHS 837≡1 mod2 => -B³≡1 => B odd. Wait earlier parity A≡? c even -> A even, B? A≡B mod3 only, not parity. Equation mod2 of divided: 0- B³ ≡1 => B odd. Good. Thus if c even, B odd; if c odd, A odd and? Original mod? RHS 0 mod2: A(A²+c²). A,c odd => A²+c² even; B can? equation -4B³ multiple4, so A³+3Ac² even; mod2 okay any B? Original mod4 RHS0 and A,c odd: A³+3A = A(1+3)=4A mod? Actually c²≡1 mod8 if c odd, A odd: A³+3A c² = A(A²+3c²) ≡ A(1+3)=4A mod8. RHS 3348+4B³ ≡4+4B³ mod8. If B even, B³≡0 mod8 ->4; if B odd, 4+4=0 mod8. Left 4A mod8 =4 since A odd. Thus left≡4. Therefore need RHS≡4, so B even? Wait if B even RHS 4; if B odd RHS 0. So B must be even. Thus c odd => B even. Nice.
+
+So parity:
+- c even: A even, B odd.
+- c odd: A odd, B even.
+c and B opposite parity? yes. A parity same c.
+
+Also A≡B mod3.
+
+Maybe set B parity to reduce.
+
+Try c odd, B even. c=1: B even. Earlier c=1 equation A odd, B? We didn't enforce B even; but maybe solutions only B even. Check q values; for A=15 q=18 not cube; if B even cube (e.g. B=2 gives8, B=4 gives64). For c=1 positive q. Let's find if q equals cube with B even. Our q list: A=39 q=14022 near 24³=13824 (B=24 even) but not. Need q=B³.
+
+So for c=1, solve B³ = (A³+3A-3348)/4, B even. Let B=2b: 8b³ = (A³+3A-3348)/4 => A³+3A =3348+32b³. Hard.
+
+For c even, B odd. c=2 divided: B³=2a³+6a-837; B odd. We checked q values, need odd cubes. For a=12 q=2691 near 13³=2197,15³=3375. B odd cubes. q=2691 not. We need q equals odd cube: q list for a. Let's check by B directly for c=2 perhaps easier: equation A=2a, B odd, B³=2a³+6a-837. For B odd up to say 21, compute a root. Equivalent a solves 2a³+6a = B³+837. For B odd. We can table B³+837 /2? Let's do B odd small maybe.
+
+c=2: a(a? none) 2a³+6a = B³+837. Define h(a)=2a³+6a. Need B odd. B³+837.
+B=1:838 -> h=838, a≈7.5 no.
+3:27+837=864; h(7)=686+42=728;h8=1024+48=1072 no.
+5:125+837=962; no (h7=728,h8=1072).
+7:343+837=1180; h8=1072,h9=1458+54=1512 no.
+9:729+837=1566; h9=1512,h10=2000+60=2060 no (close).
+11:1331+837=2168; h10=2060,h11=2662+66=2728 no.
+13:2197+837=3034; h11=2728,h12=3456+72=3528 no.
+15:3375+837=4212; h12=3528,h13=4394+78=4472 no.
+17:4913+837=5750; h13=4472,h14=5488+84=5572;h15=6750+90=6840. no.
+19:6859+837=7696; h15=6840,h16=8192+96=8288 no.
+21:9261+837=10098; h16=8288,h17=9826+102=9928;h18=11664+108=11772. no.
+23:12167+837=13004; h18=11772,h19=13718+114=13832 no.
+25:15625+837=16462; h19=13832,h20=16000+120=16120;h21=18522+126=18648 no.
+27:19683+837=20520; h20=16120,h21=18648,h22=21296+132=21428 no.
+29:24389+837=25226; h22=21428,h23=24334+138=24472;h24=27648+144=27792 no.
+31:29791+837=30628; h24=27792,h25=31250+150=31400 no.
+33:35937+837=36774; h25=31400,h26=35152+156=35308;h27=39366+162=39528 no.
+35:42875+837=43712; h27=39528,h28=43904+168=44072 no.
+37:50653+837=51490; h28=44072,h29=48778+174=48952;h30=54000+180=54180 no.
+39:59319+837=60156; h30=54180,h31=59582+186=59768;h32=65536+192=65728 no.
+41:68921+837=69758; h31=59768,h32=65728,h33=71874+198=72072 no.
+43:79507+837=80344; h33=72072,h34=78608+204=78812;h35=85750+210=85960 no.
+45:91125+837=91962; h34=78812,h35=85960,h36=93312+216=93528 no.
+47:103823+837=104660; h36=93528,h37=101306+222=101528; h38=109744+228=109972 no.
+49:117649+837=118486; h37=101528,h38=109972,h39=118638+234=118872 no.
+51:132651+837=133488; h39=118872,h40=128000+240=128240; h41=137842+246=138088 no.
+53:148877+837=149714; h41=138088,h42=148176+252=148428; h43=159014+258=159272 no.
+55:166375+837=167212; h42=148428,h43=159272,h44=170368+264=170632 no.
+57:185193+837=186030; h44=170632,h45=182250+270=182520; h46=194672+276=194948 no.
+59:205379+837=206216; h45=182520,h46=194948,h47=207646+282=207928 no.
+61:226981+837=227818; h47=207928,h48=221184+288=221472; h49=235298+294=235592 no.
+63:250047+837=250884; h49=235592,h50=250000+300=250300; h51=265302+306=265608 no. h50 close diff584.
+65:274625+837=275462; h50=250300,h51=265608,h52=281216+312=281528 no.
+No small.
+
+Could be large.
+
+Let's look for algebraic factorization of cubic form. Maybe F is norm in a cubic field, and 837 factors, enabling find element. The transformed equation A³+3Ac²-4B³ = Norm of? This is of form x^3 + D y^2 x - 4 z^3. Could factor over Q(∛4)? Let α=∛4? Norm(A + c√? no). Consider element A + c√(-3)? Hmm.
+
+Actually A³+3A c² = A(A²+3c²). This is Norm_{Q(√-3)/Q}(A+c√-3) times A. But set B? Maybe F = Norm_{K/Q}(A + c θ + B θ²) for a cubic field. Norm form has coefficients. We can fit. General norm of a+bα+cα² for α³=m:
+Norm = a³ + m b³ + m² c³ -3m abc? Wait formula for α³=m: N(a+bα+cα²)= a³ + m b³ + m² c³ -3mabc? Let's verify. For pure cubic with α³=m, norm = a³ + m b³ + m² c³ -3mabc? I think yes for m not cube? Test m=2 formula earlier maybe. Expand determinant. General: N = a³ + b³ m + c³ m² -3abc m. (For α^3=m). Our equation A³ +3A c² -4B³. There is no A? terms with B? If identify a=A, c coefficient maybe C, b=B. Need cross term -3m a b C. To vanish need b=0 or C? Here A*c² is a*C², not b. Suppose element A + B α + c α². Norm = A³ + m B³ + m² c³ -3m A B c. We have A³ +3A c² -4B³. Cross A B c absent -> B=0 impossible. If element A + B α? norm A³ + mB³. no.
+
+Maybe not norm.
+
+Maybe use determinant/cubic surface has rational point? Try find rational trivial solution by setting c=0 or B etc. We can find rational parametrization if has rational point. For example set A=0: 3*0 -4B³=3348 => B³=-837 no. B=0: A(A²+3c²)=3348. Factor 3348. Try A divisors. 3348 factors 2²*3³*31. Need A divides. Test A=9? A²+3c² positive. A positive divisor. A=9:9(81+3c²)=3348 =>81+3c²=372 =>3c²=291 c²=97 no. A=12:279? 3348/12=279; A²=144 =>3c²=135 c²=45 no. A=6:558;36+3c²=558 =>3c²=522 c²=174. A=3:1116;9+3c²=1116 => c²=369. A=18:186;324+3c²=186 negative. A=1:3348, c²=(3348-1)/3 no. A=31? 3348/31=108; 961+3c²=108 no. Negative A? A=-? If A<0, A(A²+3c²) negative, cannot 3348. So no B=0.
+
+Set A=B? Equation A³+3Ac² -4A³ = -3A³+3Ac²=3A(c²-A²)=3348 => A(c²-A²)=1116. This factors (c-A)(c+A)A=1116. Maybe possible. If choose A divides 1116. Let's explore! This is a subfamily x? A=B. It might yield solution.
+
+Equation A(c² - A²)=1116=2²*3²*31? 1116=36*31=2²*3²*31. Need integer A, c with A≡c mod2, and B=A. Also A≡B mod3 satisfied. Solve c² = A² +1116/A. Need A divisor of1116. Positive/negative.
+
+Let's test divisors A of1116. Need c² perfect. Also c parity same A.
+
+Divisors positive:1,2,3,4,6,9,12,18,31,36,62,93,124,279,372,558,1116 maybe. Need c²=A²+1116/A.
+
+A=1: c²=1+1116=1117 no.
+2:4+558=562 no.
+3:9+372=381 no.
+4:16+279=295 no.
+6:36+186=222 no.
+9:81+124=205 no.
+12:144+93=237 no.
+18:324+62=386 no.
+31:961+36=997 no.
+36:1296+31=1327 no.
+62:3844+18=3862 no.
+93:8649+12=8661 no.
+124:15376+9=15385 no.
+279:77841+4=77845 no.
+372:138384+3=138387 no.
+558:311364+2=311366 no.
+1116:1245456+1=1245457 no.
+Negative divisors? A negative, c²=A²+1116/A where 1116/A negative, may be smaller. Let A=-d: c²=d² -1116/d. Need d|1116 and positive. Test d divisors such that positive.
+d=1:1-1116 negative. Need d³>1116 -> d≥11. d=12:144-93=51 no; d=18:324-62=262; d=31:961-36=925; d=36:1296-31=1265; d=62:3844-18=3826; d=93:8649-12=8637; d=124:15376-9=15367; d=279:77841-4=77837; d=372:138384-3=138381; d=558:311364-2=311362; d=1116:1245456-1=1245455. None obvious squares maybe d=31 30²=900,31²=961 no. d=36 35²=1225,36²=1296,1265 no.
+
+Maybe A=-B? Set B=-A: A³+3Ac² +4A³= A(5A²+3c²)=3348. A divides3348. Similar. Try positive A? A positive, c²=(3348/A -5A²)/3. Need positive. A up to? A=1: (3348-5)/3=3343/3 no. Divisors. A=2: (1674-20)/3=551.33. A=3: (1116-45)/3=1071/3=357 no. A=4: (837-80)/3=757/3. A=6: (558-180)/3=126, c²=126 no. A=9: (372-405)<0. Negative A no because product? A negative with (5A²+3c²) positive gives negative, not 3348. No.
+
+Maybe A=2B or A=-? Could parametrize ratios.
+
+Set A = kB. Then B³(k³+3k r² -4)=3348 where r=c/B if integer relation. If c=k' B, but c arbitrary. If choose c proportional to B. Maybe solution with c and B share.
+
+Try c= A? Set c=A: equation A³+3A³ -4B³=4(A³-B³)=3348 => A³-B³=837. Difference of cubes 837. Factor (A-B)(A²+AB+B²)=837. 837=3³*31. Could be! Let's solve. Need integer A,B and c=A. Then x3=c=A, A=2x1-3c=2x1-3A => 2x1=4A -> x1=2A. B=x2-2c=x2-2A. c=A. Check parity okay. Equation A³-B³=837. Let's factor. 837 factors 1,3,9,27,31,93,279,837. Need d=A-B positive or negative. Since RHS positive, A³>B³ => A>B. Let d=A-B>0. Then A²+AB+B² = (3B²+3Bd+d²). Also d*(...)=837. d positive divisor. Test d=1: A²+AB+B²=837. Let A=B+1: 3B²+3B+1=837 =>3B²+3B-836=0 discriminant 9+4*3*836=9+10032=10041 not square. (We saw d=1? earlier?).
+d=3: quotient279: 3B²+9B+9=279 =>3B²+9B-270=0 => B²+3B-90=0 => discr 9+360=369 no.
+d=9: quotient93: A=B+9. A²+AB+B²=3B²+27B+81=93 =>3B²+27B-12=0 => B²+9B-4=0 discr81+16=97 no.
+d=27: quotient31: 3B²+81B+729=31 impossible positive for all? Discriminant maybe. If B negative, min. Equation 3B²+81B+729=31 =>3B²+81B+698=0 discr 6561-8376 negative. So none positive d. Could d negative (A-B negative) but RHS positive requires product negative*negative? A³-B³ positive means A>B regardless real; so d>0. No.
+
+c=-A: equation A³+3A A² -4B³=4A³-4B³=4(A³-B³)=3348 => A³-B³=837. Same. c=-A gives x1? A=2x1-3c=2x1+3A => 2x1=-2A -> x1=-A; c=-A =x1? hmm. Same equation A>B, none as tested all divisors? Wait d=1 gave 10041, no. d=3 no. d=9 no. d=27 no. d=31? d larger than quotient. Need d must satisfy quotient A²+AB+B² positive ≥ 3/4 d²? Since A=B+d min at B=-d/2: A²+AB+B² =? If d=31, minimum ~d²? A²+AB+B² = (3/4)d² at B=-d/2 = (31²*3/4)=720 > quotient 27, so no positive. Thus only d≤9 maybe. none. c=±A no solution.
+
+Try B=A? did.
+
+Try c=B? Equation A³+3A B² -4B³=3348. Let r=A/B. This is a binary cubic A³+3AB²-4B³. Maybe factor? Treat A=B? gives B³+3B³-4B³=0. So A=B is root? Polynomial in A: with B? If A=B, zero, so factor (A-B)? A³+3A B²-4B³. Divide by A-B: quotient A²+AB+B²? (A-B)(A²+AB? Let's multiply (A-B)(A²+4AB+4B²)? Need. Suppose (A-B)(A²+pAB+qB²)=A³+(p-1)A²B+(q-p)AB² -qB³. Need A²B=0 =>p=1. AB² coefficient q-p=3 =>q=4. B³ coefficient -q=-4. Good. Factor=(A-B)(A²+AB+4B²). Thus if c=B, equation (A-B)(A²+AB+4B²)=3348. This is possible! We can solve factorization.
+
+Let c=B. Then c=x3, B=x2-2c => x2=3c. A=2x1-3c. Need (A-B)(A²+AB+4B²)=3348.
+
+Let d=A-B. Then A=B+d. A²+AB+4B² = (B+d)²+(B+d)B+4B² = B²+2Bd+d² + B²+Bd+4B² =6B²+3Bd+d².
+So d(6B²+3Bd+d²)=3348. d positive? RHS positive. d can negative with quadratic? Need.
+
+d divides 3348. Factor 3348=2²*3³*31. Divisors. Also quadratic Q=6B²+3dB+d² =6(B+d/4?)² +... positive for d? Discriminant in B: (3d)²-4*6*d²=9-24=-15 d²<0, so Q>0 for d≠0. Thus d must be positive (since Q>0, product sign d). Good.
+
+For each positive divisor d of3348, solve Q=3348/d for integer B:
+6B²+3dB+d²-Q=0. Discriminant Δ_B = (3d)² -4*6*(d²-Q)=9d²-24d²+24Q=24Q-15d² =24*(N/d)-15d².
+Need nonnegative and square.
+
+Also d cannot too large: d²≤ (24N/d)/15 => d³ ≤24N/15= (8/5)N ≈5356.8. N=3348. d≤17.5. Divisors d≤17: 1,2,3,4,6,9,12. Also maybe? d=1,2,3,4,6,9,12. Check.
+
+Compute N/d=Qq.
+
+d=1: Qq=3348. Δ=24*3348 -15 =80352-15=80337, sqrt? 283²=80089,284²=80656 no.
+
+d=2: Qq=1674. Δ=24*1674 -15*4=40176-60=40116. sqrt200.29 (200²=40000,201²40401) no.
+
+d=3: Qq=1116. Δ=26784 -135=26649. sqrt? 163²=26569,164²=26896. 163.34 no.
+
+d=4: Qq=837. Δ=20088 -240=19848. sqrt140.88 (141²=19881) no.
+
+d=6: Qq=558. Δ=13392 -540=12852. sqrt113.36 (113²=12769,114²12996) no.
+
+d=9: Qq=372. Δ=8928 -1215=7713. sqrt87.82 (88²=7744) no.
+
+d=12: Qq=279. Δ=6696 -2160=4536. sqrt67.35 no.
+
+Thus no c=B.
+
+Try c=-B? Equation A³+3A B² +4B³ = (A+B)(A²-AB+4B²)? Check (A+B)(A²-AB+4B²)=A³ -A²B+4AB² +A²B -AB²+4B³ =A³+3AB²+4B³. RHS3348. Let d=A+B. Then A=d-B. Q=A²-AB+4B² = (d-B)² -(d-B)B+4B² = d²-2dB+B² -dB+B²+4B² = d²-3dB+6B².
+d(d²-3dB+6B²)=3348. Discriminant in B: (-3d)² -4*6*(d²-N/d)=9d²-24d²+24Q=24Q-15d² same form with d. d positive? Q positive definite. Product positive => d positive. Same condition. Divisors same; Δ same because Q=N/d. We computed none. So c=-B no.
+
+Try relation A = λ c etc maybe.
+
+Maybe use c = A-B? We can attempt find simple linear relations to factor equation. Since cubic homogeneous plus constant; if a rational line lies on component of F=0? The homogeneous cubic F=0 may have rational lines. Any rational line through origin satisfies F=0. Then points on that line give F = t³ F(line)=0 cannot match constant (unless offset c? Wait equation homogeneous; line through origin F=0 identically, then scaling gives 0, no). But maybe affine line with F constant? We can parameterize surface if has rational line.
+
+Find rational lines on F=0 in (A,B,c). The point (1,1,0)? F=1-4=-3 not. (A,B,c)=(1,1? if c? When c=0, A³=4B³ no rational except0 because ∛4 irrational. The cubic form may be anisotropic? But (A,B,c) maybe zero only trivial? Then norm form of cubic field. That's likely! A³+3Ac²-4B³ = Norm in Q(∛4)? Wait if c² term, maybe element A + B∛4 + c ∛? Norm could have no cross. Let's revisit norm for pure cubic with α³=2 maybe.
+
+For α³=2, element a + b α + c α² norm = a³ + 2 b³ + 4 c³ -6abc (I think). If set b? To eliminate abc, need one variable zero. Our F has A³ -4B³ +3A c². Maybe corresponds to norm in field Q(ζ) not.
+
+Could be norm of element A + c√(-3) in Eisenstein times A? Hmm.
+
+If F=0 has only trivial rational point, equation is a norm form. Then solving norm=3348 in a cubic field. The form A³ +3A c² -4B³. Set B as third coordinate. This is a diagonal cubic form. It might be norm form for pure cubic field with α satisfying? General norm a³ + D b³ + D² c³ -3D abc. Our form with variables (A,B,c):
+A³ -4B³ + 0*c³ +3A c². The c³ coefficient zero, cross A B c zero. Doesn't fit generic.
+
+Try factor over Q if c² term. As polynomial in A: A³+3c²A-4B³. It resembles identity: a³+b³+c³-3abc. If set? Let A? We have -4B³ = -(∛4 B)^3, not integer cube.
+
+Maybe set c as combination to use Sophie: x³+y³+z³-3xyz. There is identity when A+B? Suppose A³+3Ac² =? If let A = u+v, c? (u+v)^3+3(u+v)c² not.
+
+Maybe original coefficients chosen from expansion of (x1+x2+x3)^3? Let's compare. (x1 - x2?)³ etc. We found when x1=x2 F=(x1-x3)^3. This suggests a linear change might make F diagonal plus derivative.
+
+Let's diagonalize cubic form F in x1,x2,x3 over Q. It has no x1x2, x2x3? It has x2²x3, etc. We can use linear transformation to diagonalize. We already found F =? 4F = A³+3A c² -4B³ with A=2x1-3c, B=x2-2c. This is a diagonal-ish form with A³ -4B³ and A c². Diagonalize c term using A. Not fully.
+
+If A=0, F=-4B³. If B=0, F=A(A²+3c²). Factor over Q(√-3). Norm of A+c√-3 times A. Hmm.
+
+Maybe use modular plus actual search with larger c. Could try solve using modular arithmetic and Hensel? Need final.
+
+Could potentially write a mental small program? As ChatGPT, maybe can reason with generating functions? Could I "simulate" running Python? I don't have actual execution, but I can write code in my head. Perhaps there is an internal ability? No.
+
+But maybe I can derive solution by choosing B,c and solving cubic; use modular residues to limit. Let's search intelligently using modular constraints and relatively small bounds.
+
+Since RHS 3348. The equation is homogeneous cubic plus constant. If variables large, F changes by cube; to hit small 3348, there may be cancellation between terms (e.g., A³≈4B³ -3Ac²). This is approximation to ∛4 irrational; variables could be moderately large due Diophantine approximation. Solutions could be large indeed (values may be large per prompt). Could be huge.
+
+We need find any integer solution. This resembles a Mordell/Thue equation. Need use theory/algorithm manually? We can perhaps use continued fractions to find solutions to norm equation.
+
+The equation A³+3Ac² -4B³=3348. Think of it as norm in the cubic field? Let's identify.
+
+Consider field K=Q(α) where α=∛2? The form A³+3Ac²-4B³. Let maybe set y=A? We can factor over K if α³=2 or 4.
+
+Try factor A³+3A c² -4B³ as norm of A + B∛4 + ? Maybe use α=∛2. Let element E = A + B α + c α²? Norm formula for α³=2: N = A³ +2B³+4c³ -6ABc. Not ours.
+If α³=4: N(A+Bα+Cα²)=A³+4B³+16C³-12ABC.
+Could set C? To get -4B³ maybe take α=∛4 and C=0, E=A+Bα. Norm(A+Bα)=A³+4B³? Sign plus. If α³=-4, norm=A³-4B³. Our extra 3Ac². In field with α³=-4, adjoining c? Not.
+
+If set c = coefficient of B? Norm of A + c√-3? Not.
+
+Try factor polynomial in A: A³+3c²A-4B³. Let set A = u+v, and c? There is identity:
+(u+v)^3 + 3(u+v)(u-v)^2 =? Compute maybe 4u³ -? Let's find if A³+3Ac² can be expressed as p³+q³. Since A³+3A c² = (A+c)^3 + (A-c)^3? Compute (A+c)^3+(A-c)^3 =2A³+6Ac²=2(A³+3Ac²). So A³+3Ac² = [(A+c)^3+(A-c)^3]/2.
+Thus 2F = (A+c)^3+(A-c)^3 -8B³. But A±c have same parity? Let U=A+c, V=A-c. Then U,V same parity, and A=(U+V)/2, c=(U-V)/2. Equation:
+(U³+V³)/2 -4B³ =3348 -> U³+V³ -8B³ =6696.
+Or (U)^3+V^3 - (2B)^3 = 6696. Ah! Since 8B³=(2B)³. Great.
+
+So equation becomes
+U³ + V³ - W³ = 6696, where U=A+c, V=A-c, W=2B.
+And U,V have same parity (since A,c integers; U+V even). But any U,V same parity. Also A integer imposes parity, c. And W even.
+
+Even better, U³+V³-W³=6696. Sum/difference of cubes. 6696 = 2*3348 =? Factor 6696 = 8? 6696/8=837. Yes 6696=8*837=2³*3³*31.
+
+This is an equation of three cubes with one negative. Maybe there is a simple identity. Because 6696 is constant small. We can set two variables related.
+
+Since U+V=2A, parity same. W=2B even. Let maybe U,V,W integers. This is equivalent to original via x forms. We need solve a³+b³-c³=6696. This is notorious but easier.
+
+Can factor if two equal: If U=V, then 2U³-W³=6696. If U=-V, -W³=6696 no. If U=W, then V³=6696 -> not cube. If U=V=W?, etc.
+
+Maybe 6696 is sum of three cubes chosen from simple solution. Let's search small U,V,W. Since RHS positive moderate, likely one large cube canceled by another. For U,V around W, difference. Let set U=W+p, V=-? If U≈W, V small. Suppose U=W (then V³=6696 no). If U=W+1, equation (W+1)³+V³-W³=3W²+3W+1+V³=6696. Need solve quadratic in W. This is promising. Similarly V small.
+
+We can search with small V. Equation U³ - W³ + V³ =6696. Let U=W+d:
+d(3W²+3Wd+d²)+V³=6696.
+For d=1: 3W²+3W+1+V³=6696 =>3W²+3W+V³-6695=0. Discriminant Δ=9 -12(V³-6695)=? =9-12V³+80340=80349-12V³. Need square. This is like earlier d=1. Search V small.
+d=2: U³-W³=6W²+12W+8, etc.
+
+Maybe solution with small d and V. Since 6696 not huge, d and W moderate. Let's search over d small, solve quadratic in W. Also parity later.
+
+Equation d(3W²+3Wd+d²)+V³=6696, where d=U-W can be positive or negative. Need V³=6696 - d(3W²+3Wd+d²).
+
+For fixed d,V, quadratic. Alternatively factor U³-W³=(U-W)(U²+UW+W²). Let d=U-W. Then V³ + d(3W²+3Wd+d²)=6696. Need d divides 6696 - V³. For small V.
+
+This may be easier. Since V³ magnitude ≤? If d positive and W large, difference huge. W probably not huge for small d. Let's try small V from -20 to20 and possible d divisors. But d could small.
+
+Alternatively use identity modulo9. Cubes mod9 0,±1. RHS 6696 mod9: 6+6+9+6=27 =>0. So U³+V³-W³≡0 mod9. Many.
+
+Modulo7: 6696 mod7 = 6+6? 7*956=6692 =>4. Cubes mod7 0,±1. Need u+v-w≡4. possible.
+
+Could use known parametrization of a³+b³=c³+n? But one solution enough.
+
+Let's search the transformed equation directly with d = U-W = A+c -2B = (2x1-3c+c)-2(x2-2c)=2x1-2c-2x2+4c=2(x1-x2+c). So d even! Wait U=A+c, W=2B. d=U-W=A+c-2B = 2x1-3c+c -2(x2-2c)=2x1-2c-2x2+4c=2(x1-x2+c). Thus d is even. Good. Let d=2e. Then U=W+2e. Equation (W+2e)^3+V³-W³=6696. Difference = 6e W²+12e²W+8e³ =2e(3W²+6eW+4e²). This even. Divide? Let W=2B, d=2e:
+U=2B+2e=2(B+e). Also U=A+c. Equation:
+8[(B+e)^3 + (V/2?)?] Wait V=A-c may have parity? c and A same parity, so V=A-c even. Indeed A≡c mod2 => A±c even. Let U=2u, V=2v, W=2B. Then equation 8(u³+v³-B³)=6696 => u³+v³-B³=837. Aha! This is even simpler. Let's derive:
+Since A and c same parity, U=A+c and V=A-c are even. Let U=2u, V=2v, W=2B. Then original equation (U³+V³-W³)=6696 =8*837:
+u³ + v³ - B³ = 837.
+And u=(A+c)/2, v=(A-c)/2. Nice! This may be original variables? Invert: A=u+v, c=u-v. Also A=2x1-3c, B=x2-2c. Let's compute x in terms of u,v,B:
+c=u-v.
+A=u+v=2x1-3c =>2x1=A+3c=(u+v)+3(u-v)=4u-2v => x1=2u - v.
+B=x2-2c => x2=B+2c=B+2u-2v.
+And B variable maybe call w.
+
+Equation:
+u³ + v³ - B³ = 837. Great. Need integer u,v,B, then x3=u-v, x1=2u-v, x2=B+2u-2v.
+
+Let's verify with earlier if x1=x2 ->? Suppose? This transformation may be key.
+
+Now solve u³+v³-w³=837. This is classic sum of cubes with one negative. RHS 837=9³+108. Maybe simple.
+
+We need find integers u,v,w such that u³+v³-w³=837.
+
+This is equivalent to u³+v³ = w³+837. Could search. Since 837 small, likely variables modest, but could be large due elliptic curve.
+
+We can set u=v? 2u³-w³=837. Try small u. u=8:1024, w³=187. no. u=9:1458-837=621 no. u=10:2000-837=1163 no. u=7:686-837=-151 no. If u=6:432-837=-405 (w negative?). Could w negative. But likely.
+
+Set one variable zero: u³+v³-w³=837. This is original type. Try u=w? then v³=837 no. u=v? above.
+
+We can use identity for difference between cubes. Set w = v + k? Then u³ + v³ -(v+k)³ = u³ -3kv² -3k²v -k³ =837. Quadratic in v for small k. This is promising. Since RHS positive and u likely >? If k positive, u³ must compensate.
+
+Alternatively set u = w + d: u³ - w³ + v³=837. This is d(3w²+3dw+d²)+v³=837. Now d can be small. This is same as before with constant 837 and variables (u,v,w). We can exploit divisor d and small v.
+
+Let d = u-w. Equation:
+d(3w²+3dw+d²) + v³ =837.   (E)
+Here d integer. If d=0, v³=837 no.
+If d>0, quadratic positive for d>0? For all w? 3w²+3dw+d² discriminant (3d)²-12d²=-3d²>0? Actually negative, positive. d positive => first term positive. Thus v³ <837, so v≤9. If d<0, let d=-D, first term = -D(3w²-3Dw+D²). For large maybe negative, allowing v larger. But can also use u=w+d with d negative (u<w), then w³-u³ -v³=-? Let's rearrange.
+
+If d positive, v small; easy search! Let's do d>0.
+
+Equation for d>0: v³ =837 - d(3w²+3dw+d²). Need RHS perfect cube, v ∈ [-? 9]? Since first term positive; v³=negative possible if d term>837, v can be negative large in magnitude as d/w large. Wait v³ could be very negative, v negative arbitrary; inequality not bound. For v positive ≤9; v negative unbounded. But w,d maybe.
+
+If d<0, let d=-D, u=w-D. Equation:
+(w-D)³ + v³ - w³ = -3D w² +3D²w -D³ + v³=837.
+Then v³ =837 +3D w² -3D²w +D³ =837 + D(3w²-3Dw+D²) =837 + D(3(w-D/2?)²?) positive? D>0. So v positive large possible. For d<0, v³ positive, v unbounded.
+
+Both directions. We can search over v positive/negative using d(u-w). Factor difference:
+(u³-w³)= (u-w)(u²+uw+w²)= d * Q =837 - v³.
+Thus d divides 837-v³, and Q = u²+uw+w² = positive definite. Also d and Q integers, Q≥? For any u,w, Q=(u+w/2?) positive unless both 0. Also compare Q to d². We can use parameterization via quadratic forms. But v may be large; need find v such that 837-v³ factors with Q representable.
+
+Given v, equation u³-w³=837-v³. This is difference of cubes. Difference of cubes N factors. We can factor N. For a solution, N = (u-w)(u²+uw+w²). Let d=u-w. Then Q=N/d. And condition for u,w integers: Q = u²+uw+w². In terms of d and w: Q=3w²+3dw+d². Need discriminant in w: Δ = (3d)² -4*3*(d²-Q)=? 9d²-12d²+12Q=12Q-3d²=3(4Q-d²) must be nonnegative square, and w = (-3d ± sqrtΔ)/(6). Equivalently 4Q - d² = 3s²? Let's derive norm in Eisenstein: Q = u²+uw+w². For given d=u-w, Q =? Let m=u+w. u²+uw+w² = (m²+3d²? use u=(m+d)/2,w=(m-d)/2): u²+uw+w² =? u²=(m+d)²/4, w²=(m-d)²/4, uw=(m²-d²)/4. Sum=(m²+2md+d² + m²-d² + m²-2md+d²? wait)
+Compute numerator: (m+d)² +(m²-d²)+(m-d)² all /4 = (m²+2md+d² + m²-d² + m²-2md+d²)/4 = (3m² + d²? because 2md-2md cancel; d² -d² +d²=d²) /4. So Q=(3m²+d²)/4. Thus condition d and m same parity and Q represented by x²+3y². Specifically d=u-w, m=u+w. Q=(3m²+d²)/4.
+
+Then N=dQ. Also v³ =837 - N.
+
+This is a norm equation in Eisenstein integers: u²+uw+w² is norm of u - ω w. N = d*Norm = (u-w)*Norm. But product structure.
+
+Maybe find solution with small v. Let's brute force v in range say -20..20 using factorization. Because likely one variable small. We already have d=1 etc. Let's do.
+
+Equation u³+v³-w³=837. If v=0: u³-w³=837. Factor (u-w)(u²+uw+w²)=837. We tested difference cubes 837 earlier for c=±A? Actually we solved A³-B³=837 and found none. Let's recheck v=0. Divisors d=1,3,9,27? For N positive. d=1: Q=837; condition Q=(3m²+1)/4 =>3m²=3347 no. d=3: Q=279; m parity? d odd, m odd. Q=(3m²+9)/4 =>3m²=1107 =>m²=369 no. d=9: Q=93 =>3m²=372-81=291 =>m²=97 no. d=27: Q=31 =>3m²=124-729 negative. d negative no. None. v=0 no.
+
+v=1: v³=1, N=836=4*209. Need dQ=836. Try divisors d. Also Q≥3/4 d². d can positive/negative. Since N positive for u³-w³=836. d=u-w must positive if Q positive. (Difference cubes N positive => u>w => d>0). So d positive divisor. N=836=2²*11*19. Divisors ≤ (4N/3)^{1/3}? Q=(3m²+d²)/4 ≥d²/4? Actually Q≥d²/4? m parity; min Q=d²/4? For m=0 Q=d²/4 and d even. More exact Q≥d²/4. Thus dQ≥d³/4 ≤N => d≤ (4N)^{1/3}≈ (3344)^{1/3}=14.9. Divisors d:1,2,4,11? 19 too high? d=19 => min Q=90.25 product>1714>836, so no. Test:
+d=1,Q=836. Need Q=(3m²+1)/4 =>3m²=3343 no (not div3? 3343 mod3=1).
+d=2,Q=418. d even => m even. Q=(3m²+4)/4 =>3m²=1668 =>m²=556 no.
+d=4,Q=209. d even,m even. Q=(3m²+16)/4=209 =>3m²=820 => no.
+d=11,Q=76. d odd,m odd. 4Q=304=3m²+121 =>3m²=183 =>m²=61 no.
+No.
+
+v=-1: v³=-1, u³-w³=838. N=838=2*419. d positive divisors 1,2 maybe. d=1,Q=838: 4Q=3352=3m²+1 =>3m²=3351 =>m²=1117 no. d=2,Q=419: d even,m even: 1676=3m²+4 =>3m²=1672 no. d=... 419 too high. no.
+
+v=2: v³=8, N=829 prime? 829. d positive divisors 1,829. d=1,Q=829:4Q-1=3316-1? 4*829=3316, -1=3315=3m² =>m²=1105 no. d=829 impossible min. no.
+
+v=-2: N=837-(-8)=845=5*13²? 845=5*169. d divisors. Need d≤(4N)^(1/3)=(3380)^(1/3)=15.0. Divisors:1,5,13? 169 too high.
+d=1,Q=845:4Q-1=3380-1=3379 not divisible3? 3379 mod3=1 no.
+d=5,Q=169: d odd,m odd. 4Q=676=3m²+25 =>3m²=651 =>m²=217 no.
+d=13,Q=65: 4Q=260=3m²+169 =>negative. No (min Q for d13 is42.25, but equation negative). So no.
+
+v=3: v³=27, N=810=2*3^4*5. d≤(3240)^(1/3)=14.8. Divisors d positive:1,2,3,5,6,9,10. Also maybe15 high.
+For each need m parity same d and Q=N/d, check 4Q-d²=3m².
+d=1,Q810: 3240-1=3239 not div3 (2 mod3).
+d=2,Q405:4Q=1620 -4=1616, /3 not int? 1616 mod3=2 no. (d,m even; formula 4Q-d²=3m², d²=4, 1620-4=1616 not divisible3; but d=2 requires m even, m² multiple4; 3m² multiple12; should check 4Q-d² divisible12? It isn't.)
+d=3,Q270:1080-9=1071=3*357 =>m²=357 no.
+d=5,Q162:648-25=623 not div3.
+d=6,Q135:540-36=504=3*168 =>m²=168 no.
+d=9,Q90:360-81=279=3*93 =>m²=93 no.
+d=10,Q81:324-100=224 not div3. No.
+
+v=-3: v³=-27, N=864. Factor 864=2^5*3^3. d≤(3456)^(1/3)=15.1. Divisors 1,2,3,4,6,8,9,12. (16 high,18)
+d=1,Q864:3456-1=3455 mod3? 3455 mod3=2 no.
+d=2,Q432:1728-4=1724 mod3=2 no.
+d=3,Q288:1152-9=1143=3*381 =>m²=381 no.
+d=4,Q216:864-16=848 mod3 no.
+d=6,Q144:576-36=540=3*180 =>m²=180 no.
+d=8,Q108:432-64=368 mod3 no.
+d=9,Q96:384-81=303=3*101=>m²=101 no.
+d=12,Q72:288-144=144=3*48 =>m²=48 no. No.
+
+v=4: 64, N=773 prime? 773. d=1:4Q=3092, -1=3091 mod3? 3091 mod3=1 no. no.
+
+v=-4: -64, N=901. 901=17*53? 17*53=901. d≤(3604)^(1/3)=15.3. Divisors d=1,17 high? 17 min Q=72.25 product 1228>N, so only d=1. Q=901:4*901-1=3603 =>/3=1201 =m²? 34²=1156,35²=1225 no. No.
+
+v=5:125, N=712=8*89. d≤(2848)^(1/3)=14.2. Divisors 1,2,4,8? 89 high. 
+d=1,Q712:2848-1=2847=3*949; 949? 30²=900,31²=961 no.
+d=2,Q356:1424-4=1420 mod3 no.
+d=4,Q178:712-16=696=3*232, m²=232 no.
+d=8,Q89:356-64=292 mod3 no. no.
+
+v=-5: -125, N=962=2*13*37. d≤(3848)^(1/3)=15.6. Divisors 1,2,13? 
+d=1,Q962:3848-1=3847 mod3? 3+8+4+7=22 mod3=1 no.
+d=2,Q481:1924-4=1920=3*640; m²=640 no.
+d=13,Q74:296-169 negative. no.
+
+v=6:216, N=621=3^3*23. d≤(2484)^(1/3)=13.5. Divisors d=1,3,9? 23 high.
+d=1,Q621:2484-1=2483 mod3? 2+4+8+3=17 mod3=2 no.
+d=3,Q207:828-9=819=3*273; m²=273 no.
+d=9,Q69:276-81=195=3*65; m²=65 no. no.
+
+v=-6: -216, N=1053=3^4*13? 81*13=1053. d≤(4212)^(1/3)=16.15. Divisors 1,3,9,13.
+d=1,Q1053:4212-1=4211 mod3? sum8 mod3=2 no.
+d=3,Q351:1404-9=1395=3*465; m²=465 no.
+d=9,Q117:468-81=387=3*129; m²=129 no.
+d=13,Q81:324-169=155 mod3 no. no.
+
+v=7:343, N=494=2*13*19. d≤(1976)^(1/3)=12.5. Divisors 1,2? 13 slightly? d=13 minQ42.25 product549>494 no. 
+d=1,Q494:1976-1=1975 mod3? 1+9+7+5=22 mod3=1 no.
+d=2,Q247:988-4=984=3*328; m²=328 no. no.
+
+v=-7:-343, N=1180=2²*5*59. d≤(4720)^(1/3)=16.77. Divisors 1,2,4,5,10?
+d=1,Q1180:4720-1=4719=3*1573; m²=1573? 39²=1521,40²=1600 no.
+d=2,Q590:2360-4=2356 mod3? 2+3+5+6=16 mod3=1 no.
+d=4,Q295:1180-16=1164=3*388; m²=388 no.
+d=5,Q236:944-25=919 mod3? 1 no.
+d=10,Q118:472-100=372=3*124; m²=124 no. no.
+
+v=8:512, N=325=5²*13. d≤(1300)^(1/3)=10.9. Divisors 1,5?
+d=1,Q325:1300-1=1299=3*433; m²=433 no.
+d=5,Q65:260-25=235 mod3?1 no. no.
+
+v=-8:-512, N=1349. Factor? 1349 /7=192.7, /13=103.77, /19=71? 19*71=1349. d≤(5396)^(1/3)=17.54. Divisors 1,19 high (minQ90*19=1710>N). d=1,Q1349:5396-1=5395 mod3? 5+3+9+5=22 mod3=1 no. no.
+
+v=9:729,N=108=2²*3³. d≤(432)^(1/3)=7.56. Divisors 1,2,3,4,6.
+d=1,Q108:432-1=431 mod3 no.
+d=2,Q54:216-4=212 mod3 no.
+d=3,Q36:144-9=135=3*45; m²=45 no.
+d=4,Q27:108-16=92 mod3 no.
+d=6,Q18:72-36=36=3*12; m²=12 no. no.
+
+v=-9:-729,N=1566=2*3^3*29? 27*58=1566. d≤(6264)^(1/3)=18.42. Divisors 1,2,3,6,9,18? also 29 high.
+d=1,Q1566:6264-1=6263 mod3? 6+2+6+3=17 mod3=2 no.
+d=2,Q783:3132-4=3128 mod3=2 no.
+d=3,Q522:2088-9=2079=3*693; m²=693 no.
+d=6,Q261:1044-36=1008=3*336; m²=336 no.
+d=9,Q174:696-81=615=3*205; m²=205 no.
+d=18,Q87:348-324=24=3*8; m²=8 no. no.
+
+v=10:1000, N= -163? u³-w³=837-1000=-163. Thus w>u, difference w³-u³=163 prime. Let d=w-u positive, d divides163. d=1: w³-u³=1? Difference of cubes =? For d=1, N =3u²+3u+1. Set =163 =>3u²+3u-162=0 =>u²+u-54=0 discr1+216=217 no. d=163 impossible. No.
+
+v=-10:-1000,N=1837. Factor? d≤(7348)^(1/3)=19.44. Need factor 1837. Try primes: /7=262.4; /13=141.3; /17=108.1; /31=59.25. 1837/19=96.68. Maybe prime (sqrt~42.8). Test 1837 mod3=1,5 no,7 7*262=1834,11 11*167=1837? 11*167 =1837 yes! Divisors 1,11,167. d=1: Q1837, 4Q-1=7348-1=7347=3*2449; m²=2449 (49²=2401,50²=2500). no.
+d=11,Q167:4Q=668-121=547 mod3? 1? 5+4+7=16 mod3=1 no. d=167 high. no.
+
+Continue v maybe. But maybe solution with v >10. Need more systematic.
+
+We need find u³+v³-w³=837. This is a Mordell surface. There may be a known identity. 837 relatively small. We can search w and v for u near. Use differences.
+
+Set d=u-w. For d positive small, equation v³ =837 - d(3w²+3dw+d²). We can search d=1,2,... and solve quadratic in w for v. This might be easier because d positive and v can be negative.
+
+Alternatively set k = w-v maybe.
+
+Because RHS 837 small, by infinite descent? There might be a solution with one variable negative large due sum of cubes. For example 9³+10³-? =837 => w³=1729-837=892 no. But 12³+(-?) etc.
+
+Equation u³+v³-w³=837. This is generalized Fermat; small constant. We can use modular arithmetic but solution could be huge. However prompt says values may be large. Could be a known solution to x³+y³-z³=837 with enormous numbers. Need solve.
+
+Maybe 837 itself is 9³+? Could be identity: 9³+10³-? 9³+10³=1729 (Ramanujan) and 1729-? =837 => w³=892. Not.
+
+Try v negative. Equation u³ - w³ + (-a)³ =837 => u³ - w³ - a³=837. Small constants have known large solutions.
+
+Maybe there is a simple solution using mod9? RHS 837 divisible by27? 837/27=31. Cubes mod9 0±1. Need u³+v³-w³ ≡0 mod9. This can allow.
+
+Could use modulo 7,9 etc to search with u,w mod.
+
+Perhaps we can find a solution by considering u+v-w? Identity:
+u³+v³-w³-3uvw? Use identity when u+v=w? If w=u+v, then w³ -u³-v³=3uv(u+v). Our equation u³+v³-w³ = -3uvw. Set =837 => -3uv(u+v)=837 => uv(u+v)=-279. This is easy! Check if w=u+v. Then equation becomes -3uv(u+v)=837, so uv(u+v)=-279. Factor 279=3²*31. Need integers u,v with product times sum = -279. This is finite. Great! We should search.
+
+Let s=u+v=w. Need uv = -279/s, so s divides279. s integer divisor ±. Also u,v roots t² - s t + uv=0. Discriminant Δ=s² -4uv = s² + 4*279/s (since uv=-279/s). Need square, same parity as s. Test divisors s of279: ±1,±3,±9,±31,±93,±279.
+
+Compute Δ.
+s=1: Δ=1 +4*279/1? Wait uv=-279/s=-279; Δ=s² -4uv =1 -4(-279)=1+1116=1117 no.
+s=3: Δ=9 +4*279/3=9+4*93=9+372=381 no.
+s=9: Δ=81 +4*279/9=81+4*31=81+124=205 no.
+s=31: Δ=961 +4*279/31=961+4*9=961+36=997 no.
+s=93: Δ=8649 +4*279/93=8649+4*3=8661 no.
+s=279: Δ=77841 +4*279/279=77841+4=77845 no (279²=77841, 279²+4).
+Negative s:
+s=-1: Δ=1 +4*279/(-1)? Formula uv=-279/s =279 (if s=-1), Δ=s² -4uv=1 -1116=-1115 no.
+s=-3: uv=93, Δ=9 -372=-363.
+s=-9: uv=31, Δ=81 -124=-43.
+s=-31: uv=9, Δ=961 -36=925 no.
+s=-93: uv=3, Δ=8649 -12=8637 no.
+s=-279: uv=1, Δ=77841 -4=77837. None square. So w=u+v no.
+
+What about w = u - v or v-u? Relations can reduce.
+
+Set w = u+v+k small k. We tried d=u-w, but relation w=u+v gave cubic factor. General set w=u+v+k. Expand:
+w³=(u+v+k)³. Equation u³+v³-w³ = -[3(u+v)²k+3(u+v)k²+k³ +3uv(u+v? wait)] use expansion. Let s=u+v. w=s+k. w³=s³+3s²k+3sk²+k³. u³+v³=s³-3uvs. Difference = s³-3uvs - (s³+3s²k+...)= -3s(uv+sk) -3sk² -k³. Set =837. For k=0 gave -3suv=837.
+
+For small k, solve quadratic in uv. Let p=uv. Equation:
+-3s p -3s²k -3s k² - k³ =837
+=> 3s p = -837 -3s²k -3sk² -k³
+=> p = [ -837 -3s²k -3sk² -k³]/(3s)
+= -279/s - s k - k² - k³/(3s).
+Need s divides? Also discriminant Δ=s²-4p square. This can be searched for small k and divisors. Since k = w-u-v = w-s. Maybe solution has small k. This is promising; k=0 none.
+
+We can choose k and s; p rational but integer. Need s | (837+k³)/3? More precisely 3s p = -(837+k³)-3s²k-3sk² = -(837+k³)-3s k(s+k). Thus s divides 837+k³ (up to 3). We can search small k.
+
+Maybe original solution has small k. Let's try k=1 (w=u+v+1). Equation u³+v³-(u+v+1)³=837.
+Using formula with s=u+v:
+3s p = -838 -3s² -3s
+=> p = -838/(3s) - s -1.
+Need s divides? 838=2*419. For p integer, 3s divides 838 +3s²+3s. Since s divides 838. s divisors ±1,±2,±419,±838. Also p integer.
+
+s=1: p=-838/3 -2 not integer.
+s=-1: p=838/3? no (838 not div3).
+s=2: p=-838/6 -3 not int.
+s=-2: p=838/6 -? no.
+s=419: 838/(3*419)=2/3 no.
+s=-419: -2/3 no.
+No s because 838 not divisible3; but p formula requires 838 divisible by3s? If s divides838 but denominator3. 838 not divisible3, so no integer p for any s? Need 838 +3s²+3s divisible by3s. Mod s, requires s|838. Mod3, if s multiple3 then 838 divisible3 no; if s not multiple3, need 838 divisible3? Wait p=(...)/(3s). Numerator -838 -3s²-3s. For divisibility by3, numerator mod3 = -838 -0-0 ≡ -1 (since838 mod3=1) not divisible by3. Thus p not integer for any s. So k=1 no solutions.
+
+k=-1: w=u+v-1. Formula with k=-1: 837? Equation u³+v³-(s-1)³=837. Compute -3s p -3s²(-1)-3s(1)+? formula. General 3s p = -837 -3s²k -3s k² -k³.
+k=-1: RHS for p: numerator = -837 +3s² -3s +1 = -836+3s²-3s.
+p= ( -836+3s²-3s)/(3s)= -836/(3s)+s-1.
+Again 836 mod3=2? 8+3+6=17 mod3=2, not divisible3; -836 +... mod3? numerator mod3 = -836 ≡? 836 mod3=2, -836≡1, not divisible3. No integer p for any s due mod3? Need numerator divisible3; s² term vanishes mod3 only if s? Wait 3s² and -3s divisible3, numerator mod3 = -836 mod3 = -2 ≡1, so never divisible3. So k=-1 no.
+
+k=2: numerator 837+8=845. p= -845/(3s) -2s -4 - 8/(3s)? Let's use p= -279/s - s k - k² - k³/(3s).
+= -(279 + k³/3)/s - s k - k². For k=2 k³/3=8/3. Combine -(279+8/3)/s = -(837+8)/(3s)=-845/(3s). Need s divides? Mod3 maybe. p= -845/(3s) -2s -4.
+For integer, denominator 3. Numerator -845 -6s² -12s over3s. Mod3 numerator = -845 ≡? 845 mod3=2, -845≡1, not divisible by3. Unless s includes? Divisibility by3 of numerator independent s mod? -6s² -12s divisible3, so numerator mod3= -845≡1. No integer p. Thus k=2 no.
+
+k=-2: k³=-8, 279 + k³/3 =279 -8/3 = (837-8)/3=829/3? p= -(829/3)/s +2s -4? Let's compute formula p= -279/s - s(-2) -4 - (-8)/(3s)= -279/s+2s-4+8/(3s)= -(279 -8/3)/s+2s-4= -(829/3)/s+... = -829/(3s)+2s-4. Numerator mod3 -829 ≡? 829 mod3=1, -1 ≡2, not divisible. No.
+
+It seems for k not multiple3, denominator issue due 837+k³ mod3. Since 837≡0, k³ mod3. For p integer, need numerator divisible3: 837+k³ must be divisible3 if s not? If k not divisible3, k³≡±1, so 837+k³ not divisible3, but formula p includes -k³/(3s); however combined numerator over 3s: -(837+k³)-3s... For divisibility by3, need 837+k³ ≡0 mod3. Thus k must be divisible by3! Because if k not multiple3, no integer p for any s. Great. So k=w-u-v must be multiple of3.
+
+Let k=3n. Then p= -279/s - s(3n) -9n² - (27n³)/(3s)= -279/s -3ns -9n² -9n³/s
+= -(279+9n³)/s -3n s -9n²
+= -9(31+n³)/s -3n s -9n².
+Need s divides 9(31+n³). Also p integer.
+
+Equation with k=3n:
+u³+v³-(u+v+3n)³=837.
+Simplify maybe factor? Let w=s+3n. There is identity. Divide3? Let's derive:
+3s p = -837 -3s²(3n)-3s(9n²)-27n³ = -837 -9n s² -27n² s -27n³ = -27(31+n³) -9n s² -27n²s.
+Divide3s: p= -9(31+n³)/s -3n s -9n². Correct.
+
+Now n=0 gave k=0, p=-279/s.
+
+n=1: k=3. p= -9*32/s -3s -9 = -288/s -3s -9. s divides288. Need discriminant Δ=s²-4p = s²+12s+36 +1152/s = (s+6)² +1152/s? Actually s² -4(-288/s -3s -9)=s²+1152/s+12s+36 = (s+6)² +1152/s. Need square and same parity with s.
+
+Let's search divisors s of ±288. This is manageable. Need integers u,v with sum s, product p. Δ=s²-4p square.
+
+For each s divisor 288, compute Δ = s² -4p = s² +12s+36 +1152/s = (s+6)² +1152/s.
+Let T=1152/s. Need square.
+
+List positive divisors s of288:1,2,3,4,6,8,9,12,16,18,24,32,36,48,72,96,144,288 and negatives.
+
+Need Δ≥0. Compute n=1.
+
+s=1: (7)^2=49 +1152=1201. 34²=1156,35²=1225 no.
+s=2: (8)^2=64+576=640 no.
+s=3:9²=81+384=465 no.
+s=4:10²=100+288=388 no.
+s=6:12²=144+192=336 no.
+s=8:14²=196+144=340 no.
+s=9:15²=225+128=353 no.
+s=12:18²=324+96=420 no.
+s=16:22²=484+72=556 no.
+s=18:24²=576+64=640 no.
+s=24:30²=900+48=948 no.
+s=32:38²=1444+36=1480 no.
+s=36:42²=1764+32=1796 no (42²=1764,43²1849)
+s=48:54²=2916+24=2940 no.
+s=72:78²=6084+16=6100 no.
+s=96:102²=10404+12=10416 no.
+s=144:150²=22500+8=22508 no.
+s=288:294²=86436+4=86440 no.
+Negatives s=-d: Δ=(6-d)² +1152/(-d) = (d-6)² -1152/d. Need square. d divisors. For d small negative large.
+d=1:25-1152 negative.
+d=2:16-576 neg.
+d=3:9-384 neg.
+d=4:4-288 neg.
+d=6:0-192 neg.
+d=8:4-144 neg.
+d=9:9-128 neg.
+d=12:36-96 neg.
+d=16:100-72=28 no.
+d=18:144-64=80 no.
+d=24:324-48=276 no.
+d=32:676-36=640 no.
+d=36:900-32=868 no.
+d=48:1764-24=1740 no.
+d=72:4356-16=4340 no.
+d=96:8100-12=8088 no.
+d=144:19044-8=19036? sqrt? 138²=19044, so 19036 no.
+d=288:79524-4? (288-6=282²=79524; -4=79520) no.
+No n=1.
+
+n=-1: k=-3. p= -9(31-1)/s -3(-1)s -9 = -270/s +3s -9.
+Δ=s² -4p = s² -4(-270/s+3s-9)=s²+1080/s-12s+36 = (s-6)² +1080/s? Since s²-12s+36=(s-6)². Need square. s divides270. Positive/negative.
+
+Positive divisors s of270:1,2,3,5,6,9,10,15,18,27,30,45,54,90,135,270.
+Compute Δ=(s-6)²+1080/s.
+s=1:25+1080=1105 no (33²=1089)
+2:16+540=556 no
+3:9+360=369 no
+5:1+216=217 no
+6:0+180=180
+9:9+120=129
+10:16+108=124
+15:81+72=153
+18:144+60=204
+27:441+40=481 (22²484 no)
+30:576+36=612
+45:1521+24=1545
+54:2304+20=2324 (48²2304 no)
+90:7056+12=7068
+135:16641+8=16649? 129²=16641, no
+270:69696+4=69700 (264²69696, no)
+Negative s=-d: Δ=(-d-6)² +1080/(-d)= (d+6)² -1080/d. d divisors270.
+d=1:49-1080 neg
+2:64-540 neg
+3:81-360 neg
+5:121-216 neg
+6:144-180 neg
+9:225-120=105
+10:256-108=148
+15:441-72=369
+18:576-60=516
+27:1089-40=1049 (32²1024,33²1089)
+30:1296-36=1260
+45:2601-24=2577
+54:3600-20=3580
+90:9216-12=9204
+135:19881-8=19873? 141²=19881, no
+270:76176-4=76172? 276²=76176 no. No.
+
+n=2: k=6. p= -9(31+8)= -351/s -6s -36. Δ=s² -4p = s²+1404/s+24s+144 = (s+12)² +1404/s. s divides351? Wait p= -351/s -6s -36. Need s divides 351? Actually 9(31+8)=351. s divisor351=3^3*13. Positive divisors:1,3,9,13,27,39,117,351.
+Compute Δ=(s+12)² +1404/s. Note 1404=4*351? 351*4=1404.
+s=1:169+1404=1573 no (39²1521,40²1600)
+3:225+468=693 no
+9:441+156=597 no
+13:625+108=733 no
+27:39²=1521+52=1573 no
+39:51²=2601+36=2637 no
+117:129²=16641+12=16653? 129²=16641, no
+351:363²=131769+4=131773? 363²=131769, 364²=132496 no.
+Negative s=-d: Δ=(12-d)² -1404/d. d divisors351.
+d=1:121-1404 neg
+3:81-468 neg
+9:9-156 neg
+13:1-108 neg
+27:225-52=173 no
+39:729-36=693 no
+117:11025-12=11013? 105²=11025-12, no
+351:114921-4? (12-351=-339)²=114921, -4=114917 no. No.
+
+n=-2: 31-8=23, 9*23=207. p= -207/s +6s -36. Δ=s²+828/s -24s+144 = (s-12)² +828/s. s divides207=3²*23. Positive divisors:1,3,9,23,69,207.
+s=1:121+828=949 (30²900,31²961) no
+3:81+276=357 no
+9:9+92=101 no
+23:121+36=157 no
+69:57²=3249+12=3261 no
+207:195²=38025+4=38029? 195²=38025, 196²=38416 no.
+Negative s=-d: Δ=(d+12)² -828/d. d divisors207.
+d=1:169-828 neg
+3:225-276 neg
+9:441-92=349 no
+23:1225-36=1189 (34²1156,35²1225)
+69:6561-12=6549 (81²6561)
+207:47961-4=47957? 219²=47961, no. No.
+
+n=3: 31+27=58, 9*58=522. k=9. p= -522/s -9s -81.
+Δ=s² +2088/s +36s +324 = (s+18)² +2088/s? 18²=324,2*18=36 yes. s divisors522=2*3²*29. Div list positive:1,2,3,6,9,18,29,58,87,174,261,522?
+Actually factors 522. Compute Δ=(s+18)²+2088/s.
+s=1:19²=361+2088=2449? 49²=2401,50²2500 no
+2:400+1044=1444? 38²=1444! Aha Δ=1444 square.
+Great. s=2, Δ=38². Then p = -522/2 -9*2 -81 = -261 -18 -81 = -360. Or using roots: u,v sum s=2, product p=-360. Discriminant s²-4p=4+1440=1444=38². Roots = (2 ±38)/2 =20, -18. So (u,v)=(20,-18) in some order.
+Then k=3n=9, w=u+v+k =2+9=11.
+Check u³+v³-w³ =20³ + (-18)³ -11³ =8000 -5832 -1331 =837. Yes! We found solution.
+
+Great. Now translate back to x1,x2,x3.
+
+We have u,v,B (which we called w?) Need be careful: In simplified equation u³+v³ - B³ =837. I used w=B. We found solution (u,v,B) = (20,-18,11) or swapped? Let's map.
+
+We set:
+A=2x1-3c, c=x3, B=x2-2c.
+Then U=A+c =2u, V=A-c=2v, W=2B. We found u,v,w with equation u³+v³-w³=837, where w=B. Specifically we set w=B? Let's trace notation: We started with u=(A+c)/2, v=(A-c)/2, and B (old) = (W/2). Then equation u³+v³ - B³=837. In subsequent search, I renamed w as B. Found u=20, v=-18, w=11. Thus old B=11.
+
+So u=20, v=-18, old B=11 (or u/v swapped). Need c=x3 = u - v? From A=u+v, c=u-v (since u=(A+c)/2, v=(A-c)/2 => A=u+v, c=u-v). Thus c =20 - (-18)=38. B = x2-2c =11 => x2=11+2*38=11+76=87.
+A=u+v=2. A=2x1-3c =2x1-3*38=2x1-114=2 =>2x1=116 => x1=58.
+Check x3=38, x1=58, x2=87.
+
+Let's verify in original. Compute powers perhaps. Use transformed identity. Original F? We derived 4F = A³+3A c²-4B³. With A=2, c=38, B=11:
+A³=8; 3A c²=6*1444=8664; sum=8672; -4B³= -4*1331=-5324; difference=3348 =4*837. Yes F=837. Great.
+
+Need ensure x1,x2,x3 satisfy original. Let's directly maybe.
+
+Compute original:
+x1=58, x2=87, x3=38.
+Term x1 part: 2*58^3 -9*58²*38 +15*58*38² - x2³ +6*x2²*38 -12*x2*38² -38³.
+Calculate to confirm:
+58²=3364; 58³=195112. 2=390224.
+-9*3364*38:3364*38=127832; *-9=-1,150,488.
+15*58*1444: 58*1444=83,752; *15=1,256,280.
+x1 part=390,224 -1,150,488 +1,256,280 =496,016? 390,224-1,150,488=-760,264; +1,256,280=496,016.
+x2:87²=7569;87³=658,503. -658,503.
+6*7569*38:7569*38=287,622; *6=1,725,732.
+-12*87*1444:87*1444=125,628; *-12=-1,507,536.
+-38³=-54,872.
+x2+last: -658,503+1,725,732-1,507,536-54,872 =? 1,725,732-1,507,536=218,196; -658,503=-440,307; -54,872=-495,179.
+Total 496,016-495,179=837. yes.
+
+Now final answer exactly lines:
+x1 = 58
+x2 = 87
+x3 = 38
+
+Need ensure order variables x1,x2,x3. They asked x1,x2,x3. We have x3=38. Good.
+
+Need final only lines per variable, nothing after. Could include reasoning? User says may reason first, end with final exactly. Our final should just answer? Since final answer should end with lines. To be safe final include only those three lines.

@@ -1,0 +1,813 @@
+{
+  "seed": 592,
+  "prompt": "full_model/naive_v1",
+  "max_prompt_chars": 8000,
+  "recheck": {
+    "z3": "4.16.0",
+    "timeout_s": 10.0,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "strategies": [
+      "default",
+      "qfnia"
+    ],
+    "parallel": 2
+  },
+  "subsets": {
+    "math-solved-cubes-disguised": {
+      "count": 4,
+      "picked": [
+        {
+          "benchmark": "benchmarks/smtcomp/math-solved-cubes-disguised/000042-unknown",
+          "prompt_file": "prompts/01_math-solved-cubes-disguised_000042-unknown.txt",
+          "prompt_chars": 680,
+          "ground_truth": "sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.003974833001848,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.003433457983192,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.005734791979194,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.005638709000777,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.00563129101647,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.006043625005987,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        },
+        {
+          "benchmark": "benchmarks/smtcomp/math-solved-cubes-disguised/000083-unknown",
+          "prompt_file": "prompts/02_math-solved-cubes-disguised_000083-unknown.txt",
+          "prompt_chars": 626,
+          "ground_truth": "sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.016294041008223,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.002073875046335,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.022267916006967,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.024846208048984,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005609749990981,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.0165031250217,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        },
+        {
+          "benchmark": "benchmarks/smtcomp/math-solved-cubes-disguised/000093-unknown",
+          "prompt_file": "prompts/03_math-solved-cubes-disguised_000093-unknown.txt",
+          "prompt_chars": 663,
+          "ground_truth": "sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.00608237501001,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.009715208027046,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.005141167028341,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.004518458037637,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.002975083014462,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.003155291022267,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        },
+        {
+          "benchmark": "benchmarks/smtcomp/math-solved-cubes-disguised/000035-unknown",
+          "prompt_file": "prompts/04_math-solved-cubes-disguised_000035-unknown.txt",
+          "prompt_chars": 618,
+          "ground_truth": "sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.00621995801339,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005441709014121,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.006275416992139,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.005880125041585,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005780666018836,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.005560707999393,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        }
+      ],
+      "rejected": []
+    },
+    "real-ultimate": {
+      "count": 2,
+      "picked": [
+        {
+          "benchmark": "benchmarks/smtcomp/real-ultimate/000003-unknown",
+          "prompt_file": "prompts/05_real-ultimate_000003-unknown.txt",
+          "prompt_chars": 865,
+          "ground_truth": "unknown",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.00669187499443,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005805708002299,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.002149333013222,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.005243166990113,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005595833994448,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.006594708014745,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        },
+        {
+          "benchmark": "benchmarks/smtcomp/real-ultimate/000016-unknown",
+          "prompt_file": "prompts/06_real-ultimate_000016-unknown.txt",
+          "prompt_chars": 703,
+          "ground_truth": "unknown",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.006231958046556,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.00624279101612,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.006367249996401,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.006099540973082,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.00595154101029,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.0060891250032,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        }
+      ],
+      "rejected": []
+    },
+    "real-verymax": {
+      "count": 2,
+      "picked": [
+        {
+          "benchmark": "benchmarks/smtcomp/real-verymax/000082-unknown",
+          "prompt_file": "prompts/07_real-verymax_000082-unknown.txt",
+          "prompt_chars": 5106,
+          "ground_truth": "sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.010924250003882,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.007227541005705,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.012705333007034,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.042745333048515,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.010694416996557,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.012879916001111,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        },
+        {
+          "benchmark": "benchmarks/smtcomp/real-verymax/000008-unknown",
+          "prompt_file": "prompts/08_real-verymax_000008-unknown.txt",
+          "prompt_chars": 4656,
+          "ground_truth": "sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.00731283397181,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.006456332979724,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.006303749978542,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.005443083005957,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.008792374981567,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.007409167010337,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "benchmark": "benchmarks/smtcomp/real-verymax/000084-unknown",
+          "why": "re-check verdict sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.00664258300094,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.013458083965816,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "sat",
+              "time_s": 6.516852083033882,
+              "reason": null,
+              "model": {
+                "lam0n3": -2,
+                "Nl2main_z1": 1,
+                "lam0n0": 4,
+                "lam2n0": 1,
+                "lam0n4": 2,
+                "lam1n2": 2,
+                "lam7n9": 5,
+                "lam2n3": 1,
+                "lam3n3": 0,
+                "lam7n3": 0,
+                "lam7n8": 0,
+                "lam7n10": 3,
+                "lam7n2": 0,
+                "lam2n1": 2,
+                "lam1n0": 3,
+                "lam3n2": 3,
+                "lam7n1": 2,
+                "Nl2CT3": 3,
+                "Nl2main_z2": 0,
+                "main_x": 1,
+                "lam8n11": 0,
+                "Nl2main_x1": 1,
+                "lam7n11": 0,
+                "lam1n1": 2,
+                "lam0n1": 2,
+                "lam10n12": 0,
+                "Nl2main_z3": 0,
+                "lam1n3": 0,
+                "Nl2main_y1": -1,
+                "lam7n0": 3,
+                "lam7n5": 0,
+                "main_y": -4,
+                "lam10n11": 0,
+                "lam2n2": 1,
+                "lam7n7": 0,
+                "lam9n11": 0,
+                "lam8n12": 0,
+                "undef6": 4,
+                "Nl2CT1": -9,
+                "lam3n0": 7,
+                "undef4": 1,
+                "undef5": -4,
+                "Nl2main_x3": 1,
+                "lam7n12": 2,
+                "Nl2main_y2": -1,
+                "lam1n4": 4,
+                "lam3n4": 7,
+                "lam9n12": 0,
+                "lam2n4": 2,
+                "lam7n6": 1,
+                "lam7n4": 0,
+                "Nl2main_y3": 1,
+                "lam0n2": 2,
+                "lam3n1": 2,
+                "Nl2main_x2": -1,
+                "Nl2CT2": -4,
+                "main_z": 4,
+                "RFN1_CT": -1,
+                "lam8n0": 0,
+                "lam8n1": 0,
+                "lam8n2": 0,
+                "lam8n3": 0,
+                "lam8n4": 0,
+                "lam8n5": 0,
+                "lam8n6": 0,
+                "lam8n7": 0,
+                "lam8n8": 0,
+                "lam8n9": 0,
+                "lam8n10": 0
+              }
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "sat",
+              "time_s": 8.851587374985684,
+              "reason": null,
+              "model": {
+                "lam0n3": -1,
+                "lam10n8": 0,
+                "RFN1_CT": -100002,
+                "Nl2main_z1": -1,
+                "lam10n2": 0,
+                "lam10n5": 0,
+                "lam8n6": 2,
+                "lam0n0": 0,
+                "lam2n0": 7,
+                "lam0n4": 6,
+                "lam1n2": 0,
+                "lam2n3": 7,
+                "lam3n3": 4,
+                "lam8n9": 0,
+                "lam9n1": 0,
+                "lam2n1": 2,
+                "lam9n0": 4,
+                "lam9n9": 2,
+                "lam1n0": 1,
+                "lam3n2": 0,
+                "lam8n2": 0,
+                "Nl2CT3": -3,
+                "Nl2main_z2": 0,
+                "main_x": 1,
+                "RFN1_main_z": 0,
+                "lam8n11": 2,
+                "lam8n3": 0,
+                "Nl2main_x1": -1,
+                "lam7n11": 0,
+                "lam1n1": 0,
+                "lam10n0": 1,
+                "lam10n4": 0,
+                "lam10n6": 1,
+                "lam0n1": -12,
+                "lam10n12": 3,
+                "lam8n7": 0,
+                "lam8n0": 0,
+                "Nl2main_z3": 1,
+                "lam1n3": 0,
+                "Nl2main_y1": 1,
+                "lam10n9": 1,
+                "main_y": -1,
+                "lam10n11": 0,
+                "lam2n2": 0,
+                "lam8n12": 0,
+                "lam9n11": 2,
+                "undef6": 1,
+                "Nl2CT1": 2,
+                "lam3n0": 3,
+                "undef4": 1,
+                "lam10n7": 0,
+                "lam9n2": 0,
+                "undef5": -1,
+                "lam9n7": 0,
+                "lam9n6": 2,
+                "lam9n8": 0,
+                "Nl2main_x3": 1,
+                "lam9n3": 0,
+                "Nl2main_y2": 1,
+                "lam8n1": 0,
+                "RFN1_main_x": -2,
+                "lam1n4": 0,
+                "lam3n4": 2,
+                "RFN1_main_y": 0,
+                "lam2n4": 3,
+                "lam9n12": 2,
+                "lam9n10": 0,
+                "lam8n5": 0,
+                "Nl2main_y3": -1,
+                "lam9n4": 0,
+                "lam0n2": 16,
+                "lam3n1": 2,
+                "lam9n5": 0,
+                "lam8n8": 0,
+                "Nl2main_x2": 1,
+                "Nl2CT2": 0,
+                "main_z": 1,
+                "lam10n10": 2,
+                "lam10n3": 0,
+                "lam8n4": 0,
+                "lam10n1": 0,
+                "lam8n10": 0
+              }
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.019970041001216,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.011950000014622,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        }
+      ]
+    },
+    "math-unsolved-disguised": {
+      "count": 2,
+      "picked": [
+        {
+          "benchmark": "benchmarks/smtcomp/math-unsolved-disguised/000030-unknown",
+          "prompt_file": "prompts/09_math-unsolved-disguised_000030-unknown.txt",
+          "prompt_chars": 669,
+          "ground_truth": "sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.005437167012133,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005550875037443,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.00534895900637,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.00574545795098,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005835874995682,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.005786334048025,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        },
+        {
+          "benchmark": "benchmarks/smtcomp/math-unsolved-disguised/000101-unknown",
+          "prompt_file": "prompts/10_math-unsolved-disguised_000101-unknown.txt",
+          "prompt_chars": 671,
+          "ground_truth": "sat",
+          "runs": [
+            {
+              "strategy": "default",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.006602584035136,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005728083022404,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "default",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.005720624991227,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 0,
+              "result": "unknown",
+              "time_s": 10.005733959027566,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 1,
+              "result": "unknown",
+              "time_s": 10.005855957977474,
+              "reason": "timeout",
+              "model": null
+            },
+            {
+              "strategy": "qfnia",
+              "seed": 2,
+              "result": "unknown",
+              "time_s": 10.005618209019303,
+              "reason": "timeout",
+              "model": null
+            }
+          ]
+        }
+      ],
+      "rejected": []
+    }
+  }
+}

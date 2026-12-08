@@ -1,0 +1,75 @@
+We need solve Diophantine cubic. Need find integers x1,x2,x3.
+
+Equation:
+-x1^3 + 3 x1^2 x3 - 3 x1 x3^2 - 3 x2^2 x3 - 9 x2 x3^2 - 6 x3^3 = 369.
+
+Let's simplify. Let variables a=x1, b=x2, c=x3.
+
+E = -a^3 + 3a^2 c -3 a c^2 -3 b^2 c -9 b c^2 -6 c^3.
+
+Notice first terms -[a^3 -3a^2 c+3 a c^2] = -(a-c)^3? (a-c)^3 = a^3 -3a^2 c+3ac^2 -c^3.
+We have -a^3+3a^2 c-3ac^2 = -(a-c)^3 - c^3? Check: -(a-c)^3 = -a^3+3a^2c-3ac^2+c^3. Thus our first = -(a-c)^3 - c^3? subtract c^3: -(a-c)^3 - c^3 = -a^3+3a^2c-3ac^2+c^3 -c^3 = -a^3+... yes.
+
+Then b terms: -3b^2 c -9 b c^2 = -3 c (b^2+3bc). And -6c^3.
+
+Maybe substitution. E = -(a-c)^3 - c^3 -3b^2c -9bc^2 -6c^3? Wait included - c^3 from first and -6c^3 = -7c^3. Let's recalc:
+Original = (-a^3+3a^2c-3ac^2) -3b^2c -9bc^2 -6c^3.
+First group = -(a-c)^3 - c^3? because -(a-c)^3 = -a^3+3a^2c-3ac^2+c^3. So first + (-c^3) yes.
+Thus E = -(a-c)^3 -7c^3 -3b^2 c -9b c^2.
+= -(a-c)^3 - c(3b^2 +9bc +7c^2).
+
+Maybe complete cube involving b? Consider (a-c+? b?).
+
+Original looks from product? Maybe set of linear forms.
+
+Try identify as sum of cubes? Coefficient -6 x3^3 and mixed.
+
+Let define variables maybe y1 = x1? Could be norm in Eisenstein integers? Cubic form.
+
+Compute with substitution u = x1 - x3. Let a = u+c. Then first group:
+-a^3+3a^2c-3ac^2 = -(a-c)^3 - c^3 = -u^3 - c^3.
+Then E = -u^3 - c^3 -3b^2 c -9bc^2 -6c^3 = -u^3 -3b^2c -9bc^2 -7c^3. Not simpler.
+
+Maybe complete with b: consider (b+c)? Expand -? We have -3b^2 c -9bc^2 -6c^3. Factor -3c(b^2+3bc+? 7/3 c^2). Try -3c(b?).
+
+Maybe if define v = b+c? b = v-c:
+b^2 c = (v-c)^2 c = v^2 c -2v c^2 + c^3.
+-3 b^2 c = -3v^2 c +6vc^2 -3c^3.
+-9bc^2 = -9(v-c)c^2 = -9v c^2 +9c^3.
+Sum b terms plus -6c^3 = -3v^2 c -3v c^2 +0 c^3? Check -3+9-6=0. = -3c v(v+c). Nice.
+So E = first group -3c v(v+c), v=b+c.
+First group = -a^3+3a^2c-3ac^2. Let maybe w=a? E = -a^3+3a^2c-3ac^2 -3c(b+c)(b+2? Wait v(v+c) = (b+c)(b+2c)? Since v=b+c, v+c=b+2c. So -3c(b+c)(b+2c).
+= -a^3+3a^2c-3ac^2 -3c(b+c)(b+2c).
+
+Could be negative of something. 369 = 3*123 = 3*3*41.
+
+Let's use modular / solve via transformations. Since equation one cubic in three variables, many solutions. Need one. Could try small x3 or set some variable relation.
+
+Set c=0: equation -a^3=369 => a^3=-369 no integer.
+
+Set b=0: -a^3+3a^2 c-3a c^2-6c^3=369.
+Set a=c? Then first group zero? If a=c, first three: -c^3+3c^3-3c^3=-c^3? Wait using formula -u^3-c^3 with u=0 = -c^3. Original with a=c: -c^3+3c^3-3c^3 -3b^2 c -9bc^2 -6c^3 = (-1? let's compute coefficients: -c^3+3c^3-3c^3 = -c^3; then -3b^2c -9bc^2 -6c^3 total -7c^3 -3b^2c -9bc^2). yes.
+
+Set c=1 maybe quadratic/cubic:
+E = -a^3+3a^2-3a -3b^2 -9b -6 = 369.
+First group -a^3+3a^2-3a = -(a^3-3a^2+3a) = -[(a-1)^3+1? (a-1)^3 = a^3-3a^2+3a-1. So a^3-3a^2+3a = (a-1)^3+1. Thus first = -(a-1)^3 -1.
+Then b part -3b^2-9b-6 = -3[(b^2+3b+2)] = -3(b+1)(b+2).
+Equation: -(a-1)^3 -1 -3(b+1)(b+2) = 369.
+=> -(a-1)^3 -3(b+1)(b+2) = 370
+=> (a-1)^3 +3(b+1)(b+2) = -370.
+Let A=a-1, B=b+1. Then B+1=b+2. Product B(B+1). Equation A^3 + 3B(B+1) = -370. Need integers A,B. Nice! Solve A^3 + 3B^2+3B = -370. Complete: 4A^3 +12B^2+12B = -1480; (2B+1)^2 = 4B^2+4B+1; 3(2B+1)^2? 3(4B^2+4B+1)=12B^2+12B+3. Equation 4A^3 + [3(2B+1)^2 -3] = -1480? Let's derive:
+A^3+3B(B+1) = -370.
+B(B+1) = ((2B+1)^2 -1)/4.
+So 4A^3 +3(2B+1)^2 -3 = -1480
+=> 4A^3 +3S^2 = -1477, S odd.
+Need find integer A,S satisfying 3S^2 = -1477 -4A^3. A likely negative? RHS positive. A^3 negative enough. Try A around -5: A=-5, A^3=-125: 3S^2=-1477+500=-977 no. A=-6: -1477+864=-613 no. A=-7: -1477+1372=-105 no. A=-8: -1477+2048=571 not div3? 571. A=-9: -1477+2916=1439. A=-10: -1477+4000=2523 => S^2=841=29^2! Great. A=-10, S=±29. Then B=(-1+S)/2. For S=29, B=14. For S=-29, B=-15.
+
+Thus c=1, a=A+1=-9, b=B-1. If B=14 => b=13. If B=-15 => b=-16.
+Check equation c=1, a=-9,b=13:
+We derived A=-10, B=14. a=-9, b+1=14 => b=13. x3=1.
+Let's verify original quickly:
+x1=-9,x3=1. Compute -x1^3 = -(-729)=729. 3x1^2 x3=3*81=243. -3x1 x3^2= -3*(-9)=27. Sum first three =999. b terms: -3*b^2*1=-3*169=-507. -9b= -117. -6. Sum b= -630. Total 369. Yes 999-630=369. Great.
+
+Need provide x1,x2,x3 final. Exactly one line per variable. x1=-9 x2=13 x3=1.
+
+Need maybe include reasoning first then final lines. The instruction: "End your reply with final answer exactly one line per variable... write nothing after these lines." We can reason concisely then final. Ensure no extra after. 

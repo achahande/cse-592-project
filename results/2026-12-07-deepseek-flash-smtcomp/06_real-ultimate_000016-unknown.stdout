@@ -1,0 +1,12 @@
+The second constraint is impossible for every integer \(x_2\):
+
+\[
+6x_2^5+15x_2^4+10x_2^3+29x_2
+\]
+is always divisible by \(2\), \(3\), and \(5\), hence by \(30\). Therefore
+\[
+\operatorname{mod}(6x_2^5+15x_2^4+10x_2^3+29x_2,\,30)=0
+\]
+for all integers \(x_2\), so the second constraint can never be satisfied.
+
+No integer solution exists.

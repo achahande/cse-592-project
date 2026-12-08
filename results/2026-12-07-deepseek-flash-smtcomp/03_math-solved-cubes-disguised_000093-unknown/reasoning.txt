@@ -1,0 +1,297 @@
+We need solve cubic diophantine. Need reason. Let's denote expression. Need find integers x1,x2,x3 such that polynomial =930.
+
+We need solve. Let's analyze algebra. Expression:
+-8x1^3 +3x1^2 x2 +12x1^2 x3 +3x1 x2^2 -6x1 x2 x3 -6x1 x3^2 + x2^3 -3x2^2 x3 +3x2 x3^2 + x3^3.
+
+Looks homogeneous cubic. Try transform. Let maybe a = x1? Terms. The latter x2^3 -3x2^2 x3 +3x2 x3^2 + x3^3 = (x2+x3)^3 -? Compute (x2+x3)^3 = x2^3+3x2^2x3+3x2x3^2+x3^3. Difference = -6x2^2x3? Wait given -3x2^2x3 +3x2x3^2 +x3^3. Maybe combine with x1 terms.
+
+We can view as homogeneous cubic in vector. Need solve F=930. Perhaps factor or norm form. Coefficients perhaps determinant/cubic from matrix. Let's search structure.
+
+Let y = x2+x3? Try substitute x2 = y - x3? Let's compute F in x1, y=x2+x3 perhaps. Use symbolic.
+
+Let s = x2+x3. Need express. Let x2 = s - x3. Terms involving x1:
+3x1^2 x2 +12x1^2 x3 =3x1^2(s-x3)+12x1^2x3 =3x1^2 s+9x1^2x3.
+3x1 x2^2 -6x1 x2 x3 -6x1 x3^2 = 3x1[(s-x3)^2 -2(s-x3)x3 -2x3^2]
+Compute inside: s^2 -2s x3+x3^2 -2s x3+2x3^2 -2x3^2 = s^2 -4s x3 + x3^2. So =3x1(s^2 -4s x3+x3^2).
+Rest R = x2^3 -3x2^2 x3 +3x2 x3^2+x3^3. Substitute x2=s-x3.
+Compute via powers: x2^3 = s^3 -3s^2x3+3s x3^2 -x3^3.
+-3x2^2 x3 = -3(s^2 -2s x3+x3^2)x3 = -3s^2x3+6s x3^2-3x3^3.
++3(s-x3)x3^2 =3s x3^2 -3x3^3.
++x3^3.
+Sum: s^3; s^2x3: -3-3=-6; s x3^2: 3+6+3=12; x3^3: -1-3-3+1=-6. R = s^3 -6s^2 x3 +12s x3^2 -6x3^3. Not simple.
+
+Maybe use y = x1 etc.
+
+Could be determinant of symmetric matrix? Cubic form. Need integer solution maybe unique. Could brute force smartly. Variables may large. Homogeneous cubic = 930. Since homogeneous, scaling solutions? If one integer primitive solution, multiples scale cubically. Need exact 930 factorization. 930=2*3*5*31. Need find integer triple perhaps small.
+
+Let's attempt search manually/computational reasoning. As ChatGPT no code, but can do systematic math.
+
+The polynomial maybe equals -? Let set x1=0. Then F(0,x2,x3)= x2^3 -3x2^2x3+3x2x3^2+x3^3. Need 930. Let t? If x3=0, F=x2^3. 930 not cube. x1? If x2=x3=0, F=-8 x1^3 =930 => x1^3=-116.25 no.
+
+Maybe factor over extension. Coeff matrix. Let's denote vector x=(x1,x2,x3). Cubic form has coefficients. Could be product of linear forms? Check if rational root in projective? Symmetric tensor matrix.
+
+Try factor as (a x1 + b x2 + c x3)(quadratic). We can test linear factors. Coeff of x1^3 -8, pure x2^3 1, x3^3 1. If factor over rationals, linear coefficients roots cube. Maybe.
+
+Let's use substitution to simplify using variable y = x2+x3 maybe earlier. Need another combination. Let use x2 =? The x1 terms may diagonalize via shift x2 or x3.
+
+Consider complete cube linear transformations. Since homogeneous cubic, maybe it is binary cubic composition/norm in Q(cuberoot). Coefficients suggest norm of element in pure cubic field? Norm form for Q(∛2): Norm(a + b∛2 + c∛4) = a^3 +2b^3+4c^3 -6abc. Our degree 3 form could be equivalent. Discriminant? Let's compute.
+
+Norm form a^3+2b^3+4c^3-6abc =930. Our coefficients include -8x1^3 maybe related by linear change.
+
+Maybe F = Norm(x2 + x3 α + ...). Let's compute determinant representation. General ternary cubic from symmetric matrix for norm? Norm in cubic field not trace-zero.
+
+Try identify F as determinant of 3x3 symmetric matrix with linear entries? Or as composition.
+
+Let's calculate F(-?).
+
+Maybe set u = x2+x3 and v = x3. But polynomial in x1,u,v:
+F = -8x1^3 +3x1^2(s+3v?) Wait we had x2+4x3 = s+3v. More accurately coefficient x1 group:
+-8x1^3 +3x1^2(s+3v)+3x1(s^2 -4sv+v^2)+ [s^3 -6s^2v+12sv^2-6v^3].
+Not enlightening.
+
+Try shift x1 in terms of x2,x3 to depress? Since leading -8, let set z = -2 x1 + something so cross x1^2 vanish. For cubic univariate in x1 with coefficients depending on x2,x3. Leading -8. Let x1 = (x2+4x3?) /? Derivative coefficient. Write F as -8[x1^3 - (3/8)(x2+4x3?) Wait x1^2 coefficient is 3x2+12x3=3(x2+4x3). Cubic: -8 x1^3 +3(x2+4x3)x1^2 + ... To depress set x1 = y + (x2+4x3)/8? For a=-8, b=3(x2+4x3). Sum roots shift = y - b/(3a)= y + (3(...))/(24)= y +(x2+4x3)/8. Fractions.
+
+Maybe integral transform: let z = 2x1 -? Since coefficient -8, set u = -2x1 maybe. Let u=-2x1. Then x1=-u/2. Compute F maybe yields something with halves. Let's do.
+
+x1=-u/2.
+-8 x1^3 = -8(-u^3/8)=u^3.
+3 x1^2 x2 =3*(u^2/4)x2 = (3/4)u^2 x2.
+12x1^2 x3=3u^2 x3.
+3x1 x2^2 = 3*(-u/2)x2^2 = -(3/2)u x2^2.
+-6x1 x2 x3=3u x2 x3.
+-6x1 x3^2=3u x3^2.
+Rest G.
+
+F = u^3 + (3/4)u^2(x2+4? wait u^2 x2 3/4, x3 3 -> (3/4)u^2(x2+4x3))
++ u[-3/2 x2^2 +3 x2x3 +3x3^2] + G.
+Multiply by 4: 4F =4u^3 +3u^2(x2+4x3)+u(-6x2^2+12x2x3+12x3^2)+4G. Not nice.
+
+Maybe matrix diagonalization over rationals. Let's represent symmetric tensor T via partial derivatives Hessian? For cubic F, associate symmetric 3x3 matrix A over polynomial? There is a matrix M (constant?) such that F = sum A_ij x_i x_j? No.
+
+Check if F factors. Assume linear factor L = a x1+b x2+c x3. Set c=0 etc. We can solve factorization. Let's test rational roots in projective by setting variables? For factor over Q, irreducible possible.
+
+Let's use substitution direction: For a vector v, F(t v) = t^3 F(v). If linear factor, F(v)=0 plane.
+
+Try find zero at simple ratios. Set x1=0, cubic g(y)=x2^3-3x2^2 x3+3x2 x3^2+x3^3. Let r=x2/x3: r^3 -3r^2+3r+1 = (r-1)^3+2. Roots include real ∛(-2)+1 not rational. irreducible maybe.
+
+Set x2=0: F = -8x1^3 +12x1^2x3 -6x1x3^2 + x3^3. Let r=x1/x3: -8r^3+12r^2-6r+1. This looks -(2r-1)^3? (2r-1)^3=8r^3-12r^2+6r-1, negative = -8r^3+12r^2-6r+1. Yes! So with x2=0: F = -(2x1 - x3)^3? Check -(2x1 - x3)^3 = -(8x1^3 -12x1^2x3+6x1x3^2 -x3^3)= -8x1^3+12x1^2x3-6x1x3^2+x3^3. Yes exactly. Great! So polynomial maybe of form -(2x1 - x3 - ? x2)^3 plus something? Let's explore.
+
+The terms with x2 likely from a linear form. Let L = 2x1 - x3? Then -L^3 gives terms with x1,x3 as above. Need add x2 couplings.
+
+Compute F - [-(2x1 - x3)^3] = terms involving x2:
+3x1^2x2 +3x1 x2^2 -6x1x2x3 + x2^3 -3x2^2x3 +3x2 x3^2.
+Wait also maybe F = -(2x1 - x3 - x2?)^3? Let compute -(2x1 - x2 + α x3?) no.
+
+Let L = 2x1 - x2? Compute -(2x1 - x2)^3 = -8x1^3+12x1^2x2-6x1x2^2+x2^3. Our coefficients x1^2x2=3 not12, x1x2^2=3 not -6.
+
+Maybe F = -(2x1 - x3 - ?)^3 plus other terms. Try find linear form L=a x1 + b x2 + c x3 such that cube -L^3 coefficients match some. Since x1^3 coefficient -8 => a=2. x2^3 coefficient +1 = -b^3 => b=-1. x3^3 coeff +1 = -c^3 => c=-1. Candidate L=2x1 - x2 - x3, F_cube=-(2x1-x2-x3)^3.
+Compute (2x1 - x2 - x3)^3. Let A=2x1, B= -(x2+x3). Cube terms:
+8x1^3 -? Let's expand using L=2x1 - x2 - x3.
+L^3 = (2x1)^3 +(-x2-x3)^3 +3(2x1)(-x2-x3)(L?) Better direct formula a+b+c. a=2x1,b=-x2,c=-x3.
+L^3= a^3+b^3+c^3+3a^2(b+c)+3b^2(a+c)+3c^2(a+b)+6abc.
+a^3=8x1^3; b^3=-x2^3; c^3=-x3^3.
+3a^2(b+c)=3*4x1^2*(-x2-x3)= -12x1^2x2-12x1^2x3.
+3b^2(a+c)=3*x2^2*(2x1-x3)=6x1x2^2-3x2^2x3.
+3c^2(a+b)=3*x3^2*(2x1-x2)=6x1x3^2-3x2x3^2.
+6abc=6*(2x1)(-x2)(-x3)=12x1x2x3.
+Sum L^3:
+8x1^3 -x2^3 -x3^3 -12x1^2x2 -12x1^2x3 +6x1x2^2 -3x2^2x3 +6x1x3^2 -3x2x3^2 +12x1x2x3.
+Negative:
+-8x1^3 +x2^3+x3^3+12x1^2x2+12x1^2x3 -6x1x2^2+3x2^2x3 -6x1x3^2+3x2x3^2 -12x1x2x3.
+Our F: -8x1^3 +3x1^2x2+12x1^2x3+3x1x2^2 -6x1x2x3 -6x1x3^2 +x2^3 -3x2^2x3+3x2x3^2+x3^3.
+Difference F - (-L^3):
+x1^2x2:3-12=-9.
+x1x2^2:3-(-6)=9.
+x2^2x3:-3-3=-6.
+x1x2x3:-6-(-12)=6.
+Others match? x1^2x3 12-12=0; x1x3^2 -6-(-6)=0; x2x3^2 3-3=0. Difference = -9x1^2x2+9x1x2^2-6x2^2x3+6x1x2x3 =? factor x2: x2[-9x1^2+9x1x2-6x2x3+6x1x3] = x2[-9x1^2+9x1x2+6x3(x1-x2)] = x2[(x2-x1)?] Factor (x2-x1): -9x1^2+9x1x2 =9x1(x2-x1). 6x3(x1-x2)= -6x3(x2-x1). Sum=(x2-x1)(9x1-6x3). Difference= x2(x2-x1)(9x1-6x3). Not zero.
+
+Maybe linear transformation relates to Eisenstein? The polynomial might be determinant.
+
+Let's compute gradient at maybe identify T. For cubic F, use polar? If F is product? Maybe can complete cube with integer linear form using substitution.
+
+Let's compute exact coefficients and try change variables to simplify. Since homogeneous, maybe set y = 2x1 - x2 - x3? But not.
+
+Alternative solve directly. 930 small. Because homogeneous, if |x_i| large, values large except cancellation. Need integer.
+
+Maybe use modular or factorization. Could brute force range if variables not huge. Need know.
+
+Let's try search small values manually with clever substitutions.
+
+Observe F at x2=0 = -(2x1-x3)^3. Set x2=0. Need F=930. Then -(2x1-x3)^3=930. 930 not negative cube; requires 2x1-x3 = cube root negative. 930 not perfect cube, no.
+
+At x1=0, F = x2^3 -3x2^2x3+3x2x3^2+x3^3. Let y=x2? This equals? (x2? x3). Put a=x2-x3? Let x2 = x3 + d. Compute x2^3 -3x2^2x3+3x2x3^2+x3^3. Let x2 = y+x3. Expand earlier: y^3? Compute (y+x3)^3 -3(y+x3)^2 x3+3(y+x3)x3^2+x3^3.
+First three terms? y^3+3y^2x3+3yx3^2+x3^3 -3(y^2+2yx3+x3^2)x3 +3yx3^2+3x3^3 +x3^3
+= y^3 + (3y^2x3-3y^2x3=0) + yx3^2 terms: 3 -6 +3 =0; x3^3: 1 -3 +3 +1 =2? Wait carefully last: +3x3^3 from +3(y+x3)x3^2, plus original +x3^3. So x3^3: first +1, second -3, third +3, fourth +1 =2. Thus F(0,x2,x3) = (x2-x3)^3 +2x3^3. Indeed with x2=y+x3, F=y^3+2x3^3. Nice. Need y^3+2 z^3=930. Maybe solution.
+
+At x1=0, solve a^3 + 2 b^3 = 930, with a=x2-x3, b=x3. Try b small. 930 ~ 2*7^3=686, remaining244 not cube. b=5:2*125=250 remaining680 no. b=7:686 remaining244 no. b=8:1024>930. Negative b possible: a^3 =930+2n^3. Try b= -5: -250, a^3=1180 no. b=-6: -432, a^3=1794 no. b=-7: -686, a^3=2618 no. b=-8: -1024, a^3=2978 (14^3=2744,15^3=3375). Maybe.
+
+Try x2? Equivalent a^3+2b^3=930. Mod9? Cubes 0,±1. 930 mod9=3. Need a^3+2b^3=3 mod9. Combinations: if a=0, 2b^3 =0,±2 no 3. a=1: 1+2b^3 =1,3,-1 => 3 if b^3=1 mod9. possible. a^3=1 mod9 => a≡1,4,7. b^3=1. Solutions maybe.
+
+Let's not.
+
+Maybe there is simple solution via transformation. Let's investigate polynomial as cubic norm. Compute its discriminant or Hessian. For ternary cubic F, if it is determinant of a 3x3 symmetric matrix? The coefficients suggest expansion of -(?) maybe with linear change.
+
+Let's express F in terms of y1 maybe x2-x3 and x3 from earlier. Let y = x2 - x3, z = x3. Then x2=y+z, x3=z. Compute F as cubic in x1,y,z; maybe simplifies. Let's do.
+
+x2=y+z, x3=z. Use earlier for x1=0 part y^3+2z^3. Need x1 terms.
+
+We already derived formula using s=x2+x3 = y+2z and v=z. Let's directly substitute.
+
+F terms:
+-8x1^3.
+3x1^2 x2 +12x1^2 x3 =3x1^2[(y+z)+4z]=3x1^2(y+5z).
+3x1 x2^2 -6x1 x2x3 -6x1x3^2. Compute x2^2=(y+z)^2=y^2+2yz+z^2.
+-6 x2x3=-6(y+z)z=-6yz-6z^2.
+-6 z^2.
+Inside: y^2+2yz+z^2 -6yz-6z^2 -6z^2 = y^2 -4yz -11z^2. Wait earlier I got s^2 -4sv+v^2 with s=x2+x3=y+2z, v=z. s^2 -4sz+z^2 = y^2+4yz+4z^2 -4yz-8z^2+z^2 = y^2 -3z^2? Did I mismatch? Let's re-evaluate original x1 x3^2 coefficient: -6 x1 x3^2. In expression terms: 3x1 x2^2 -6x1 x2 x3 -6x1 x3^2. Let y+z: 3(y+z)^2 -6(y+z)z -6z^2 =3(y^2+2yz+z^2)-6yz-6z^2-6z^2 =3y^2+6yz+3z^2-6yz-12z^2 =3y^2 -9z^2. Wait I forgot factor 3. Let's do 3x1*inside where inside = x2^2 -2x2x3 -2x3^2. For y+z: (y^2+2yz+z^2)-2(yz+z^2)-2z^2 = y^2+2yz+z^2-2yz-2z^2-2z^2 = y^2 -3z^2. Times 3 =3y^2 -9z^2. Yes.
+
+3x1^2: x2 +4x3 = y+z+4z = y+5z.
+
+Rest x2^3 -3x2^2x3+3x2x3^2+x3^3 with y+z. Let's compute earlier with b=z and a=y? We derived x2=y+x3, F0=y^3+2x3^3. Here y=a. So rest = y^3+2z^3. Check.
+
+Thus F = -8x1^3 +3x1^2(y+5z)+3x1(y^2 -3z^2)+ y^3+2z^3.
+This is simpler:
+F = -8X^3 +3X^2 Y +15X^2 Z +3X Y^2 -9X Z^2 + Y^3 +2 Z^3 where X=x1,Y=y=x2-x3,Z=z=x3.
+
+Maybe further shift X to absorb Y? Let consider (Y+?X)^3? Coefficient Y^3. Try find linear substitution with y? F as cubic in X,Y,Z.
+
+Group with y: -8x1^3 +3x1^2 y +3x1 y^2 + y^3. This is? Let t? (-2x1 + y)? Compute (-2X+Y)^3 = -8X^3+12X^2Y-6XY^2+Y^3. Our x1-y part: -8X^3+3X^2Y+3XY^2+Y^3. Difference = -9X^2Y+9XY^2 =9XY(Y-X). Similar.
+
+Group z terms: 15X^2Z -9XZ^2+2Z^3. Hmm.
+
+Maybe shift Y = X + a? Let's complete? Since coefficients x1^2 x2 and x1x2^2 balanced.
+
+Use substitutions inspired by factor at x2=0: F =? Let L=2x1 - x3. We can write F = -L^3 + something in x2. Compute difference earlier? With L=2x1-x3, F+L^3 = terms involving x2 = 3x1^2x2+3x1x2^2-6x1x2x3+x2^3-3x2^2x3+3x2x3^2. Maybe factor? Treat x2. Factor? Let's find:
+G = x2^3 +3(x1-x3)x2^2 +(3x1^2 -6x1x3)x2 +3x1x2^2? Wait group carefully:
+3x1^2 x2 +3x1 x2^2 -6x1x2x3 + x2^3 -3x2^2x3+3x2x3^2
+= x2[ x2^2 + (3x1 -3x3)x2 + (3x1^2 -6x1x3 +3x3^2? No last from 3x2x3^2 divided x2 =3x3^2). Wait -6x1x2x3 divided by x2 = -6x1x3. So bracket = x2^2 +3x1x2 -3x3x2 +3x1^2 -6x1x3 +3x3^2.
+= x2^2 +3(x1-x3)x2 +3(x1-x3)^2? Because 3(x1^2 -2x1x3+x3^2)=3x1^2-6x1x3+3x3^2. Yes.
+So G = x2[ x2^2 +3a x2 +3a^2 ] where a=x1-x3. This equals? Let y=x2+a? Since (x2+a)^3? x2^3+3a x2^2+3a^2x2 +a^3. We have x2^3+3a x2^2+3a^2 x2. That's (x2+a)^3 - a^3. Wait bracket times x2: x2[x2^2+3a x2+3a^2] = x2^3+3a x2^2+3a^2x2 = (x2+a)^3 - a^3. Great!
+Thus F = -(2x1-x3)^3 + (x2 + x1 - x3)^3 - (x1-x3)^3.
+
+Let's verify. Let A=2x1-x3, B=x2+x1-x3, C=x1-x3. Then F = -A^3+B^3-C^3. Expand? Let's test x1=x3=0: A=0,B=x2,C=0 -> x2^3 yes. At x2=0, B=x1-x3=C, F=-A^3. yes. Great.
+
+So constraint:
+B^3 - C^3 - A^3 = 930,
+where
+A=2x1 - x3
+B=x2 + x1 - x3
+C=x1 - x3.
+Need integer x1,x2,x3. A,B,C related. Since transformation from (x1,x2,x3) to (A,B,C) linear. Matrix:
+A=2x1+0x2 -x3
+B=x1+x2-x3
+C=x1+0x2-x3.
+Compute relation. From C=x1-x3 -> x1=C+x3. A=2(C+x3)-x3=2C+x3 -> x3=A-2C. Then x1=C+A-2C=A-C. B=(A-C)+x2-(A-2C)=x2 + C. So x2 = B-C.
+Thus for any integers A,B,C, we get x1=A-C, x3=A-2C, x2=B-C. Great unimodular? Yes. Constraint simply B^3 - A^3 - C^3 =930, i.e.
+B^3 = A^3 + C^3 +930.
+Need find integers A,B,C satisfying. Then recover x.
+
+This is much nicer. Need solve sum/difference of cubes equals 930. Specifically B^3 - A^3 - C^3 = 930.
+
+We need integer values. 930 moderate. Could search for A,C such that 930 + A^3+C^3 is cube. There may be many if large via elliptic curves, but likely small. Need find one.
+
+So solve B^3 - A^3 - C^3 = 930. Rearranged B^3 - A^3 = C^3 +930. Factor (B-A)(B^2+AB+A^2)=C^3+930.
+
+Try simple cases.
+
+If C=0: B^3 - A^3=930. Difference of cubes. Factor (B-A)(B^2+AB+A^2)=930. 930 factors small. Difference between consecutive cubes small? Let d=B-A. Then B=A+d:
+B^3-A^3 = d(3A^2+3Ad+d^2)=930.
+d divides 930. d positive or negative. For |d| large? Try d=1: 3A^2+3A+1=930 -> 3A^2+3A-929=0 discriminant 9+11148=11157 not square. d=2: 2(3A^2+6A+4)=930 ->3A^2+6A+4=465 ->3A^2+6A-461=0 discr36+5532=5568 no. d=3:3(3A^2+9A+9)=930 ->3A^2+9A+9=310 not integer. Need d divisor. Check d=5:5(...)=930 -> inner186. 3A^2+15A+25=186 ->3A^2+15A-161=0 discr225+1932=2157 no. d=6: inner155; 3A^2+18A+36=155 ->3A^2+18A-119 discr324+1428=1752 no. d=10:inner93; 3A^2+30A+100=93 -> negative small. d=15:inner62; 3A^2+45A+225=62 no. d=30:inner31; huge. Negative d too. Maybe no.
+
+C=1: B^3 - A^3 =931 =7*7*19? 931=49*19. Difference cubes. Try A near? Need factor. d=1:3A^2+3A+1=931 ->3A^2+3A-930=0 divide3 A^2+A-310=0 discr 1+1240=1241 no. d=7: 3A^2+21A+49 =931/7=133 ->3A^2+21A-84=0 -> A^2+7A-28=0 discr49+112=161 no. d=19: inner=49 ->3A^2+57A+361=49 -> negative possible A =? 3A^2+57A+312=0 -> A^2+19A+104=0 discr361-416=-55 no. d=49 inner19 gives 3A^2+147A+2401=19 no. d=-1? B-A=-1, difference = -1*(3A^2-3A+1)=931 -> 3A^2-3A+1=-931 no. d= -7: -? inner 3A^2-21A+49 = -133? etc. Could.
+
+C small. Maybe use modular constraints.
+
+Let's try find obvious solution from known identity: 6^3 - 5^3 - 1^3 =216-125-1=90. 10^3 -9^3 -? =271. Need 930.
+
+Try B=10, A,C: B^3=1000, need A^3+C^3=70. 4^3+? 70-64=6 no. 5^3-? Actually A^3+C^3=70. 1+64=65, 8+64=72 close. B=11, need sum=401 (1331-930). cubes <=401: 7^3=343, remainder58; 6^3+? 185 no; 5^3+?276 no; 8^3=512>401. B=12, sum=798. 9^3=729 rem69; 8^3=512 rem286; 7^3=343 rem455; 6^3=216 rem582; maybe negative allowed. Sum of two cubes =798. Check pairs including negative. We can systematically for B up to maybe.
+
+Try B=13, sum=1267. Cubes: 10^3=1000 rem267; 9^3=729 rem538; 8^3=512 rem755; 7^3=343 rem924; etc.
+B=14, sum=1814. 12^3=1728 rem86; 11^3=1331 rem483; 10^3=1000 rem814; 9^3=729 rem1085; 8^3=512 rem1302; 6? Need exact maybe 12^3+?86 not.
+B=15, sum=2445. 13^3=2197 rem248; 12^3=1728 rem717; 10^3=1000 rem1445; 9^3=729 rem1716; etc.
+B=16, sum=3166. 14^3=2744 rem422; 13^3=2197 rem969; 12^3=1728 rem1438; 11^3=1331 rem1835; 10^3=1000 rem2166; 8^3+? etc.
+B=20, sum=7070. Need cubes. 19^3=6859 rem211; 18^3=5832 rem1238; 17^3=4913 rem2157; 16^3=4096 rem2974; 15^3=3375 rem3695; etc. Maybe not.
+
+But A,C can be negative. Need find one.
+
+Equation B^3 - A^3 - C^3 =930. This is a Mordell/FLT sum. There may be small via taxicab.
+
+We can use modular arithmetic to narrow and manual search.
+
+Modulo 9: cubes ≡0,±1. 930 ≡3 mod9. Need B^3 - A^3 - C^3 ≡3 mod9. Since each ∈{-1,0,1}. For sum to 3 mod9, only 1-(-1)-(-1)=3 mod9? Also 1-(-1)-? Let's enumerate values with representatives -1,0,1: maximum 1-(-1)-(-1)=3. So must B^3≡1, A^3≡-1, C^3≡-1 mod9. Thus B ≡1,4,7 mod9; A,C ≡2,5,8 mod9 (since cube -1 mod9 for ≡2,5,8? Check cubes: 2^3=8=-1,5^3=125=8,8^3=512=8). Great. So A,C ≡2 mod3? Values 2,5,8 mod9 all ≡2 mod3. B≡1 mod3.
+
+Modulo 7: cubes 0,±1. 930 mod7=930-7*132=930-924=6 ≡ -1. Need b-a-c ≡ -1 mod7. possible.
+
+Modulo 13 etc.
+
+Could search in terms of residues. Let set A,C ≡2 mod3. B≡1 mod3. Let's try small B and solve A^3+C^3=N.
+
+Need efficient method. Since A,C same mod3, let A=3u+2? Could reduce.
+
+Alternatively factor in Eisenstein? Sum of two cubes A^3+C^3=(A+C)(A^2-AC+C^2). We need B^3-930 = A^3+C^3. For each B, factor N=B^3-930 over integers; find A,C via sum. Use factorization and discriminant. Could manually for B range.
+
+Maybe there is known small solution. Let's brute force mentally using modular and approximate.
+
+Because A^3+C^3 ≈ B^3. For positive A,C, B > max(A,C). For B modest. We can scan B and possible A near B. But negative allowed could cancel and B not large? If C negative, equation B^3 - A^3 + D^3=930 (where C=-D), so B^3 + D^3 - A^3=930. There could be small.
+
+Let's first search within small bounds using modular.
+
+Equation B^3 - A^3 - C^3 =930.
+
+Try set one variable zero initially no. Try small C values and factor difference of cubes. For fixed C, B^3 - A^3 = 930 + C^3. We can test via d divisor. Maybe small C.
+
+Let C=1 gave N=931. Difference of cubes factorization. Need find d=B-A dividing N and solve. d can be positive or negative. Let's systematically for C small (positive) because N ~ C^3.
+
+C=2: N=930+8=938=2*7*67. Difference B^3-A^3=938. d=B-A. For B,A real, if d positive, inner approx 3A^2. Factor d positive. Divisors. d=1: 3A^2+3A+1=938 ->3A^2+3A-937 no discr 9+11244=11253 not square. d=2: inner=469; 3A^2+6A+4=469 ->3A^2+6A-465=0 -> A^2+2A-155=0 discr4+620=624 not square. d=7: inner=134; 3A^2+21A+49=134 ->3A^2+21A-85=0 discr441+1020=1461 no. d=14: inner67; 3A^2+42A+196=67 ->3A^2+42A+129=0 -> A^2+14A+43=0 discr196-172=24 no. d=67 inner14 gives negative? 3A^2+201A+4489=14 -> discr? maybe. d negative correspond reverse; since N positive, d positive for B>A if A positive. If A negative, d positive B-A large; formula still.
+
+C=3: N=957=3*319=3*11*29. d=1: inner957 ->3A^2+3A+1=957 ->3A^2+3A-956 discr 9+11472=11481 not square (107^2=11449,108^2=11664). d=3: inner319: 3A^2+9A+9=319 ->3A^2+9A-310 no discr 81+3720=3801. d=11: inner87: 3A^2+33A+121=87 ->3A^2+33A+34=0 discr1089-408=681. d=29: inner33: 3A^2+87A+841=33 negative discr? no. d=319 inner3 etc no.
+
+C=4: N=994=2*7*71. d=1: inner994: discr=1+4*3*(993? let's use 3A^2+3A+1=N => discr=9-12(1-N)=12N-3=11928-3=11925, sqrt 109.2 no). d=2: inner497; 3A^2+6A+4=497 =>3A^2+6A-493 no. d=7: inner142; 3A^2+21A+49=142 => discr=441+12*(93)? Equation 3A^2+21A-93=0 discr=441+1116=1557 no. d=14: inner71; 3A^2+42A+196=71 => discr=1764-12*(-125)? Actually 3A^2+42A+125=0 discr=1764-1500=264 no. d=71 too large.
+
+C=5: N=1055=5*211. d=1: discr=12*1055-3=12660-3=12657 not square (112^2=12544,113^2=12769). d=5: inner211; 3A^2+15A+25=211 ->3A^2+15A-186=0 divide3 A^2+5A-62=0 discr25+248=273 no. d=211 inner5 negative.
+
+C=6: N=1146=2*3*191. d=1 discr=13752-3=13749 no (117^2=13689,118^2=13924). d=2 inner573 ->3A^2+6A+4=573 =>3A^2+6A-569 no. d=3 inner382 ->3A^2+9A+9=382 =>3A^2+9A-373 discr81+4476=4557 no. d=6 inner191 ->3A^2+18A+36=191 ->3A^2+18A-155 discr324+1860=2184 no.
+
+C=7: N=1273=19*67? 19*67=1273. d=1: discr=12*1273-3=15276-3=15273, 123^2=15129,124^2=15376 no. d=19: inner67; 3A^2+57A+361=67 -> negative discriminant maybe: 3A^2+57A+294=0 => A^2+19A+98 discr361-392=-31 no. d=67 inner19 no.
+
+C=8: N=1442=2*7*103. d=1 discr=17304-3=17301 (131^2=17161,132^2=17424). d=2 inner721; 3A^2+6A+4=721 ->3A^2+6A-717=0 divide3 A^2+2A-239=0 discr4+956=960 no. d=7: inner206; 3A^2+21A+49=206 ->3A^2+21A-157 discr441+1884=2325 no. d=14 inner103; 3A^2+42A+196=103 ->3A^2+42A+93=0 => A^2+14A+31=0 discr196-124=72 no.
+
+C=9: N=1659=3*7*79. d=1 discr=12*1659-3=19908-3=19905 (141^2=19881,142^2=20164). d=3: inner553; 3A^2+9A+9=553 ->3A^2+9A-544 no. d=7 inner237; 3A^2+21A+49=237 ->3A^2+21A-188 no. d=21 inner79; 3A^2+63A+441=79 -> negative.
+
+C=10: N=1930=2*5*193. d=1 discr=23160-3=23157 (152^2=23104,153^2=23409). d=2 inner965; 3A^2+6A+4=965 =>3A^2+6A-961 no. d=5 inner386; 3A^2+15A+25=386 =>3A^2+15A-361 discr225+4332=4557 no. d=10 inner193; 3A^2+30A+100=193 =>3A^2+30A-93=0 => A^2+10A-31=0 discr100+124=224 no.
+
+C=11: N=2261=7*17*19? 7*323=2261. d=1: discr=27132-3=27129 (164^2=26896,165^2=27225 no). d=7: inner323; 3A^2+21A+49=323 ->3A^2+21A-274 discr441+3288=3729 no. d=17 inner133; 3A^2+51A+289=133 ->3A^2+51A+156=0 => A^2+17A+52 discr289-208=81 sqrt9. A=(-17±9)/2 = -4 or -13! Great. For C=11, d=17? Let's verify.
+
+d = B - A =17. A solutions -4 or -13. Then B=A+17. If A=-4, B=13. Check B^3 - A^3 - C^3 =13^3 - (-4)^3 -11^3 =2197 +64 -1331 =930! Yes! Great.
+
+So solution A=-4, B=13, C=11 (or A=-13,B=4? Let's see A=-13, B=4: B^3 - A^3 - C^3 =64 -(-2197)-1331=930 also. Both due symmetry A/C? We have one.
+
+Using relation:
+x1 = A - C = -4 -11 = -15.
+x3 = A - 2C = -4 -22 = -26.
+x2 = B - C =13 -11 =2.
+
+Check F? Let's verify original perhaps. x1=-15,x2=2,x3=-26.
+
+Compute using transformed F = -A^3+B^3-C^3 with A=2x1-x3=-30+26=-4 yes. B=x2+x1-x3=2-15+26=13. C=x1-x3=-15+26=11. F= -(-64)+2197-1331=64+866=930. Great.
+
+Need final answer exactly lines. But ensure there might be requirement integer values; any solution accepted. Provide final exactly one line per variable. No extra after.
+
+Need maybe double-check original direct with computation to avoid sign. Let's substitute original quickly maybe.
+
+x1=-15; x2=2; x3=-26.
+Powers: x1^3=-3375, x1^2=225. x2^3=8,x2^2=4. x3^3=-17576, x3^2=676. x1*x2=-30; x2*x3=-52; x1*x3=390.
+Term1 -8*x1^3 = -8*(-3375)=27000.
+Term2 3*x1^2*x2 =3*225*2=1350.
+Term3 12*x1^2*x3=12*225*(-26)=2700*(-26)=-70200.
+Term4 3*x1*x2^2=3*(-15)*4=-180.
+Term5 -6*x1*x2*x3. x1*x2*x3=(-15)*2*(-26)=780. -6*780=-4680.
+Term6 -6*x1*x3^2 = -6*(-15)*676=90*676=60840.
+Term7 x2^3=8.
+Term8 -3*x2^2*x3 = -3*4*(-26)=312.
+Term9 3*x2*x3^2=3*2*676=4056.
+Term10 x3^3=-17576.
+Sum: 27000+1350=28350; -70200=-41850; -180=-42030; -4680=-46710; +60840=14130; +8=14138; +312=14450; +4056=18506; -17576=930. Good.
+
+Final exactly.

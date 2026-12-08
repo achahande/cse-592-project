@@ -1,0 +1,4 @@
+[prompt full_model/naive_v1 sha256 ca4896ea0406]
+[saved to results/2026-12-07-deepseek-flash-smtcomp/10_math-unsolved-disguised_000101-unknown]
+
+[deepseek-flash, 268.8s, usage {'prompt_tokens': 228, 'completion_tokens': 65536, 'total_tokens': 65764, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 65536}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 228}]

@@ -1,0 +1,4 @@
+[prompt full_model/naive_v1 sha256 ca4896ea0406]
+[saved to results/2026-12-07-deepseek-flash-smtcomp/01_math-solved-cubes-disguised_000042-unknown]
+
+[deepseek-flash, 36.5s, usage {'prompt_tokens': 230, 'completion_tokens': 7392, 'total_tokens': 7622, 'prompt_tokens_details': {'cached_tokens': 0}, 'completion_tokens_details': {'reasoning_tokens': 7374}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 230}]

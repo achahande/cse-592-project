@@ -1,0 +1,41 @@
+{
+  "saved_at": "2026-12-08T02:43:33+00:00",
+  "request": {
+    "provider": "deepseek",
+    "prompt": "full_model/naive_v1",
+    "prompt_sha256": "ca4896ea040656f0069f128901c7e7fa5677469104eb4a1fa7d4c8ac7ecc05b2",
+    "benchmark": "benchmarks/smtcomp/math-solved-cubes-disguised/000035-unknown",
+    "temperature": null,
+    "max_tokens": null,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers."
+      },
+      {
+        "role": "user",
+        "content": "Find integer values for the variables x1, x2, x3 that satisfy every constraint below.\n\n1. -x1^3 + 3*x1^2*x3 - 3*x1*x3^2 - 3*x2^2*x3 - 9*x2*x3^2 - 6*x3^3 = 369\n\nValues may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.\n\nYou may reason first. End your reply with your final answer: exactly one line per variable, in the form\n\nx1 = <integer>\n\nUse plain integers (no expressions, commas or units) and write nothing after these lines."
+      }
+    ]
+  },
+  "response": {
+    "text": "A solution is found by setting \\(x_3=1\\). Then the equation simplifies to:\n\n\\[\n-(x_1-1)^3 - 3(x_2+1)(x_2+2) = 370\n\\]\n\nLet \\(A=x_1-1\\) and \\(B=x_2+1\\). This becomes:\n\n\\[\nA^3 + 3B(B+1) = -370\n\\]\n\nTaking \\(A=-10\\) gives:\n\n\\[\n3B(B+1) = -370 - (-1000) = 630\n\\]\n\n\\[\nB(B+1)=210\n\\]\n\nA solution is \\(B=14\\), so \\(x_1=A+1=-9\\) and \\(x_2=B-1=13\\).\n\nx1 = -9\nx2 = 13\nx3 = 1",
+    "model": "deepseek-flash",
+    "latency_s": 10.80032249999931,
+    "reasoning": "We need solve Diophantine cubic. Need find integers x1,x2,x3.\n\nEquation:\n-x1^3 + 3 x1^2 x3 - 3 x1 x3^2 - 3 x2^2 x3 - 9 x2 x3^2 - 6 x3^3 = 369.\n\nLet's simplify. Let variables a=x1, b=x2, c=x3.\n\nE = -a^3 + 3a^2 c -3 a c^2 -3 b^2 c -9 b c^2 -6 c^3.\n\nNotice first terms -[a^3 -3a^2 c+3 a c^2] = -(a-c)^3? (a-c)^3 = a^3 -3a^2 c+3ac^2 -c^3.\nWe have -a^3+3a^2 c-3ac^2 = -(a-c)^3 - c^3? Check: -(a-c)^3 = -a^3+3a^2c-3ac^2+c^3. Thus our first = -(a-c)^3 - c^3? subtract c^3: -(a-c)^3 - c^3 = -a^3+3a^2c-3ac^2+c^3 -c^3 = -a^3+... yes.\n\nThen b terms: -3b^2 c -9 b c^2 = -3 c (b^2+3bc). And -6c^3.\n\nMaybe substitution. E = -(a-c)^3 - c^3 -3b^2c -9bc^2 -6c^3? Wait included - c^3 from first and -6c^3 = -7c^3. Let's recalc:\nOriginal = (-a^3+3a^2c-3ac^2) -3b^2c -9bc^2 -6c^3.\nFirst group = -(a-c)^3 - c^3? because -(a-c)^3 = -a^3+3a^2c-3ac^2+c^3. So first + (-c^3) yes.\nThus E = -(a-c)^3 -7c^3 -3b^2 c -9b c^2.\n= -(a-c)^3 - c(3b^2 +9bc +7c^2).\n\nMaybe complete cube involving b? Consider (a-c+? b?).\n\nOriginal looks from product? Maybe set of linear forms.\n\nTry identify as sum of cubes? Coefficient -6 x3^3 and mixed.\n\nLet define variables maybe y1 = x1? Could be norm in Eisenstein integers? Cubic form.\n\nCompute with substitution u = x1 - x3. Let a = u+c. Then first group:\n-a^3+3a^2c-3ac^2 = -(a-c)^3 - c^3 = -u^3 - c^3.\nThen E = -u^3 - c^3 -3b^2 c -9bc^2 -6c^3 = -u^3 -3b^2c -9bc^2 -7c^3. Not simpler.\n\nMaybe complete with b: consider (b+c)? Expand -? We have -3b^2 c -9bc^2 -6c^3. Factor -3c(b^2+3bc+? 7/3 c^2). Try -3c(b?).\n\nMaybe if define v = b+c? b = v-c:\nb^2 c = (v-c)^2 c = v^2 c -2v c^2 + c^3.\n-3 b^2 c = -3v^2 c +6vc^2 -3c^3.\n-9bc^2 = -9(v-c)c^2 = -9v c^2 +9c^3.\nSum b terms plus -6c^3 = -3v^2 c -3v c^2 +0 c^3? Check -3+9-6=0. = -3c v(v+c). Nice.\nSo E = first group -3c v(v+c), v=b+c.\nFirst group = -a^3+3a^2c-3ac^2. Let maybe w=a? E = -a^3+3a^2c-3ac^2 -3c(b+c)(b+2? Wait v(v+c) = (b+c)(b+2c)? Since v=b+c, v+c=b+2c. So -3c(b+c)(b+2c).\n= -a^3+3a^2c-3ac^2 -3c(b+c)(b+2c).\n\nCould be negative of something. 369 = 3*123 = 3*3*41.\n\nLet's use modular / solve via transformations. Since equation one cubic in three variables, many solutions. Need one. Could try small x3 or set some variable relation.\n\nSet c=0: equation -a^3=369 => a^3=-369 no integer.\n\nSet b=0: -a^3+3a^2 c-3a c^2-6c^3=369.\nSet a=c? Then first group zero? If a=c, first three: -c^3+3c^3-3c^3=-c^3? Wait using formula -u^3-c^3 with u=0 = -c^3. Original with a=c: -c^3+3c^3-3c^3 -3b^2 c -9bc^2 -6c^3 = (-1? let's compute coefficients: -c^3+3c^3-3c^3 = -c^3; then -3b^2c -9bc^2 -6c^3 total -7c^3 -3b^2c -9bc^2). yes.\n\nSet c=1 maybe quadratic/cubic:\nE = -a^3+3a^2-3a -3b^2 -9b -6 = 369.\nFirst group -a^3+3a^2-3a = -(a^3-3a^2+3a) = -[(a-1)^3+1? (a-1)^3 = a^3-3a^2+3a-1. So a^3-3a^2+3a = (a-1)^3+1. Thus first = -(a-1)^3 -1.\nThen b part -3b^2-9b-6 = -3[(b^2+3b+2)] = -3(b+1)(b+2).\nEquation: -(a-1)^3 -1 -3(b+1)(b+2) = 369.\n=> -(a-1)^3 -3(b+1)(b+2) = 370\n=> (a-1)^3 +3(b+1)(b+2) = -370.\nLet A=a-1, B=b+1. Then B+1=b+2. Product B(B+1). Equation A^3 + 3B(B+1) = -370. Need integers A,B. Nice! Solve A^3 + 3B^2+3B = -370. Complete: 4A^3 +12B^2+12B = -1480; (2B+1)^2 = 4B^2+4B+1; 3(2B+1)^2? 3(4B^2+4B+1)=12B^2+12B+3. Equation 4A^3 + [3(2B+1)^2 -3] = -1480? Let's derive:\nA^3+3B(B+1) = -370.\nB(B+1) = ((2B+1)^2 -1)/4.\nSo 4A^3 +3(2B+1)^2 -3 = -1480\n=> 4A^3 +3S^2 = -1477, S odd.\nNeed find integer A,S satisfying 3S^2 = -1477 -4A^3. A likely negative? RHS positive. A^3 negative enough. Try A around -5: A=-5, A^3=-125: 3S^2=-1477+500=-977 no. A=-6: -1477+864=-613 no. A=-7: -1477+1372=-105 no. A=-8: -1477+2048=571 not div3? 571. A=-9: -1477+2916=1439. A=-10: -1477+4000=2523 => S^2=841=29^2! Great. A=-10, S=±29. Then B=(-1+S)/2. For S=29, B=14. For S=-29, B=-15.\n\nThus c=1, a=A+1=-9, b=B-1. If B=14 => b=13. If B=-15 => b=-16.\nCheck equation c=1, a=-9,b=13:\nWe derived A=-10, B=14. a=-9, b+1=14 => b=13. x3=1.\nLet's verify original quickly:\nx1=-9,x3=1. Compute -x1^3 = -(-729)=729. 3x1^2 x3=3*81=243. -3x1 x3^2= -3*(-9)=27. Sum first three =999. b terms: -3*b^2*1=-3*169=-507. -9b= -117. -6. Sum b= -630. Total 369. Yes 999-630=369. Great.\n\nNeed provide x1,x2,x3 final. Exactly one line per variable. x1=-9 x2=13 x3=1.\n\nNeed maybe include reasoning first then final lines. The instruction: \"End your reply with final answer exactly one line per variable... write nothing after these lines.\" We can reason concisely then final. Ensure no extra after. \n",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 195,
+      "completion_tokens": 2378,
+      "total_tokens": 2573,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2203
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 195
+    }
+  }
+}

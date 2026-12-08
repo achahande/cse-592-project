@@ -1,0 +1,13 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3 that satisfy every constraint below.
+
+1. 8*x1^3 + 12*x1^2*x2 + 51*x1^2*x3 + 6*x1*x2^2 + 48*x1*x2*x3 + 105*x1*x3^2 + x2^3 + 12*x2^2*x3 + 48*x2*x3^2 + 71*x3^3 = 786
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
