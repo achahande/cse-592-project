@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guessing the Unguessable: poster</title>
+<style>
+  @page { size: 30in 40in; margin: 0; }
+  :root {
+    --ink: #191919;
+    --ink-2: #555555;
+    --rule: #d9d9d9;
+    --panel: #f5f6f8;
+    --navy: #00274c;
+    --maize: #ffcb05;
+    --series-1: #257de0;
+    --good: #0aac23;
+    --critical: #dc3c3d;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 31px; width: 30in; height: 40in; overflow: hidden; }
+  body {
+    margin: 0; width: 30in; height: 40in; overflow: hidden; position: relative; break-after: avoid;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink); line-height: 1.32; background: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  header {
+    background: var(--navy); color: #fff; padding: 0.7in 1in 0.55in;
+    border-bottom: 0.25in solid var(--maize);
+  }
+  header h1 { font-size: 3.5rem; line-height: 1.05; margin: 0 0 0.25in; letter-spacing: -0.02em; }
+  header .sub { font-size: 1.65rem; margin: 0 0 0.35in; color: #e8edf3; }
+  header .who { font-size: 1.15rem; color: #cfd8e3; }
+  header .who b { color: #fff; }
+
+  main { padding: 0.5in 1in 0; }
+  .band {
+    display: grid; grid-template-columns: 1.05fr 1fr; gap: 0.7in; align-items: center;
+    background: var(--panel); border-radius: 0.25in; padding: 0.55in 0.7in; margin-bottom: 0.55in;
+  }
+  .band h2 { margin-top: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8in; }
+  section { margin-bottom: 0.5in; }
+  h2 {
+    font-size: 1.55rem; margin: 0 0 0.18in; color: var(--navy);
+    border-bottom: 0.06in solid var(--maize); padding-bottom: 0.06in;
+  }
+  h3 { font-size: 1.1rem; margin: 0.25in 0 0.08in; color: var(--navy); }
+  p { margin: 0 0 0.16in; }
+  ul { margin: 0 0 0.16in; padding-left: 1.1rem; }
+  li { margin-bottom: 0.08in; }
+  .small { font-size: 0.8rem; color: var(--ink-2); }
+  .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.86rem; }
+  .box {
+    border: 0.03in solid var(--rule); border-radius: 0.18in; padding: 0.28in 0.35in; margin: 0.15in 0 0.22in;
+    background: #fff;
+  }
+  .box.tint { background: var(--panel); border-color: var(--panel); }
+  .formula { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.86rem; line-height: 1.45; }
+  .formula div { white-space: nowrap; }
+  .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0.02in 0.12in; border-radius: 0.1in;
+         background: var(--navy); color: #fff; vertical-align: middle; }
+  .pipeline { display: flex; align-items: stretch; gap: 0.12in; margin: 0.15in 0 0.2in; }
+  .pipeline div { flex: 1; background: var(--panel); border-radius: 0.14in; padding: 0.16in 0.14in;
+                  font-size: 0.78rem; text-align: center; line-height: 1.25; }
+  .pipeline div b { display: block; color: var(--navy); font-size: 0.86rem; margin-bottom: 0.05in; }
+  .pipeline span { align-self: center; font-size: 1.1rem; color: var(--ink-2); }
+
+  /* results grid */
+  table.grid { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  table.grid th, table.grid td { padding: 0.07in 0.1in; border-bottom: 0.015in solid var(--rule); text-align: center; }
+  table.grid th { color: var(--ink-2); font-weight: 700; border-bottom: 0.03in solid var(--ink-2); }
+  table.grid td:first-child, table.grid th:first-child { text-align: left; }
+  table.grid tr.total td { font-weight: 800; border-bottom: none; border-top: 0.03in solid var(--ink-2); font-size: 0.95rem; }
+  .ok { color: var(--good); font-weight: 800; }
+  .no { color: #9a9a9a; }
+  .stop { color: var(--critical); font-weight: 700; }
+  .t { color: var(--ink-2); font-weight: 400; font-size: 0.72rem; }
+
+  .finding { display: grid; grid-template-columns: 0.55in 1fr; gap: 0.15in; margin-bottom: 0.2in; }
+  .finding .n { width: 0.55in; height: 0.55in; border-radius: 50%; background: var(--navy); color: #fff;
+                font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+  .pending { border: 0.04in dashed #9aa5b1; border-radius: 0.18in; padding: 0.28in 0.35in; background: #fbfcfd; }
+  footer { position: absolute; left: 1in; right: 1in; bottom: 0.45in; font-size: 0.62rem; color: var(--ink-2); line-height: 1.3; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Guessing the Unguessable</h1>
+  <p class="sub">LLMs find integer solutions to non-linear constraints where SMT solvers give up</p>
+  <p class="who"><b>Amirali Ebrahimzadeh · Tianyiming Jing · Abhijeet Chahande</b> &nbsp;·&nbsp; CSE 592: Foundations of Artificial Intelligence &nbsp;·&nbsp; University of Michigan &nbsp;·&nbsp; Fall 2026</p>
+</header>
+
+<main>
+  <!-- Headline result -->
+  <div class="band">
+    <div>
+      <h2>Headline result</h2>
+      <p style="font-size:1.12rem">On <b>10 formulas that Z3 cannot solve</b>, two LLMs, reasoning with <b>no code and no tools</b>, found valid integer solutions far more often than two SMT solvers given at least as much time.</p>
+      <p style="font-size:1.12rem"><b>Every answer an LLM gave was correct</b> (16 of 16 answers). When they failed, they gave no answer: they never gave a wrong one.</p>
+      <p class="small">Solved = the returned values satisfy every constraint, checked exactly by substitution. Solvers: best of 32 runs per formula, up to 2 × 300 s and 30 × 10 s.</p>
+    </div>
+    <figure style="margin:0">
+      <svg viewBox="0 0 1300 640" width="100%" role="img" aria-labelledby="barTitle barDesc">
+        <title id="barTitle">Formulas solved, out of 10</title>
+        <desc id="barDesc">Claude Opus 5.5 solved 9, DeepSeek 7, Z3 3, cvc5 0, out of 10.</desc>
+        <text x="0" y="44" font-size="44" font-weight="700" fill="#191919">Formulas solved (out of 10)</text>
+        <!-- grid lines at 0, 5, 10 -->
+        <g stroke="#e3e3e3" stroke-width="3">
+          <line x1="340" y1="80" x2="340" y2="590"/>
+          <line x1="790" y1="80" x2="790" y2="590"/>
+          <line x1="1240" y1="80" x2="1240" y2="590"/>
+        </g>
+        <g font-size="34" fill="#555555" text-anchor="middle">
+          <text x="340" y="634">0</text><text x="790" y="634">5</text><text x="1240" y="634">10</text>
+        </g>
+        <g font-size="42" fill="#191919" text-anchor="end">
+          <text x="315" y="152">Claude Opus 5.5</text>
+          <text x="315" y="277">DeepSeek</text>
+          <text x="315" y="402">Z3</text>
+          <text x="315" y="527">cvc5</text>
+        </g>
+        <g font-size="34" fill="#555555" text-anchor="end">
+          <text x="315" y="190">LLM, no tools</text>
+          <text x="315" y="315">LLM, no tools</text>
+          <text x="315" y="440">SMT solver</text>
+          <text x="315" y="565">SMT solver</text>
+        </g>
+        <g fill="#257de0">
+          <rect x="340" y="105" width="810" height="80" rx="8"/>
+          <rect x="340" y="230" width="630" height="80" rx="8"/>
+          <rect x="340" y="355" width="270" height="80" rx="8"/>
+        </g>
+        <rect x="340" y="480" width="4" height="80" fill="#9a9a9a"/>
+        <g font-size="48" font-weight="800" fill="#191919">
+          <text x="1166" y="162">9</text>
+          <text x="986" y="287">7</text>
+          <text x="626" y="412">3</text>
+          <text x="362" y="537">0</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN -->
+    <div>
+      <section>
+        <h2>1 · The problem</h2>
+        <p><b>Non-linear integer arithmetic (NIA)</b>: find integers satisfying polynomial (in)equalities. SMT solvers such as Z3 answer such queries inside program verifiers.</p>
+        <p>NIA is <b>undecidable</b> (Hilbert's tenth problem), so solvers often return <b><i>unknown</i></b>, even when a solution exists.</p>
+        <p>But a proposed solution is <b>easy to check exactly</b> by substitution, so any guesser is safe: a wrong guess is never accepted.</p>
+        <p><b>Question:</b> when the solver says <i>unknown</i>, can an LLM guess a solution?</p>
+        <div class="box tint">
+          <span class="tag">EXAMPLE</span> &nbsp;<b>Benchmark 000069</b>: find integers x1, x2, x3 with
+          <div class="formula" style="margin:0.14in 0">
+            <div>9·x1·(x1 + x2) + 14·x3 = 1428478</div>
+            <div>x1 + x2² + x3 − 8 = 651068</div>
+            <div>x3 + x2 − 10 ≠ x3 + 3</div>
+          </div>
+          <p style="margin:0"><b>Z3:</b> <i>unknown</i> in all 38 runs (up to 300 s). <b>cvc5:</b> <i>unknown</i> in all 32.<br>
+          <b>Claude:</b> x1 = 164, x2 = 807, x3 = −337 after 64 s of thinking, by eliminating x3, requiring a quadratic's discriminant to be a perfect square, and sieving candidates modulo 5, 7, 11 and 13.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>2 · Benchmarks with a known answer</h2>
+        <div class="pipeline">
+          <div><b>Plant</b>random integers σ (up to 8 digits)</div><span>→</span>
+          <div><b>Generate</b>random factored polynomial constraints, all true at σ</div><span>→</span>
+          <div><b>Filter</b>keep only if Z3 says <i>unknown</i> in 6 runs</div><span>→</span>
+          <div><b>Ask</b>the LLM, in plain text</div><span>→</span>
+          <div><b>Check</b>exactly, by substitution</div>
+        </div>
+        <ul>
+          <li><b>Planted model:</b> each equality is t = t(σ), so a solution always exists, and its constants carry hidden structure (factors, squares).</li>
+          <li><b>Hard for Z3:</b> 6 runs = 3 seeds × 2 strategies, 10 s each. Only <b>30 of 800</b> generated formulas (3.75%) survive.</li>
+          <li><b>Evaluation set:</b> 10 formulas drawn at random (fixed seed) from the 45 survivors; 3–5 variables, degree ≤ 3, Euclidean div/mod.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3 · A fair comparison</h2>
+        <ul>
+          <li><b>Same plain prompt</b> for every LLM: the constraints and the answer format. No hints, no examples.</li>
+          <li><b>No tools.</b> DeepSeek (<span class="mono">deepseek-flash</span>, API) had no tools. Claude (Opus 5.5, claude.ai, high effort) ran with code execution off, checked in every transcript.</li>
+          <li><b>Solvers get at least the LLM's time:</b> Z3 4.16 and cvc5 1.4.2 each ran <b>2 × 300 s</b> long runs and <b>30 × 10 s</b> seeded restarts per formula, at most 4 at once (≤ 8% slowdown).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4 · How the LLMs solve them</h2>
+        <p>The reasoning shows <b>number theory, not guessing</b>; every intermediate claim we checked was correct:</p>
+        <ul>
+          <li><b>Factoring 12-digit numbers by hand</b>, e.g. (x1 − 9)(x2 − 1) = 106,428,275,613 = 3²·11·23·599·78,031, then searching the divisors.</li>
+          <li><b>Fermat's method</b> (benchmark 000004, 22 s): N = 37,456,540,785 sits just below 193,537², and the gap is 172², so N = 193,365 × 193,709. That gives x3 = 43 directly.</li>
+          <li><b>Not memorised:</b> on 000071 Claude found a <i>different</i> valid solution from the one we planted.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div>
+      <section>
+        <h2>5 · Results per formula</h2>
+        <table class="grid">
+          <thead>
+            <tr><th>Formula</th><th>Claude</th><th>DeepSeek</th><th>Z3</th><th>cvc5</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>000069 · n=3, |x| ≤ 1000</td><td class="ok">✓ <span class="t">64 s</span></td><td class="ok">✓ <span class="t">116 s</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>000013 · n=3</td><td class="ok">✓ <span class="t">679 s</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>000039 · n=3</td><td class="ok">✓ <span class="t">116 s</span></td><td class="ok">✓ <span class="t">100 s</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>000048 · n=3</td><td class="ok">✓ <span class="t">197 s</span></td><td class="ok">✓ <span class="t">221 s</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>000071 · n=3</td><td class="ok">✓ <span class="t">136 s</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>000004 · n=4</td><td class="ok">✓ <span class="t">22 s</span></td><td class="ok">✓ <span class="t">117 s</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>000052 · n=4</td><td class="ok">✓ <span class="t">96 s</span></td><td class="ok">✓ <span class="t">119 s</span></td><td class="ok">✓ <span class="t">1/30 seeds</span></td><td class="no">✗</td></tr>
+            <tr><td>000058 · n=4, 4 clauses</td><td class="ok">✓</td><td class="ok">✓ <span class="t">99 s</span></td><td class="ok">✓ <span class="t">5/30 seeds</span></td><td class="no">✗</td></tr>
+            <tr><td>000003 · n=4, 5 clauses</td><td class="stop">■ <span class="t">stopped</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>000075 · n=5</td><td class="ok">✓</td><td class="ok">✓ <span class="t">63 s</span></td><td class="ok">✓ <span class="t">2/30 seeds</span></td><td class="no">✗</td></tr>
+            <tr class="total"><td>Solved</td><td>9</td><td>7</td><td>3</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin-top:0.12in">✓ solved (LLM time = thinking time) · ✗ not solved · "tokens": ran out of its 65,536-token output limit · ■ Claude's reply was stopped by a safety filter after 13.5 min, so it gave no answer. Z3 never solved any formula with the 2 × 300 s runs; its 3 solves came from lucky seeds in under 7 s.</p>
+        <div class="box tint" style="margin-top:0.2in">
+          <b>Nested, not overlapping:</b> cvc5's solves (0) ⊂ Z3's (3) ⊂ DeepSeek's (7) ⊂ Claude's (9). <b>Claude alone solved 000013 and 000071.</b>
+        </div>
+      </section>
+
+      <section>
+        <h2>6 · Surprises along the way</h2>
+        <div class="finding"><div class="n">1</div><div><b>Z3's answer depends on which CPU core it runs on.</b> The same formula, seed and strategy: <b>sat in 4.5 s</b> on a performance core, <b><i>unknown</i> after 60 s</b> on an efficiency core. Running 6 Z3 processes on 4 fast cores silently produced false <i>unknown</i> labels; we now cap parallelism.</div></div>
+        <div class="finding"><div class="n">2</div><div><b>Time doesn't help Z3, luck does.</b> Runs either succeed within seconds or never: 5-minute runs solved nothing, while a few of 30 short seeded restarts did.</div></div>
+        <div class="finding"><div class="n">3</div><div><b>cvc5 fails even where Z3 is instant:</b> it solved 1 of 6 formulas that Z3 solves in under 0.5 s, with every option we tried.</div></div>
+        <div class="finding"><div class="n">4</div><div><b>Structure is the key.</b> x³ + y³ + z³ = 450 looks easy, yet Z3 gives up; a 2-loop search finds an answer in seconds. Solvers reason over the reals and miss integer structure that an LLM (or a person) can see.</div></div>
+      </section>
+
+      <section>
+        <h2>7 · Next: real-world benchmarks</h2>
+        <div class="pending">
+          <p style="margin-bottom:0.1in"><b>SMT-COMP set (in progress).</b> 10 QF_NIA formulas from the SMT-LIB library that Z3 still can't solve: 4 disguised sums of three cubes, 2 program-verification conditions, 2 termination proofs (72–78 variables), 2 cube equations no competition solver has ever solved. Variables renamed, formulas rewritten.</p>
+          <p class="small" style="margin:0">Z3, cvc5 and DeepSeek runs are under way; results at the poster.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>8 · Takeaways and limits</h2>
+        <ul>
+          <li><b>LLMs are useful model guessers for NIA</b>: exact checking makes them safe, and they exploit structure solvers miss.</li>
+          <li><b>Limits:</b> 10 formulas: a case study, not a rate. Claude once thought longer than Z3's longest run (679 s). Hosted models can't be inspected; we keep every transcript.</li>
+          <li><b>Next:</b> the LLM guesses a <i>few</i> variables, Z3 solves the rest.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>References.</b> Y. Matiyasevich, Enumerable sets are Diophantine, 1970 · L. de Moura, N. Bjørner, Z3: An efficient SMT solver, TACAS 2008 · H. Barbosa et al., cvc5: A versatile and industrial-strength SMT solver, TACAS 2022 · C. Barrett, P. Fontaine, C. Tinelli, The SMT-LIB Standard, SMT-LIB 2025 release · C. Brix et al., Using GPUs and LLMs can be satisfying for nonlinear real arithmetic problems, VerifAI 2025 · K. Lv et al., LLM-guided quantified SMT solving over uninterpreted functions, AAAI 2026 · E. Lipparini et al., Boosting MCSat modulo nonlinear integer arithmetic via local search, CADE 2025 · D. Selsam et al., Learning a SAT solver from single-bit supervision, ICLR 2019. &nbsp;Code, data and every transcript: github.com/sryjksu/CSE-592-Project
+</footer>
+</body>
+</html>
