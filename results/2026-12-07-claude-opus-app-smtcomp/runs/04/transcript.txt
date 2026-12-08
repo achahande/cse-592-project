@@ -1,0 +1,55 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3 that satisfy every constraint below.
+
+-x1^3 + 3*x1^2*x3 - 3*x1*x3^2 - 3*x2^2*x3 - 9*x2*x3^2 - 6*x3^3 = 369
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
+
+Thought for 10s
+
+Solving a polynomial equation in three variables.
+
+Rewriting the cubic as a binomial cube.
+
+Testing cube differences for a matching factorization.
+
+The left side factors neatly into cubes, which turns the problem into finding three cubes with a known combination.
+
+Rewriting the left side as cubes
+
+Let a = x1 − x3. Since −(x1 − x3)³ = −x1³ + 3x1²x3 − 3x1x3² + x3³, the left side becomes
+
+−a³ − (3x2²x3 + 9x2x3² + 7x3³).
+
+Expanding both cubes shows that
+
+(x2 + 2x3)³ − (x2 + x3)³ = 3x2²x3 + 9x2x3² + 7x3³.
+
+Set u = x2 + x3 and v = x2 + 2x3. The equation then reads
+
+u³ − v³ − a³ = 369.
+
+Finding a solution
+
+Try u = 7. Then u³ = 343, so we need v³ + a³ = 343 − 369 = −26.
+
+This is satisfied by v = −3 and a = 1, since (−3)³ + 1³ = −27 + 1 = −26.
+
+Converting back
+
+x3 = v − u = −3 − 7 = −10
+x2 = 2u − v = 14 + 3 = 17
+x1 = a + x3 = 1 − 10 = −9
+
+Check: u = 17 − 10 = 7, v = 17 − 20 = −3 and a = −9 + 10 = 1. Then 343 − (−27) − 1 = 369, as required.
+
+x1 = -9
+x2 = 17
+x3 = -10
