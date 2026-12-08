@@ -42,12 +42,17 @@
 
   main { padding: 0.5in 1in 0; }
   .band {
-    display: grid; grid-template-columns: auto 1fr; gap: 0.7in; align-items: center;
+    display: grid; grid-template-columns: auto 1fr auto; gap: 0.6in; align-items: center;
     background: var(--panel); border-radius: 0.25in; padding: 0.55in 0.7in; margin-bottom: 0.55in;
   }
   .band h2 { margin-top: 0; }
   .band .duel { height: 4.2in; display: block; }
   .lead { font-size: 1.15rem; }
+  .logos { display: grid; grid-template-columns: 1.6in 1.6in; gap: 0.2in; }
+  .logos figure { margin: 0; background: #fff; border-radius: 0.2in; padding: 0.18in 0.15in 0.12in; text-align: center; }
+  .logos img { height: 0.95in; width: 1.3in; object-fit: contain; display: block; margin: 0 auto 0.06in; }
+  .logos figcaption { font-size: 0.78rem; font-weight: 700; }
+  .logos figcaption span { display: block; font-weight: 400; font-size: 0.66rem; color: var(--ink-2); }
   .formula .model { color: var(--ink-2); margin-top: 0.06in; }
   .callout { font-size: 1.1rem; color: var(--navy); }
   .venn { width: 100%; display: block; margin: 0.1in 0 0.15in; }
@@ -107,13 +112,19 @@
 </header>
 
 <main>
-  <!-- The opening crawl -->
+  <!-- In a nutshell -->
   <div class="band">
     <img class="duel" src="duel.svg" alt="Neural AI (reasoning LLMs, red saber) next to Symbolic AI (SAT/SMT solvers, blue saber)">
     <div>
-      <h2>The Opening Crawl</h2>
+      <h2>In a Nutshell</h2>
       <p class="lead"><b>Satisfiability problems are everywhere.</b> Integer satisfiability sits at the heart of program verification and mathematics. It is <b>undecidable</b>, and rigid solvers fail on many cases. In this study we show that <b>frontier AI models are remarkably good at solving them.</b></p>
       <p class="lead">We compare <b>Claude Opus</b> and <b>DeepSeek</b> (<i>neural AI with reasoning</i>) with <b>Z3</b> and <b>cvc5</b> (<i>classic symbolic logic solvers</i>). AI solves satisfiability problems the solvers can't, including <b>difficult, world-class problems from the SMT Competition</b>.</p>
+    </div>
+    <div class="logos" aria-label="The four systems compared">
+      <figure><img src="logos/claude.svg" alt="Claude logo"><figcaption>Claude</figcaption></figure>
+      <figure><img src="logos/z3.jpg" alt="Z3 logo"><figcaption>Z3</figcaption></figure>
+      <figure><img src="logos/deepseek.svg" alt="DeepSeek logo"><figcaption>DeepSeek</figcaption></figure>
+      <figure><img src="logos/cvc5.png" alt="cvc5 logo"><figcaption>cvc5</figcaption></figure>
     </div>
   </div>
 
@@ -201,7 +212,7 @@
         </g>
       </svg>
         </figure>
-        <p><b>Every answer an LLM gave was correct</b> (16 of 16). The solved sets are nested: cvc5 ⊂ Z3 ⊂ DeepSeek ⊂ Claude.</p>
+        <p><b>Every LLM answer was correct</b> (16/16); solved sets nest: cvc5 ⊂ Z3 ⊂ DeepSeek ⊂ Claude.</p>
 
       </section>
     </div>
