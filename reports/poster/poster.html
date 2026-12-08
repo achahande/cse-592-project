@@ -176,6 +176,7 @@
           <li><b>Planted model:</b> each equality is t = t(σ), so a solution always exists, and its constants carry hidden structure (factors, squares).</li>
           <li><b>Hard for Z3:</b> 6 runs = 3 seeds × 2 strategies, 10 s each. Only <b>30 of 800</b> generated formulas (3.75%) survive.</li>
           <li><b>Evaluation set:</b> 10 formulas drawn at random (fixed seed) from the 45 survivors; 3–5 variables, degree ≤ 3, Euclidean div/mod.</li>
+          <li><b>Contamination-proof by construction.</b> Public benchmarks can be won from memory: on SMT-COMP's STC_0039 (x³+y³+z³ = 39), DeepSeek quoted the published answer. Ours exist nowhere online; fresh or larger ones are one command away.</li>
         </ul>
       </section>
 
@@ -194,7 +195,7 @@
         <ul>
           <li><b>Factoring 12-digit numbers by hand</b>, e.g. (x1 − 9)(x2 − 1) = 106,428,275,613 = 3²·11·23·599·78,031, then searching the divisors.</li>
           <li><b>Fermat's method</b> (benchmark 000004, 22 s): N = 37,456,540,785 sits just below 193,537², and the gap is 172², so N = 193,365 × 193,709. That gives x3 = 43 directly.</li>
-          <li><b>Not memorised:</b> on 000071 Claude found a <i>different</i> valid solution from the one we planted.</li>
+          <li><b>Not memorised:</b> on 000071 Claude found a <i>different</i> solution than the planted one.</li>
         </ul>
       </section>
     </div>
@@ -221,7 +222,7 @@
             <tr class="total"><td>Solved</td><td>9</td><td>7</td><td>3</td><td>0</td></tr>
           </tbody>
         </table>
-        <p class="small" style="margin-top:0.12in">✓ solved (LLM time = thinking time) · ✗ not solved · "tokens": ran out of its 65,536-token output limit · ■ Claude's reply was stopped by a safety filter after 13.5 min, so it gave no answer. Z3 never solved any formula with the 2 × 300 s runs; its 3 solves came from lucky seeds in under 7 s.</p>
+        <p class="small" style="margin-top:0.12in">✓ solved (time = thinking time) · ✗ not solved · "tokens": hit the 65,536-token limit · ■ stopped by a safety filter (no answer). Z3's 3 solves all came from lucky 10 s seeds, never from 300 s runs.</p>
         <div class="box tint" style="margin-top:0.2in">
           <b>Nested, not overlapping:</b> cvc5's solves (0) ⊂ Z3's (3) ⊂ DeepSeek's (7) ⊂ Claude's (9). <b>Claude alone solved 000013 and 000071.</b>
         </div>
@@ -247,6 +248,7 @@
         <h2>8 · Takeaways and limits</h2>
         <ul>
           <li><b>LLMs are useful model guessers for NIA</b>: exact checking makes them safe, and they exploit structure solvers miss.</li>
+          <li><b>Contribution: a planted-model NIA generator</b> that produces unlimited fresh, verifiable, Z3-hard instances no model can have memorised.</li>
           <li><b>Limits:</b> 10 formulas: a case study, not a rate. Claude once thought longer than Z3's longest run (679 s). Hosted models can't be inspected; we keep every transcript.</li>
           <li><b>Next:</b> the LLM guesses a <i>few</i> variables, Z3 solves the rest.</li>
         </ul>
