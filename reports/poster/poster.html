@@ -161,7 +161,7 @@
         <p class="small" style="font-size:0.85rem">Fair play: same plain prompt, <b>no code and no tools</b> for the LLMs. Each solver got at least the LLM's time: 2 × 300 s runs plus 30 × 10 s runs with different seeds. Every answer was checked exactly by substitution.</p>
 
         <h3>5.1 · Neural vs Symbolic AI: Synthetic Benchmarks</h3>
-        <figure style="margin:0.05in auto 0.1in; width:68%">
+        <figure style="margin:0.05in auto 0.1in; width:58%">
       <svg viewBox="0 0 1300 640" width="100%" role="img" aria-labelledby="barTitle barDesc">
         <title id="barTitle">Formulas solved, out of 10</title>
         <desc id="barDesc">Claude Opus 5.5 solved 9, DeepSeek 7, Z3 3, cvc5 0, out of 10.</desc>
@@ -206,6 +206,7 @@
         <h3>5.2 · Neural vs Symbolic AI: SMT Competition Benchmarks</h3>
         <img class="venn" src="venn_smtcomp.svg" alt="Venn diagram of SMT-COMP formulas solved by Claude, DeepSeek, Z3 and cvc5">
         <p><b>AI did more than find solutions.</b> On two open benchmarks (status <i>unknown</i>, never decided at the competition), both LLMs <b>proved that no solution exists</b>, e.g. 6n⁵ + 15n⁴ + 10n³ + 29n is divisible by 30 for every n. We verified both arguments. On SAS2012, Claude wrote a termination proof by hand and read all 72 values off it.</p>
+        <p><b>Reasoning takes time.</b> Median time per problem: <b>1.3 min for Claude</b> (longest 15.5 min) and <b>1.9 min for DeepSeek</b> (longest 5.4 min).</p>
       </section>
 
       <section>
@@ -222,7 +223,12 @@
         <ul>
           <li>Extend the method to theories that are <b>decidable but slow</b> (non-linear real arithmetic, bit-vectors) and to other <b>undecidable</b> ones (strings).</li>
           <li>Prompt the AI for a <b>Lean proof</b> of contradiction as its unsatisfiability verdict, so a machine can check it.</li>
+          <li><b>Scale up</b>: more server compute for SMT solving and more API credit for LLM runs, to test hundreds of formulas instead of 20.</li>
         </ul>
+        <div style="display:flex; flex-direction:column; align-items:center; text-align:center; margin-top:0.35in">
+          <img src="qr_repo.svg" alt="QR code linking to github.com/sryjksu/CSE-592-Project" style="width:3in; height:3in; display:block">
+          <p style="margin:0.12in 0 0"><b>Code, data and every transcript</b><br><span class="small" style="font-size:0.9rem">github.com/sryjksu/CSE-592-Project</span></p>
+        </div>
       </section>
     </div>
   </div>
