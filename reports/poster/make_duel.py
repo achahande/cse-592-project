@@ -1,7 +1,26 @@
 """Draw two blocky toy-figure characters with lightsabers as an SVG."""
-import sys
+import math, sys
 
 YELLOW = "#f6cd2c"; YELLOW_D = "#d9ad12"; INK = "#1d1d1d"
+
+HILT_DEFS = ('<linearGradient id="hm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/>'
+             '<stop offset=".45" stop-color="#b0b0b0"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient>'
+             '<linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6a6a"/>'
+             '<stop offset="1" stop-color="#151515"/></linearGradient>')
+
+def hilt(p0, p1):
+    """Detailed saber hilt (same design as the title's), pommel at p0, emitter at p1."""
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    length = math.hypot(dx, dy); ang = math.degrees(math.atan2(dy, dx)); k = length / 140
+    ridges = "".join(f'<rect x="{x}" y="12" width="5" height="40" rx="1.5" fill="#161616"/>' for x in range(22, 72, 9))
+    return (f'<g transform="translate({p0[0]},{p0[1]}) rotate({ang:.2f}) scale({k:.4f}) translate(0,-32)">'
+            '<rect x="1" y="9" width="16" height="46" rx="6" fill="url(#hd)"/>'
+            '<rect x="13" y="15" width="96" height="34" fill="url(#hm)"/>' + ridges +
+            '<rect x="76" y="7" width="22" height="9" rx="2" fill="#2a2a2a"/><circle cx="87" cy="11.5" r="3.4" fill="#e81c1c"/>'
+            '<rect x="80" y="22" width="3" height="20" fill="#3a3a3a"/><rect x="88" y="22" width="3" height="20" fill="#3a3a3a"/>'
+            '<rect x="102" y="10" width="8" height="44" rx="2" fill="url(#hd)"/>'
+            '<path d="M110,15 L139,4 L139,60 L110,49 Z" fill="url(#hm)"/>'
+            '<path d="M118,19 L132,15 M118,45 L132,49" stroke="#2a2a2a" stroke-width="3"/></g>')
 
 def figure(cx, *, hair, hair_long, scar, beard, cloak, tunic, tabard, belt, pants, boots, saber, saber_side, brow_angle):
     s = []
@@ -28,15 +47,15 @@ def figure(cx, *, hair, hair_long, scar, beard, cloak, tunic, tabard, belt, pant
     # lightsaber in the saber hand: glow, core, hilt
     hx, hy = hand_s
     tip = (hx + sx*46, hy - 300)
-    base = (hx + sx*3, hy - 44)  # blade starts where the hilt ends
+    base = (hx + sx*5, hy - 80)  # blade starts where the hilt ends
     blade = f'x1="{base[0]}" y1="{base[1]}" x2="{tip[0]}" y2="{tip[1]}"'
     s.append(f'<line {blade} stroke="{saber}" stroke-width="40" stroke-linecap="butt" opacity="0.35" filter="url(#glow)"/>')
     s.append(f'<line {blade} stroke="{saber}" stroke-width="22" stroke-linecap="butt"/>')
     s.append(f'<circle cx="{tip[0]}" cy="{tip[1]}" r="11" fill="{saber}"/>')
     s.append(f'<line {blade} stroke="#ffffff" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>')
     s.append(f'<circle cx="{tip[0]}" cy="{tip[1]}" r="4" fill="#ffffff" opacity="0.9"/>')
-    s.append(f'<line x1="{hx - sx*6}" y1="{hy+34}" x2="{hx + sx*3}" y2="{hy-36}" stroke="#7d7d7d" stroke-width="16" stroke-linecap="round"/>')
-    s.append(f'<line x1="{hx - sx*4}" y1="{hy+18}" x2="{hx + sx*1}" y2="{hy-20}" stroke="#2b2b2b" stroke-width="16" stroke-dasharray="5 5"/>')
+    ux, uy = tip[0] - base[0], tip[1] - base[1]; n = math.hypot(ux, uy)
+    s.append(hilt((base[0] - 128*ux/n, base[1] - 128*uy/n), base))  # in line with the blade
     # hands (C-shaped toy hands)
     for (x, y) in (hand_s, hand_o):
         s.append(f'<circle cx="{x}" cy="{y}" r="22" fill="{YELLOW}" stroke="{YELLOW_D}" stroke-width="3"/>')
@@ -92,7 +111,7 @@ def label(cx, title, sub, color):
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
 <title>Neural AI (red saber) and Symbolic AI (blue saber)</title>
-<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720"><feGaussianBlur stdDeviation="9"/></filter>{HILT_DEFS}</defs>
 <ellipse cx="300" cy="590" rx="150" ry="16" fill="#00000018"/>
 <ellipse cx="700" cy="590" rx="150" ry="16" fill="#00000018"/>
 {figure(300, hair="#3a2416", hair_long="shaggy", scar=True, beard=False, cloak="#1c1512", tunic="#4a3628", tabard="#2a1e16",

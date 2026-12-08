@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
 <title>Neural AI (red saber) and Symbolic AI (blue saber)</title>
-<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="hm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".45" stop-color="#b0b0b0"/><stop offset="1" stop-color="#4a4a4a"/></linearGradient><linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6a6a"/><stop offset="1" stop-color="#151515"/></linearGradient></defs>
 <ellipse cx="300" cy="590" rx="150" ry="16" fill="#00000018"/>
 <ellipse cx="700" cy="590" rx="150" ry="16" fill="#00000018"/>
 <path d="M218,222 C180,300 172,470 182,585 L418,585 C428,470 420,300 382,222 Z" fill="#1c1512"/>
@@ -18,13 +18,12 @@
 <line x1="230" y1="236" x2="172" y2="304" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
 <line x1="370" y1="236" x2="412" y2="326" stroke="#4a3628" stroke-width="46" stroke-linecap="round"/>
 <line x1="370" y1="236" x2="412" y2="326" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
-<line x1="169" y1="286" x2="126" y2="30" stroke="#ff2a2a" stroke-width="40" stroke-linecap="butt" opacity="0.35" filter="url(#glow)"/>
-<line x1="169" y1="286" x2="126" y2="30" stroke="#ff2a2a" stroke-width="22" stroke-linecap="butt"/>
+<line x1="167" y1="250" x2="126" y2="30" stroke="#ff2a2a" stroke-width="40" stroke-linecap="butt" opacity="0.35" filter="url(#glow)"/>
+<line x1="167" y1="250" x2="126" y2="30" stroke="#ff2a2a" stroke-width="22" stroke-linecap="butt"/>
 <circle cx="126" cy="30" r="11" fill="#ff2a2a"/>
-<line x1="169" y1="286" x2="126" y2="30" stroke="#ffffff" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
+<line x1="167" y1="250" x2="126" y2="30" stroke="#ffffff" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
 <circle cx="126" cy="30" r="4" fill="#ffffff" opacity="0.9"/>
-<line x1="178" y1="364" x2="169" y2="294" stroke="#7d7d7d" stroke-width="16" stroke-linecap="round"/>
-<line x1="176" y1="348" x2="171" y2="310" stroke="#2b2b2b" stroke-width="16" stroke-dasharray="5 5"/>
+<g transform="translate(190.45078204518518,375.833464632701) rotate(-100.56) scale(0.9143) translate(0,-32)"><rect x="1" y="9" width="16" height="46" rx="6" fill="url(#hd)"/><rect x="13" y="15" width="96" height="34" fill="url(#hm)"/><rect x="22" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="31" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="40" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="49" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="58" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="67" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="76" y="7" width="22" height="9" rx="2" fill="#2a2a2a"/><circle cx="87" cy="11.5" r="3.4" fill="#e81c1c"/><rect x="80" y="22" width="3" height="20" fill="#3a3a3a"/><rect x="88" y="22" width="3" height="20" fill="#3a3a3a"/><rect x="102" y="10" width="8" height="44" rx="2" fill="url(#hd)"/><path d="M110,15 L139,4 L139,60 L110,49 Z" fill="url(#hm)"/><path d="M118,19 L132,15 M118,45 L132,49" stroke="#2a2a2a" stroke-width="3"/></g>
 <circle cx="172" cy="330" r="22" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
 <circle cx="172" cy="334" r="9" fill="#d9ad12"/>
 <circle cx="412" cy="352" r="22" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
@@ -59,13 +58,12 @@
 <line x1="770" y1="236" x2="828" y2="304" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
 <line x1="630" y1="236" x2="588" y2="326" stroke="#efe3c6" stroke-width="46" stroke-linecap="round"/>
 <line x1="630" y1="236" x2="588" y2="326" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
-<line x1="831" y1="286" x2="874" y2="30" stroke="#2a8cff" stroke-width="40" stroke-linecap="butt" opacity="0.35" filter="url(#glow)"/>
-<line x1="831" y1="286" x2="874" y2="30" stroke="#2a8cff" stroke-width="22" stroke-linecap="butt"/>
+<line x1="833" y1="250" x2="874" y2="30" stroke="#2a8cff" stroke-width="40" stroke-linecap="butt" opacity="0.35" filter="url(#glow)"/>
+<line x1="833" y1="250" x2="874" y2="30" stroke="#2a8cff" stroke-width="22" stroke-linecap="butt"/>
 <circle cx="874" cy="30" r="11" fill="#2a8cff"/>
-<line x1="831" y1="286" x2="874" y2="30" stroke="#ffffff" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
+<line x1="833" y1="250" x2="874" y2="30" stroke="#ffffff" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
 <circle cx="874" cy="30" r="4" fill="#ffffff" opacity="0.9"/>
-<line x1="822" y1="364" x2="831" y2="294" stroke="#7d7d7d" stroke-width="16" stroke-linecap="round"/>
-<line x1="824" y1="348" x2="829" y2="310" stroke="#2b2b2b" stroke-width="16" stroke-dasharray="5 5"/>
+<g transform="translate(809.5492179548148,375.833464632701) rotate(-79.44) scale(0.9143) translate(0,-32)"><rect x="1" y="9" width="16" height="46" rx="6" fill="url(#hd)"/><rect x="13" y="15" width="96" height="34" fill="url(#hm)"/><rect x="22" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="31" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="40" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="49" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="58" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="67" y="12" width="5" height="40" rx="1.5" fill="#161616"/><rect x="76" y="7" width="22" height="9" rx="2" fill="#2a2a2a"/><circle cx="87" cy="11.5" r="3.4" fill="#e81c1c"/><rect x="80" y="22" width="3" height="20" fill="#3a3a3a"/><rect x="88" y="22" width="3" height="20" fill="#3a3a3a"/><rect x="102" y="10" width="8" height="44" rx="2" fill="url(#hd)"/><path d="M110,15 L139,4 L139,60 L110,49 Z" fill="url(#hm)"/><path d="M118,19 L132,15 M118,45 L132,49" stroke="#2a2a2a" stroke-width="3"/></g>
 <circle cx="828" cy="330" r="22" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
 <circle cx="828" cy="334" r="9" fill="#d9ad12"/>
 <circle cx="588" cy="352" r="22" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
