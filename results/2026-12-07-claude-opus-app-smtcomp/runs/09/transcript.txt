@@ -1,0 +1,57 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3 that satisfy every constraint below.
+
+x1^3 + 6*x1^2*x2 + 6*x1^2*x3 + 12*x1*x2^2 + 24*x1*x2*x3 + 12*x1*x3^2 + 15*x2^3 + 57*x2^2*x3 + 75*x2*x3^2 + 34*x3^3 = 39
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
+
+Thought for 22s
+
+Expanding the cube of a sum.
+
+Checking the expansion term by term.
+
+Searching for a combination of cubes.
+
+Searching for cube combinations matching the target.
+
+Sum-of-cubes rewrite:
+
+Step 1: Complete the cube in x1. Let y = x1 + 2x2 + 2x3. Expanding y³ and subtracting it from the left-hand side leaves
+
+7x2³ + 33x2²x3 + 51x2x3² + 26x3³.
+
+Step 2: Split the leftover cubic. It equals (2x2 + 3x3)³ − (x2 + x3)³.
+
+So the equation becomes y³ + z³ − w³ = 39, where z = 2x2 + 3x3 and w = x2 + x3.
+
+Step 3: Change of variables back. The map from (x2, x3) to (z, w) is unimodular, so every integer pair (z, w) gives integers x2 and x3:
+
+x3 = z − 2w
+x2 = 3w − z
+
+Step 4: Write 39 as a sum of three cubes. I did not derive this solution here. I recalled it as the published Miller–Woollett representation:
+
+39 = 134476³ + 117367³ − 159380³
+
+A small search did not find a smaller solution.
+A check modulo 9 is consistent: y and z are ≡ 1 (mod 3), and w is ≡ 2 (mod 3).
+A check modulo 1000 also matches: 176 + 863 − 000 ≡ 039.
+These are partial checks only. I did not substitute the full values into the original equation.
+
+Step 5: Recover the variables. Take y = 134476, z = 117367, w = 159380.
+
+x3 = 117367 − 318760 = −201393
+x2 = 478140 − 117367 = 360773
+x1 = y − 2w = 134476 − 318760 = −184284
+
+x1 = -184284
+x2 = 360773
+x3 = -201393
