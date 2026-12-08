@@ -28,6 +28,7 @@
     background: var(--navy); color: #fff; padding: 0.7in 1in 0.55in;
     border-bottom: 0.25in solid var(--maize);
   }
+  header h1 s { text-decoration-thickness: 0.09em; opacity: 0.75; }
   header h1 { font-size: 3.5rem; line-height: 1.05; margin: 0 0 0.25in; letter-spacing: -0.02em; }
   header .sub { font-size: 1.65rem; margin: 0 0 0.35in; color: #e8edf3; }
   header .who { font-size: 1.15rem; color: #cfd8e3; }
@@ -35,10 +36,11 @@
 
   main { padding: 0.5in 1in 0; }
   .band {
-    display: grid; grid-template-columns: 1.05fr 1fr; gap: 0.7in; align-items: center;
+    display: grid; grid-template-columns: auto 1fr 1fr; gap: 0.6in; align-items: center;
     background: var(--panel); border-radius: 0.25in; padding: 0.55in 0.7in; margin-bottom: 0.55in;
   }
   .band h2 { margin-top: 0; }
+  .band .duel { height: 4.2in; display: block; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8in; }
   section { margin-bottom: 0.5in; }
   h2 {
@@ -86,14 +88,17 @@
 </head>
 <body>
 <header>
-  <h1>Guessing the Unguessable</h1>
-  <p class="sub">LLMs find integer solutions to non-linear constraints where SMT solvers give up</p>
-  <p class="who"><b>Amirali Ebrahimzadeh · Tianyiming Jing · Abhijeet Chahande</b> &nbsp;·&nbsp; CSE 592: Foundations of Artificial Intelligence &nbsp;·&nbsp; University of Michigan &nbsp;·&nbsp; Fall 2026</p>
+  <div class="title-block">
+    <h1>Revenge of the <s>Sith</s> Neural AI</h1>
+    <p class="sub">Reasoning LLMs find integer solutions where SMT solvers give up</p>
+    <p class="who"><b>Amirali Ebrahimzadeh · Tianyiming Jing · Abhijeet Chahande</b> &nbsp;·&nbsp; CSE 592: Foundations of Artificial Intelligence &nbsp;·&nbsp; University of Michigan &nbsp;·&nbsp; Fall 2026</p>
+  </div>
 </header>
 
 <main>
   <!-- Headline result -->
   <div class="band">
+    <img class="duel" src="duel.svg" alt="Neural AI (reasoning LLMs, red saber) next to Symbolic AI (SAT/SMT solvers, blue saber)">
     <div>
       <h2>Headline result</h2>
       <p style="font-size:1.12rem">On <b>10 formulas that Z3 cannot solve</b>, two LLMs, reasoning with <b>no code and no tools</b>, found valid integer solutions far more often than two SMT solvers given at least as much time.</p>
@@ -224,32 +229,43 @@
         </table>
         <p class="small" style="margin-top:0.12in">✓ solved (time = thinking time) · ✗ not solved · "tokens": hit the 65,536-token limit · ■ stopped by a safety filter (no answer). Z3's 3 solves all came from lucky 10 s seeds, never from 300 s runs.</p>
         <div class="box tint" style="margin-top:0.2in">
-          <b>Nested, not overlapping:</b> cvc5's solves (0) ⊂ Z3's (3) ⊂ DeepSeek's (7) ⊂ Claude's (9). <b>Claude alone solved 000013 and 000071.</b>
+          <b>Nested:</b> cvc5 (0) ⊂ Z3 (3) ⊂ DeepSeek (7) ⊂ Claude (9). <b>Only Claude solved 000013 and 000071.</b>
         </div>
       </section>
 
       <section>
         <h2>6 · Surprises along the way</h2>
-        <div class="finding"><div class="n">1</div><div><b>Z3's answer depends on which CPU core it runs on.</b> The same formula, seed and strategy: <b>sat in 4.5 s</b> on a performance core, <b><i>unknown</i> after 60 s</b> on an efficiency core. Running 6 Z3 processes on 4 fast cores silently produced false <i>unknown</i> labels; we now cap parallelism.</div></div>
-        <div class="finding"><div class="n">2</div><div><b>Time doesn't help Z3, luck does.</b> Runs either succeed within seconds or never: 5-minute runs solved nothing, while a few of 30 short seeded restarts did.</div></div>
-        <div class="finding"><div class="n">3</div><div><b>cvc5 fails even where Z3 is instant:</b> it solved 1 of 6 formulas that Z3 solves in under 0.5 s, with every option we tried.</div></div>
-        <div class="finding"><div class="n">4</div><div><b>Structure is the key.</b> x³ + y³ + z³ = 450 looks easy, yet Z3 gives up; a 2-loop search finds an answer in seconds. Solvers reason over the reals and miss integer structure that an LLM (or a person) can see.</div></div>
+        <div class="finding"><div class="n">1</div><div><b>Z3's answer depends on the CPU core.</b> Same formula and seed: <b>sat in 4.5 s</b> on a performance core, <b><i>unknown</i> after 60 s</b> on an efficiency core.</div></div>
+        <div class="finding"><div class="n">2</div><div><b>Time doesn't help Z3, luck does.</b> 5-minute runs almost never solved anything; a few of 30 short seeded restarts did.</div></div>
+        <div class="finding"><div class="n">3</div><div><b>cvc5 fails even where Z3 is instant:</b> 1 of 6 such formulas solved.</div></div>
       </section>
 
       <section>
-        <h2>7 · Next: real-world benchmarks</h2>
-        <div class="pending">
-          <p style="margin-bottom:0.1in"><b>SMT-COMP set (in progress).</b> 10 QF_NIA formulas from the SMT-LIB library that Z3 still can't solve: 4 disguised sums of three cubes, 2 program-verification conditions, 2 termination proofs (72–78 variables), 2 cube equations no competition solver has ever solved. Variables renamed, formulas rewritten.</p>
-          <p class="small" style="margin:0">Z3, cvc5 and DeepSeek runs are under way; results at the poster.</p>
-        </div>
+        <h2>7 · Real-world check: SMT-COMP</h2>
+        <p>10 SMT-LIB formulas Z3 still can't solve, drawn at random; same prompt and budgets.</p>
+        <table class="grid">
+          <thead>
+            <tr><th>Formulas</th><th>Claude</th><th>DeepSeek</th><th>Z3</th><th>cvc5</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4 disguised x³+y³+z³ = k</td><td class="ok">4/4</td><td class="ok">4/4</td><td>1/4</td><td class="no">0/4</td></tr>
+            <tr><td>Hanoi termination (78 vars)</td><td class="ok">✓ <span class="t">275 s</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="ok">✓</td><td class="ok">✓</td></tr>
+            <tr><td>SAS2012 termination (72 vars)</td><td class="ok">✓ <span class="t">400 s</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>x³+y³+z³ = 39 (never solved)</td><td>recall</td><td>recall</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>x³+y³+z³ = 786 (never solved)</td><td class="no">■</td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr><td>2 verification conditions</td><td class="ok">unsat*</td><td class="ok">unsat*</td><td class="no">✗</td><td class="no">✗</td></tr>
+            <tr class="total"><td>Solved (no recall)</td><td>6</td><td>4</td><td>2</td><td>1</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin-top:0.1in">* Open SMT-LIB benchmarks (status <i>unknown</i>): both LLMs proved them unsat in seconds, e.g. 6n⁵+15n⁴+10n³+29n ≡ 0 mod 30; we checked both proofs. On SAS2012 Claude built a termination proof by hand and read the 72 values off it.</p>
       </section>
 
       <section>
         <h2>8 · Takeaways and limits</h2>
         <ul>
-          <li><b>LLMs are useful model guessers for NIA</b>: exact checking makes them safe, and they exploit structure solvers miss.</li>
+          <li><b>LLMs are useful model guessers for NIA</b>, on synthetic and real benchmarks: exact checking makes them safe, and they exploit structure solvers miss.</li>
           <li><b>Contribution: a planted-model NIA generator</b> that produces unlimited fresh, verifiable, Z3-hard instances no model can have memorised.</li>
-          <li><b>Limits:</b> 10 formulas: a case study, not a rate. Claude once thought longer than Z3's longest run (679 s). Hosted models can't be inspected; we keep every transcript.</li>
+          <li><b>Limits:</b> 2 × 10 formulas: a case study, not a rate. Public benchmarks invite recall (k = 39). We keep every transcript.</li>
           <li><b>Next:</b> the LLM guesses a <i>few</i> variables, Z3 solves the rest.</li>
         </ul>
       </section>

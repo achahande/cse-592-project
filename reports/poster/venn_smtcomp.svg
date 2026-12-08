@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <title>SMT-COMP formulas solved by each method</title>
+  <style>
+    .set-label { font-size: 32px; font-weight: 700; fill: #191919; }
+    .set-count { font-weight: 400; fill: #666666; }
+    .item { font-size: 27px; fill: #191919; }
+    .item-sub { font-size: 21px; fill: #666666; }
+    .side-head { font-size: 24px; font-weight: 700; fill: #191919; }
+    .side-text { font-size: 22px; fill: #444444; }
+    .universe { font-size: 24px; font-weight: 700; fill: #666666; }
+  </style>
+
+  <!-- universe: all 10 formulas -->
+  <rect x="10" y="10" width="1180" height="840" rx="24" fill="#ffffff" stroke="#9a9a9a" stroke-width="2"/>
+  <text class="universe" x="36" y="48">10 SMT-COMP formulas that Z3 can't solve</text>
+
+  <!-- Claude (contains every other solve) -->
+  <ellipse cx="420" cy="470" rx="380" ry="335" fill="#257de0" fill-opacity="0.08" stroke="#257de0" stroke-width="4"/>
+  <text class="set-label" x="420" y="182" text-anchor="middle">Claude <tspan class="set-count">6</tspan></text>
+
+  <!-- DeepSeek and Z3 overlap -->
+  <circle cx="315" cy="480" r="175" fill="#f47230" fill-opacity="0.16" stroke="#f47230" stroke-width="4"/>
+  <circle cx="545" cy="480" r="175" fill="#00b894" fill-opacity="0.16" stroke="#00b894" stroke-width="4"/>
+  <text class="set-label" x="265" y="285" text-anchor="middle">DeepSeek <tspan class="set-count">4</tspan></text>
+  <text class="set-label" x="600" y="285" text-anchor="middle">Z3 <tspan class="set-count">2</tspan></text>
+
+  <!-- cvc5, inside Z3 -->
+  <circle cx="620" cy="500" r="72" fill="none" stroke="#555555" stroke-width="3" stroke-dasharray="10 7"/>
+  <text class="set-label" x="620" y="416" text-anchor="middle" font-size="26">cvc5 <tspan class="set-count">1</tspan></text>
+
+  <!-- DeepSeek only (and Claude) -->
+  <text class="item" x="245" y="440" text-anchor="middle">k = 837</text>
+  <text class="item" x="245" y="485" text-anchor="middle">k = 930</text>
+  <text class="item" x="245" y="530" text-anchor="middle">k = 369</text>
+  <text class="item-sub" x="245" y="568" text-anchor="middle">cube sums</text>
+
+  <!-- DeepSeek ∩ Z3 -->
+  <text class="item" x="430" y="485" text-anchor="middle">k = 450</text>
+
+  <!-- Z3 ∩ cvc5 -->
+  <text class="item" x="620" y="508" text-anchor="middle">Hanoi</text>
+  <text class="item-sub" x="620" y="534" text-anchor="middle">78 vars</text>
+
+  <!-- Claude only -->
+  <text class="item" x="420" y="715" text-anchor="middle">SAS2012</text>
+  <text class="item-sub" x="420" y="742" text-anchor="middle">72 vars · only Claude</text>
+
+  <!-- outside the solved sets -->
+  <g>
+    <rect x="845" y="150" width="320" height="170" rx="14" fill="#f4f5f7" stroke="#d0d3d8" stroke-width="2"/>
+    <text class="side-head" x="865" y="190">Recalled, not reasoned</text>
+    <text class="side-text" x="865" y="228">k = 39: Claude and DeepSeek</text>
+    <text class="side-text" x="865" y="258">quoted the published answer.</text>
+    <text class="side-text" x="865" y="288">Never solved at SMT-COMP.</text>
+
+    <rect x="845" y="350" width="320" height="200" rx="14" fill="#f4f5f7" stroke="#d0d3d8" stroke-width="2"/>
+    <text class="side-head" x="865" y="390">No solution exists</text>
+    <text class="side-text" x="865" y="428">2 verification conditions</text>
+    <text class="side-text" x="865" y="458">(status unknown): both LLMs</text>
+    <text class="side-text" x="865" y="488">proved unsat; we checked.</text>
+    <text class="side-text" x="865" y="518">Z3, cvc5: unknown.</text>
+
+    <rect x="845" y="580" width="320" height="140" rx="14" fill="#ffffff" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="8 6"/>
+    <text class="side-head" x="865" y="620">Unsolved by all</text>
+    <text class="side-text" x="865" y="658">k = 786 (never solved</text>
+    <text class="side-text" x="865" y="688">at SMT-COMP)</text>
+  </g>
+</svg>

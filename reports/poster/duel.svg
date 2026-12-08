@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<title>Neural AI (red saber) and Symbolic AI (blue saber)</title>
+<defs><filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="720"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<ellipse cx="300" cy="590" rx="150" ry="16" fill="#00000018"/>
+<ellipse cx="700" cy="590" rx="150" ry="16" fill="#00000018"/>
+<path d="M218,222 C180,300 172,470 182,585 L418,585 C428,470 420,300 382,222 Z" fill="#1c1512"/>
+<rect x="202" y="392" width="92" height="176" rx="10" fill="#3a302a"/>
+<rect x="306" y="392" width="92" height="176" rx="10" fill="#3a302a"/>
+<rect x="198" y="548" width="100" height="36" rx="8" fill="#0f0c0a"/>
+<rect x="302" y="548" width="100" height="36" rx="8" fill="#0f0c0a"/>
+<rect x="198" y="372" width="204" height="34" rx="8" fill="#3a302a" stroke="#00000022" stroke-width="2"/>
+<path d="M226,214 L374,214 L400,380 L200,380 Z" fill="#4a3628"/>
+<path d="M240,214 L300,300 L360,214 L334,214 L300,262 L266,214 Z" fill="#2a1e16"/>
+<path d="M278,300 L270,380 L330,380 L322,300 Z" fill="#2a1e16"/>
+<rect x="204" y="318" width="192" height="26" rx="4" fill="#4a3424"/>
+<rect x="286" y="320" width="28" height="22" rx="3" fill="#b9b9b9"/>
+<line x1="230" y1="236" x2="172" y2="304" stroke="#4a3628" stroke-width="46" stroke-linecap="round"/>
+<line x1="230" y1="236" x2="172" y2="304" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
+<line x1="370" y1="236" x2="412" y2="326" stroke="#4a3628" stroke-width="46" stroke-linecap="round"/>
+<line x1="370" y1="236" x2="412" y2="326" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
+<line x1="169" y1="286" x2="126" y2="30" stroke="#ff2a2a" stroke-width="40" stroke-linecap="butt" opacity="0.35" filter="url(#glow)"/>
+<line x1="169" y1="286" x2="126" y2="30" stroke="#ff2a2a" stroke-width="22" stroke-linecap="butt"/>
+<circle cx="126" cy="30" r="11" fill="#ff2a2a"/>
+<line x1="169" y1="286" x2="126" y2="30" stroke="#ffffff" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
+<circle cx="126" cy="30" r="4" fill="#ffffff" opacity="0.9"/>
+<line x1="178" y1="364" x2="169" y2="294" stroke="#7d7d7d" stroke-width="16" stroke-linecap="round"/>
+<line x1="176" y1="348" x2="171" y2="310" stroke="#2b2b2b" stroke-width="16" stroke-dasharray="5 5"/>
+<circle cx="172" cy="330" r="22" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
+<circle cx="172" cy="334" r="9" fill="#d9ad12"/>
+<circle cx="412" cy="352" r="22" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
+<circle cx="412" cy="356" r="9" fill="#d9ad12"/>
+<rect x="270" y="196" width="60" height="22" fill="#d9ad12"/>
+<rect x="238" y="74" width="124" height="128" rx="26" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
+<path d="M230,150 C226,70 270,52 300,52 C330,52 374,70 370,150 L370,140 C366,148 352,148 350,140 L352,110 C320,98 280,106 248,116 L250,140 C248,148 234,148 230,140 Z" fill="#3a2416"/>
+<ellipse cx="278" cy="142" rx="7" ry="9" fill="#1d1d1d"/><ellipse cx="322" cy="142" rx="7" ry="9" fill="#1d1d1d"/>
+<circle cx="280" cy="139" r="2.4" fill="#fff"/><circle cx="324" cy="139" r="2.4" fill="#fff"/>
+<line x1="266" y1="121" x2="288" y2="131" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/>
+<line x1="312" y1="131" x2="334" y2="121" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/>
+<path d="M264,112 L266,170" stroke="#b8643a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M284,176 Q300,170 316,176" stroke="#1d1d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M618,222 C580,300 572,470 582,585 L818,585 C828,470 820,300 782,222 Z" fill="#a67c52"/>
+<rect x="602" y="392" width="92" height="176" rx="10" fill="#e3d4b0"/>
+<rect x="706" y="392" width="92" height="176" rx="10" fill="#e3d4b0"/>
+<rect x="598" y="548" width="100" height="36" rx="8" fill="#5a3c22"/>
+<rect x="702" y="548" width="100" height="36" rx="8" fill="#5a3c22"/>
+<rect x="598" y="372" width="204" height="34" rx="8" fill="#e3d4b0" stroke="#00000022" stroke-width="2"/>
+<path d="M626,214 L774,214 L800,380 L600,380 Z" fill="#efe3c6"/>
+<path d="M640,214 L700,300 L760,214 L734,214 L700,262 L666,214 Z" fill="#d8c59c"/>
+<path d="M678,300 L670,380 L730,380 L722,300 Z" fill="#d8c59c"/>
+<rect x="604" y="318" width="192" height="26" rx="4" fill="#7a5230"/>
+<rect x="686" y="320" width="28" height="22" rx="3" fill="#b9b9b9"/>
+<line x1="770" y1="236" x2="828" y2="304" stroke="#efe3c6" stroke-width="46" stroke-linecap="round"/>
+<line x1="770" y1="236" x2="828" y2="304" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
+<line x1="630" y1="236" x2="588" y2="326" stroke="#efe3c6" stroke-width="46" stroke-linecap="round"/>
+<line x1="630" y1="236" x2="588" y2="326" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
+<line x1="831" y1="286" x2="874" y2="30" stroke="#2a8cff" stroke-width="40" stroke-linecap="butt" opacity="0.35" filter="url(#glow)"/>
+<line x1="831" y1="286" x2="874" y2="30" stroke="#2a8cff" stroke-width="22" stroke-linecap="butt"/>
+<circle cx="874" cy="30" r="11" fill="#2a8cff"/>
+<line x1="831" y1="286" x2="874" y2="30" stroke="#ffffff" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
+<circle cx="874" cy="30" r="4" fill="#ffffff" opacity="0.9"/>
+<line x1="822" y1="364" x2="831" y2="294" stroke="#7d7d7d" stroke-width="16" stroke-linecap="round"/>
+<line x1="824" y1="348" x2="829" y2="310" stroke="#2b2b2b" stroke-width="16" stroke-dasharray="5 5"/>
+<circle cx="828" cy="330" r="22" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
+<circle cx="828" cy="334" r="9" fill="#d9ad12"/>
+<circle cx="588" cy="352" r="22" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
+<circle cx="588" cy="356" r="9" fill="#d9ad12"/>
+<rect x="670" y="196" width="60" height="22" fill="#d9ad12"/>
+<rect x="638" y="74" width="124" height="128" rx="26" fill="#f6cd2c" stroke="#d9ad12" stroke-width="3"/>
+<path d="M630,150 C626,70 670,52 700,52 C730,52 774,70 770,150 L770,140 C766,148 752,148 750,140 L752,110 C720,98 680,106 648,116 L650,140 C648,148 634,148 630,140 Z" fill="#a8582a"/>
+<ellipse cx="678" cy="142" rx="7" ry="9" fill="#1d1d1d"/><ellipse cx="722" cy="142" rx="7" ry="9" fill="#1d1d1d"/>
+<circle cx="680" cy="139" r="2.4" fill="#fff"/><circle cx="724" cy="139" r="2.4" fill="#fff"/>
+<line x1="666" y1="127" x2="688" y2="125" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/>
+<line x1="712" y1="125" x2="734" y2="127" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/>
+<path d="M648,150 C650,196 676,214 700,214 C724,214 750,196 752,150 C740,168 724,166 700,166 C676,166 660,168 648,150 Z" fill="#a8582a"/>
+<path d="M684,178 Q700,190 716,178" stroke="#1d1d1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="300" y="650" text-anchor="middle" font-size="40" font-weight="800" fill="#c81e1e">Neural AI</text><text x="300" y="694" text-anchor="middle" font-size="30" fill="#3a3a3a">(reasoning LLMs)</text>
+<text x="700" y="650" text-anchor="middle" font-size="40" font-weight="800" fill="#1660c8">Symbolic AI</text><text x="700" y="694" text-anchor="middle" font-size="30" fill="#3a3a3a">(SAT / SMT solvers)</text>
+</svg>
