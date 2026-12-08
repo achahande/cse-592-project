@@ -85,7 +85,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-fa
 <ellipse cx="300" cy="590" rx="150" ry="16" fill="#00000018"/>
 <ellipse cx="700" cy="590" rx="150" ry="16" fill="#00000018"/>
 {figure(300, hair="#3a2416", hair_long=False, scar=True, beard=False, cloak="#1c1512", tunic="#4a3628", tabard="#2a1e16",
-        belt="#4a3424", pants="#3a302a", boots="#0f0c0a", saber="#ff2a2a", saber_side="left", brow_angle=5)}
+        belt="#141010", pants="#3a302a", boots="#0f0c0a", saber="#ff2a2a", saber_side="left", brow_angle=5)}
 {figure(700, hair="#a8582a", hair_long=False, scar=False, beard=True, cloak="#a67c52", tunic="#efe3c6", tabard="#d8c59c",
         belt="#7a5230", pants="#e3d4b0", boots="#5a3c22", saber="#2a8cff", saber_side="right", brow_angle=-1)}
 {label(300, "Neural AI", "(reasoning LLMs)", "#ff7a7a" if SUB else "#c81e1e")}

@@ -12,7 +12,7 @@
 <path d="M226,214 L374,214 L400,380 L200,380 Z" fill="#4a3628"/>
 <path d="M240,214 L300,300 L360,214 L334,214 L300,262 L266,214 Z" fill="#2a1e16"/>
 <path d="M278,300 L270,380 L330,380 L322,300 Z" fill="#2a1e16"/>
-<rect x="204" y="318" width="192" height="26" rx="4" fill="#4a3424"/>
+<rect x="204" y="318" width="192" height="26" rx="4" fill="#141010"/>
 <rect x="286" y="320" width="28" height="22" rx="3" fill="#b9b9b9"/>
 <line x1="230" y1="236" x2="172" y2="304" stroke="#4a3628" stroke-width="46" stroke-linecap="round"/>
 <line x1="230" y1="236" x2="172" y2="304" stroke="#00000018" stroke-width="46" stroke-linecap="round"/>
