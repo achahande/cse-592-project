@@ -118,3 +118,21 @@ def from_smtlib(text: str) -> Formula:
         else:
             raise ValueError(f"unsupported command {head!r}")
     return Formula(tuple(variables), tuple(clauses))
+
+
+_PLAIN_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
+def from_smtlib_plain(text: str) -> Formula:
+    """`from_smtlib`, but only for formulas whose variable names are plain identifiers.
+
+    Raises ValueError for names such as |ULTIMATE.start_main_~y~0#1|. Callers then fall
+    back to the Z3 reader, which renames variables to x1, x2, ... . This keeps tool and
+    program names out of prompts and readable files, and makes the prompt, formula.txt
+    and the answer checker use the same names.
+    """
+    formula = from_smtlib(text)
+    odd = [v for v in formula.variables if not _PLAIN_NAME.fullmatch(v)]
+    if odd:
+        raise ValueError(f"variable names are not plain identifiers: {odd[:3]}")
+    return formula

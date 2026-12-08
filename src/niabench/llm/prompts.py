@@ -10,7 +10,7 @@ from pathlib import Path
 from ..formula import Formula
 from ..readable import DIVISION_NOTE, render_constraints, uses_division
 from ..simplify import simplify_formula
-from ..smtlib import from_smtlib
+from ..smtlib import from_smtlib_plain
 from ..storage import FORMULA_FILE
 from ..z3_formula import Z3Formula, load_z3, render_z3
 from .base import Message
@@ -91,7 +91,7 @@ def prompt_for_benchmark(name: str, folder: Path, root: Path = PROMPTS_DIR) -> t
     template = load_prompt(name, root)
     smt2 = (folder / FORMULA_FILE).read_text(encoding="utf-8")
     try:
-        values = formula_values(from_smtlib(smt2))
+        values = formula_values(from_smtlib_plain(smt2))
     except ValueError:
         values = z3_formula_values(load_z3(smt2))
     return template.render(**values), template

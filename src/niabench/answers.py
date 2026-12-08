@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from typing import Mapping
 
-from .smtlib import from_smtlib
+from .smtlib import from_smtlib_plain
 from .z3_formula import failed_constraints_z3, load_z3
 
 _ASSIGNMENT = re.compile(r"^\s*([A-Za-z_][\w.]*)\s*=\s*(-?\d+|true|false)\s*$", re.MULTILINE)
@@ -28,7 +28,7 @@ def failed_constraints(smt2: str, values: Mapping[str, int | bool]) -> list[int]
     Raises ValueError if a variable has no value.
     """
     try:
-        formula = from_smtlib(smt2)
+        formula = from_smtlib_plain(smt2)
     except ValueError:
         return failed_constraints_z3(load_z3(smt2), values)
     missing = sorted(set(formula.variables) - set(values))

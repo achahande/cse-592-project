@@ -20,7 +20,7 @@ from .formula import Formula
 from .readable import render_document
 from .simplify import simplify_formula
 from .smtcomp import SOLVED_SAT, UNSOLVED_SAT, UNSOLVED_UNKNOWN, Attempt, IndexRow, iter_archive
-from .smtlib import from_smtlib
+from .smtlib import from_smtlib_plain
 from .z3_formula import load_z3, render_z3_document
 from .storage import format_id, next_id, write_benchmark
 
@@ -123,7 +123,7 @@ def instance_meta(bench_id: int, subset: Subset, seed: int, logic: str, row: Ind
 def readable_form(smt2: str, title: str) -> tuple[str | None, dict | None]:
     """formula.txt and meta.json["formula"] for an instance; (None, None) if neither our parser nor Z3 reads it."""
     try:
-        formula: Formula = simplify_formula(from_smtlib(smt2))
+        formula: Formula = simplify_formula(from_smtlib_plain(smt2))
         return render_document(formula, title=title), {
             "num_vars": len(formula.variables),
             "num_clauses": len(formula.clauses),

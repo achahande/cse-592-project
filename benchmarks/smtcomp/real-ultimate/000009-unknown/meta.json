@@ -61,9 +61,14 @@
     ]
   },
   "formula": {
+    "parser": "z3",
     "num_vars": 1,
-    "num_clauses": 1,
-    "max_degree": 4
+    "num_int_vars": 1,
+    "num_bool_vars": 0,
+    "num_constraints": 1,
+    "variables": {
+      "x1": "ULTIMATE.start_main_~y~0#1"
+    }
   },
   "z3_verdict": "unknown",
   "z3_timeout_s": 10.0,
