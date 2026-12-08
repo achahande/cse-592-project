@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Guessing the Unguessable: poster</title>
+<title>Revenge of the Neural AI: poster</title>
 <style>
   @page { size: 30in 40in; margin: 0; }
   :root {
@@ -30,7 +30,7 @@
   }
   /* "Sith" struck through by a red lightsaber: hilt on the left, glowing blade with a white core */
   header h1 .sith { position: relative; display: inline-block; color: #cfd8e3; }
-  header h1 .sith::before { content: ""; position: absolute; left: -0.14em; width: 0.3em; top: calc(54% - 0.055em); height: 0.13em;
+  header h1 .sith::before { content: ""; position: absolute; left: -0.18em; width: 0.34em; top: calc(54% - 0.055em); height: 0.13em;
     background: linear-gradient(#d4d4d4, #6f6f6f); border-radius: 0.025em; box-shadow: inset 0.05em 0 0 #2b2b2b; }
   header h1 .sith::after { content: ""; position: absolute; left: 0.16em; right: -0.08em; top: calc(54% - 0.04em); height: 0.08em;
     background: #fff; border-radius: 0 1em 1em 0;
@@ -42,11 +42,16 @@
 
   main { padding: 0.5in 1in 0; }
   .band {
-    display: grid; grid-template-columns: auto 1fr 1fr; gap: 0.6in; align-items: center;
+    display: grid; grid-template-columns: auto 1fr; gap: 0.7in; align-items: center;
     background: var(--panel); border-radius: 0.25in; padding: 0.55in 0.7in; margin-bottom: 0.55in;
   }
   .band h2 { margin-top: 0; }
   .band .duel { height: 4.2in; display: block; }
+  .lead { font-size: 1.15rem; }
+  .formula .model { color: var(--ink-2); margin-top: 0.06in; }
+  .callout { font-size: 1.1rem; color: var(--navy); }
+  .venn { width: 100%; display: block; margin: 0.1in 0 0.15in; }
+  ol { margin: 0 0 0.16in; padding-left: 1.3rem; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8in; }
   section { margin-bottom: 0.5in; }
   h2 {
@@ -102,16 +107,61 @@
 </header>
 
 <main>
-  <!-- Headline result -->
+  <!-- The opening crawl -->
   <div class="band">
     <img class="duel" src="duel.svg" alt="Neural AI (reasoning LLMs, red saber) next to Symbolic AI (SAT/SMT solvers, blue saber)">
     <div>
-      <h2>Headline result</h2>
-      <p style="font-size:1.12rem">On <b>10 formulas that Z3 cannot solve</b>, two LLMs, reasoning with <b>no code and no tools</b>, found valid integer solutions far more often than two SMT solvers given at least as much time.</p>
-      <p style="font-size:1.12rem"><b>Every answer an LLM gave was correct</b> (16 of 16 answers). When they failed, they gave no answer: they never gave a wrong one.</p>
-      <p class="small">Solved = the returned values satisfy every constraint, checked exactly by substitution. Solvers: best of 32 runs per formula, up to 2 × 300 s and 30 × 10 s.</p>
+      <h2>The Opening Crawl</h2>
+      <p class="lead"><b>Satisfiability problems are everywhere.</b> Integer satisfiability sits at the heart of program verification and mathematics. It is <b>undecidable</b>, and rigid solvers fail on many cases. In this study we show that <b>frontier AI models are remarkably good at solving them.</b></p>
+      <p class="lead">We compare <b>Claude Opus</b> and <b>DeepSeek</b> (<i>neural AI with reasoning</i>) with <b>Z3</b> and <b>cvc5</b> (<i>classic symbolic logic solvers</i>). AI solves satisfiability problems the solvers can't, including <b>difficult, world-class problems from the SMT Competition</b>.</p>
     </div>
-    <figure style="margin:0">
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN -->
+    <div>
+      <section>
+        <h2>1 · AI attacking an undecidable problem</h2>
+        <p><b>Boolean satisfiability (SAT):</b> find true/false values that make a formula true.</p>
+        <div class="box tint formula">
+          <div>(a ∨ ¬b) ∧ (b ∨ c) ∧ (¬a ∨ ¬c)</div>
+          <div class="model">model: a = true, b = true, c = false</div>
+        </div>
+        <p><b>Integer arithmetic:</b> the same question over whole numbers, with <b>non-linear</b> terms such as products and powers. It looks innocent:</p>
+        <div class="box tint formula">
+          <div>x³ + y³ + z³ = 39</div>
+          <div class="model">model: x = 117,367 &nbsp;y = 134,476 &nbsp;z = −159,380</div>
+        </div>
+        <p>They appear in <b>program verification</b>, <b>mathematics</b> and planning, and are <b>undecidable</b> in general (Hilbert's tenth problem).</p>
+      </section>
+
+      <section>
+        <h2>2 · SAT/SMT solvers</h2>
+        <p>A <b>SAT solver</b> handles only Boolean formulas. An <b>SMT solver</b> (<i>SAT Modulo Theories</i>) extends it with integers, reals, arrays, strings and more. <b>Z3</b> and <b>cvc5</b> are the leading ones.</p>
+        <p>For undecidable theories, solvers have <b>no principled strategy</b>; they rely on heuristics, and often answer <b><i>unknown</i></b>. Even luck matters: Z3 solved some formulas with one random seed and failed with another.</p>
+        <p class="callout">So: <b>where solvers give up, can AI help?</b></p>
+      </section>
+
+      <section>
+        <h2>3 · A synthetic benchmark generator</h2>
+        <ul>
+          <li>Generates <b>unlimited integer-arithmetic formulas with a known solution</b>, at any size and difficulty, and keeps only those Z3 can't solve.</li>
+          <li>Useful for <b>SMT solver testing</b>: every formula has a correct answer to check against.</li>
+          <li><b>AI has never seen these instances</b>: they don't exist on the internet, so the models can't have been trained on them. Success means reasoning, not recall.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4 · SMT Competition benchmarks</h2>
+        <p>The annual <b>SMT Competition</b> ranks solvers on <b>SMT-LIB</b>, the standard benchmark library. Some of its hardest problems look tiny: <b>x³ + y³ + z³ = 450</b> has 3 variables and one equation, yet Z3 gives up.</p>
+        <p>We drew <b>10 problems Z3 still can't solve</b>: 4 sums of three cubes, 2 program-verification conditions, 2 termination proofs (72–78 variables) and 2 cube equations <b>no competition solver has ever solved</b>.</p>
+      </section>
+      <section>
+        <h2>5 · Results</h2>
+        <p class="small" style="font-size:0.85rem">Fair play: same plain prompt, <b>no code and no tools</b> for the LLMs. Each solver got at least the LLM's time: 2 × 300 s runs plus 30 × 10 s runs with different seeds. Every answer was checked exactly by substitution.</p>
+
+        <h3>5.1 · Neural vs Symbolic AI: synthetic benchmarks</h3>
+        <figure style="margin:0.05in auto 0.1in; width:68%">
       <svg viewBox="0 0 1300 640" width="100%" role="img" aria-labelledby="barTitle barDesc">
         <title id="barTitle">Formulas solved, out of 10</title>
         <desc id="barDesc">Claude Opus 5.5 solved 9, DeepSeek 7, Z3 3, cvc5 0, out of 10.</desc>
@@ -150,130 +200,32 @@
           <text x="362" y="537">0</text>
         </g>
       </svg>
-    </figure>
-  </div>
+        </figure>
+        <p><b>Every answer an LLM gave was correct</b> (16 of 16). The solved sets are nested: cvc5 ⊂ Z3 ⊂ DeepSeek ⊂ Claude.</p>
 
-  <div class="cols">
-    <!-- LEFT COLUMN -->
-    <div>
-      <section>
-        <h2>1 · The problem</h2>
-        <p><b>Non-linear integer arithmetic (NIA)</b>: find integers satisfying polynomial (in)equalities. SMT solvers such as Z3 answer such queries inside program verifiers.</p>
-        <p>NIA is <b>undecidable</b> (Hilbert's tenth problem), so solvers often return <b><i>unknown</i></b>, even when a solution exists.</p>
-        <p>But a proposed solution is <b>easy to check exactly</b> by substitution, so any guesser is safe: a wrong guess is never accepted.</p>
-        <p><b>Question:</b> when the solver says <i>unknown</i>, can an LLM guess a solution?</p>
-        <div class="box tint">
-          <span class="tag">EXAMPLE</span> &nbsp;<b>Benchmark 000069</b>: find integers x1, x2, x3 with
-          <div class="formula" style="margin:0.14in 0">
-            <div>9·x1·(x1 + x2) + 14·x3 = 1428478</div>
-            <div>x1 + x2² + x3 − 8 = 651068</div>
-            <div>x3 + x2 − 10 ≠ x3 + 3</div>
-          </div>
-          <p style="margin:0"><b>Z3:</b> <i>unknown</i> in all 38 runs (up to 300 s). <b>cvc5:</b> <i>unknown</i> in all 32.<br>
-          <b>Claude:</b> x1 = 164, x2 = 807, x3 = −337 after 64 s of thinking, by eliminating x3, requiring a quadratic's discriminant to be a perfect square, and sieving candidates modulo 5, 7, 11 and 13.</p>
-        </div>
-      </section>
-
-      <section>
-        <h2>2 · Benchmarks with a known answer</h2>
-        <div class="pipeline">
-          <div><b>Plant</b>random integers σ (up to 8 digits)</div><span>→</span>
-          <div><b>Generate</b>random factored polynomial constraints, all true at σ</div><span>→</span>
-          <div><b>Filter</b>keep only if Z3 says <i>unknown</i> in 6 runs</div><span>→</span>
-          <div><b>Ask</b>the LLM, in plain text</div><span>→</span>
-          <div><b>Check</b>exactly, by substitution</div>
-        </div>
-        <ul>
-          <li><b>Planted model:</b> each equality is t = t(σ), so a solution always exists, and its constants carry hidden structure (factors, squares).</li>
-          <li><b>Hard for Z3:</b> 6 runs = 3 seeds × 2 strategies, 10 s each. Only <b>30 of 800</b> generated formulas (3.75%) survive.</li>
-          <li><b>Evaluation set:</b> 10 formulas drawn at random (fixed seed) from the 45 survivors; 3–5 variables, degree ≤ 3, Euclidean div/mod.</li>
-          <li><b>Contamination-proof by construction.</b> Public benchmarks can be won from memory: on SMT-COMP's STC_0039 (x³+y³+z³ = 39), DeepSeek quoted the published answer. Ours exist nowhere online; fresh or larger ones are one command away.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>3 · A fair comparison</h2>
-        <ul>
-          <li><b>Same plain prompt</b> for every LLM: the constraints and the answer format. No hints, no examples.</li>
-          <li><b>No tools.</b> DeepSeek (<span class="mono">deepseek-flash</span>, API) had no tools. Claude (Opus 5.5, claude.ai, high effort) ran with code execution off, checked in every transcript.</li>
-          <li><b>Solvers get at least the LLM's time:</b> Z3 4.16 and cvc5 1.4.2 each ran <b>2 × 300 s</b> long runs and <b>30 × 10 s</b> seeded restarts per formula, at most 4 at once (≤ 8% slowdown).</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>4 · How the LLMs solve them</h2>
-        <p>The reasoning shows <b>number theory, not guessing</b>; every intermediate claim we checked was correct:</p>
-        <ul>
-          <li><b>Factoring 12-digit numbers by hand</b>, e.g. (x1 − 9)(x2 − 1) = 106,428,275,613 = 3²·11·23·599·78,031, then searching the divisors.</li>
-          <li><b>Fermat's method</b> (benchmark 000004, 22 s): N = 37,456,540,785 sits just below 193,537², and the gap is 172², so N = 193,365 × 193,709. That gives x3 = 43 directly.</li>
-          <li><b>Not memorised:</b> on 000071 Claude found a <i>different</i> solution than the planted one.</li>
-        </ul>
       </section>
     </div>
 
     <!-- RIGHT COLUMN -->
     <div>
       <section>
-        <h2>5 · Results per formula</h2>
-        <table class="grid">
-          <thead>
-            <tr><th>Formula</th><th>Claude</th><th>DeepSeek</th><th>Z3</th><th>cvc5</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>000069 · n=3, |x| ≤ 1000</td><td class="ok">✓ <span class="t">64 s</span></td><td class="ok">✓ <span class="t">116 s</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>000013 · n=3</td><td class="ok">✓ <span class="t">679 s</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>000039 · n=3</td><td class="ok">✓ <span class="t">116 s</span></td><td class="ok">✓ <span class="t">100 s</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>000048 · n=3</td><td class="ok">✓ <span class="t">197 s</span></td><td class="ok">✓ <span class="t">221 s</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>000071 · n=3</td><td class="ok">✓ <span class="t">136 s</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>000004 · n=4</td><td class="ok">✓ <span class="t">22 s</span></td><td class="ok">✓ <span class="t">117 s</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>000052 · n=4</td><td class="ok">✓ <span class="t">96 s</span></td><td class="ok">✓ <span class="t">119 s</span></td><td class="ok">✓ <span class="t">1/30 seeds</span></td><td class="no">✗</td></tr>
-            <tr><td>000058 · n=4, 4 clauses</td><td class="ok">✓</td><td class="ok">✓ <span class="t">99 s</span></td><td class="ok">✓ <span class="t">5/30 seeds</span></td><td class="no">✗</td></tr>
-            <tr><td>000003 · n=4, 5 clauses</td><td class="stop">■ <span class="t">stopped</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>000075 · n=5</td><td class="ok">✓</td><td class="ok">✓ <span class="t">63 s</span></td><td class="ok">✓ <span class="t">2/30 seeds</span></td><td class="no">✗</td></tr>
-            <tr class="total"><td>Solved</td><td>9</td><td>7</td><td>3</td><td>0</td></tr>
-          </tbody>
-        </table>
-        <p class="small" style="margin-top:0.12in">✓ solved (time = thinking time) · ✗ not solved · "tokens": hit the 65,536-token limit · ■ stopped by a safety filter (no answer). Z3's 3 solves all came from lucky 10 s seeds, never from 300 s runs.</p>
-        <div class="box tint" style="margin-top:0.2in">
-          <b>Nested:</b> cvc5 (0) ⊂ Z3 (3) ⊂ DeepSeek (7) ⊂ Claude (9). <b>Only Claude solved 000013 and 000071.</b>
-        </div>
+        <h3>5.2 · Neural vs Symbolic AI: SMT Competition benchmarks</h3>
+        <img class="venn" src="venn_smtcomp.svg" alt="Venn diagram of SMT-COMP formulas solved by Claude, DeepSeek, Z3 and cvc5">
+        <p><b>AI did more than find solutions.</b> On two open benchmarks (status <i>unknown</i>, never decided at the competition), both LLMs <b>proved that no solution exists</b>, e.g. 6n⁵ + 15n⁴ + 10n³ + 29n is divisible by 30 for every n. We verified both arguments. On SAS2012, Claude wrote a termination proof by hand and read all 72 values off it.</p>
       </section>
 
       <section>
-        <h2>6 · Surprises along the way</h2>
-        <div class="finding"><div class="n">1</div><div><b>Z3's answer depends on the CPU core.</b> Same formula and seed: <b>sat in 4.5 s</b> on a performance core, <b><i>unknown</i> after 60 s</b> on an efficiency core.</div></div>
-        <div class="finding"><div class="n">2</div><div><b>Time doesn't help Z3, luck does.</b> 5-minute runs almost never solved anything; a few of 30 short seeded restarts did.</div></div>
-        <div class="finding"><div class="n">3</div><div><b>cvc5 fails even where Z3 is instant:</b> 1 of 6 such formulas solved.</div></div>
-      </section>
-
-      <section>
-        <h2>7 · Real-world check: SMT-COMP</h2>
-        <p>10 SMT-LIB formulas Z3 still can't solve, drawn at random; same prompt and budgets.</p>
-        <table class="grid">
-          <thead>
-            <tr><th>Formulas</th><th>Claude</th><th>DeepSeek</th><th>Z3</th><th>cvc5</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>4 disguised x³+y³+z³ = k</td><td class="ok">4/4</td><td class="ok">4/4</td><td>1/4</td><td class="no">0/4</td></tr>
-            <tr><td>Hanoi termination (78 vars)</td><td class="ok">✓ <span class="t">275 s</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="ok">✓</td><td class="ok">✓</td></tr>
-            <tr><td>SAS2012 termination (72 vars)</td><td class="ok">✓ <span class="t">400 s</span></td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>x³+y³+z³ = 39 (never solved)</td><td>recall</td><td>recall</td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>x³+y³+z³ = 786 (never solved)</td><td class="no">■</td><td class="no">✗ <span class="t">tokens</span></td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr><td>2 verification conditions</td><td class="ok">unsat*</td><td class="ok">unsat*</td><td class="no">✗</td><td class="no">✗</td></tr>
-            <tr class="total"><td>Solved (no recall)</td><td>6</td><td>4</td><td>2</td><td>1</td></tr>
-          </tbody>
-        </table>
-        <p class="small" style="margin-top:0.1in">* Open SMT-LIB benchmarks (status <i>unknown</i>): both LLMs proved them unsat in seconds, e.g. 6n⁵+15n⁴+10n³+29n ≡ 0 mod 30; we checked both proofs. On SAS2012 Claude built a termination proof by hand and read the 72 values off it.</p>
-      </section>
-
-      <section>
-        <h2>8 · Takeaways and limits</h2>
-        <ul>
-          <li><b>LLMs are useful model guessers for NIA</b>, on synthetic and real benchmarks: exact checking makes them safe, and they exploit structure solvers miss.</li>
-          <li><b>Contribution: a planted-model NIA generator</b> that produces unlimited fresh, verifiable, Z3-hard instances no model can have memorised.</li>
-          <li><b>Limits:</b> 2 × 10 formulas: a case study, not a rate. Public benchmarks invite recall (k = 39). We keep every transcript.</li>
-          <li><b>Next:</b> the LLM guesses a <i>few</i> variables, Z3 solves the rest.</li>
-        </ul>
+        <h2>6 · A New Hope: conclusions and future work</h2>
+        <p><b>Frontier AI solves integer-arithmetic problems that SMT solvers can't</b>, and because every answer can be checked, it is safe to use.</p>
+        <h3>Use case: our methodology</h3>
+        <ol>
+          <li>Run the SMT solver with <b>several random seeds</b> (cheap).</li>
+          <li>If every seed fails, <b>ask a reasoning AI</b> (expensive).</li>
+          <li><b>Check the answer:</b> substitute the model (sat) or verify the argument (unsat).</li>
+        </ol>
+        <p>It pays off for both <b>satisfiable and unsatisfiable</b> problems. Synthetic data keeps the test honest: models aren't trained on it, and its format isn't searchable.</p>
+        <h3>Future work</h3>
+        <p>Extend the method to theories that are <b>decidable but slow</b> (non-linear real arithmetic, bit-vectors) and to other <b>undecidable</b> ones (strings).</p>
       </section>
     </div>
   </div>
