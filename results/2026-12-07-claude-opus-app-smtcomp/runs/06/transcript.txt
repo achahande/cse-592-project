@@ -1,0 +1,45 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2 that satisfy every constraint below.
+
+not (x1*x2 = x2^2)
+not (mod(6*x2^5 + 29*x2 + x2^4*15 + x2^3*10, 30) = 0)
+
+div/mod are Euclidean: mod(a, c) is in [0, |c|) and a = c*div(a, c) + mod(a, c).
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
+
+Thought for 5s
+
+Checking which values the two variables must avoid.
+
+Working out the condition that sums must avoid zero.
+
+This system has no solution. Constraint 2 fails for every integer x2, so no choice of x1 and x2 can satisfy both constraints.
+
+Constraint 1 is easy to meet. x1·x2 = x2² is the same as x2(x1 − x2) = 0. So the constraint only needs x2 ≠ 0 and x1 ≠ x2.
+
+Constraint 2 can never be met. Faulhaber's formula gives
+
+1⁴ + 2⁴ + … + n⁴ = (6n⁵ + 15n⁴ + 10n³ − n) / 30.
+
+This means 6n⁵ + 15n⁴ + 10n³ − n is divisible by 30 for every integer n, including negative n. You can confirm this by checking n mod 2, 3 and 5. Therefore:
+
+6x2⁵ + 15x2⁴ + 10x2³ + 29x2 = (6x2⁵ + 15x2⁴ + 10x2³ − x2) + 30x2 ≡ 0 + 0 ≡ 0 (mod 30).
+
+The expression is always divisible by 30, so mod(…, 30) = 0 for every integer x2. Some direct checks:
+
+x2 = 1 gives 60.
+x2 = 2 gives 570 = 30·19.
+x2 = −1 gives −30.
+
+Because the required format asks for values, the pair below satisfies constraint 1 but cannot satisfy constraint 2.
+
+x1 = 2
+x2 = 1
