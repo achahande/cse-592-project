@@ -435,5 +435,329 @@
         "model": null
       }
     ]
+  },
+  "cvc5_long": {
+    "solver": "cvc5",
+    "version": "1.4.2",
+    "date": "2026-12-08T00:45:01+00:00",
+    "timeout_s": 300.0,
+    "seeds": [
+      0,
+      1
+    ],
+    "strategies": [
+      "cvc5"
+    ],
+    "max_parallel": 2,
+    "budget_s": 600.0,
+    "wall_s": 301.4,
+    "verdict": "unknown",
+    "first_solve_s": null,
+    "runs": [
+      {
+        "strategy": "cvc5",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 300.1456214170321,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 300.1398480000207,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      }
+    ]
+  },
+  "cvc5_restarts": {
+    "solver": "cvc5",
+    "version": "1.4.2",
+    "date": "2026-12-08T00:47:34+00:00",
+    "timeout_s": 10.0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "strategies": [
+      "cvc5"
+    ],
+    "max_parallel": 2,
+    "budget_s": 300.0,
+    "wall_s": 152.8,
+    "verdict": "unknown",
+    "first_solve_s": null,
+    "runs": [
+      {
+        "strategy": "cvc5",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.0021908749477,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.001407834002748,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.012450750044081,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 3,
+        "result": "unknown",
+        "time_s": 10.000969499989878,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 4,
+        "result": "unknown",
+        "time_s": 10.012554834014736,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 5,
+        "result": "unknown",
+        "time_s": 10.001626709010452,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 6,
+        "result": "unknown",
+        "time_s": 10.005116792046465,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 7,
+        "result": "unknown",
+        "time_s": 10.002999000018463,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 8,
+        "result": "unknown",
+        "time_s": 10.014734458003659,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 9,
+        "result": "unknown",
+        "time_s": 10.013364750018809,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 10,
+        "result": "unknown",
+        "time_s": 10.001524749968667,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 11,
+        "result": "unknown",
+        "time_s": 10.010973625001498,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 12,
+        "result": "unknown",
+        "time_s": 10.007744665956125,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 13,
+        "result": "unknown",
+        "time_s": 10.01272500003688,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 14,
+        "result": "unknown",
+        "time_s": 10.006991916976403,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 15,
+        "result": "unknown",
+        "time_s": 10.00950870901579,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 16,
+        "result": "unknown",
+        "time_s": 10.007954375003465,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 17,
+        "result": "unknown",
+        "time_s": 10.007619250041898,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 18,
+        "result": "unknown",
+        "time_s": 10.000550166994799,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 19,
+        "result": "unknown",
+        "time_s": 10.003456666017883,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 20,
+        "result": "unknown",
+        "time_s": 10.004097333992831,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 21,
+        "result": "unknown",
+        "time_s": 10.004497040994465,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 22,
+        "result": "unknown",
+        "time_s": 10.006635709025431,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 23,
+        "result": "unknown",
+        "time_s": 10.01302549999673,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 24,
+        "result": "unknown",
+        "time_s": 10.013610875001177,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 25,
+        "result": "unknown",
+        "time_s": 10.00094016699586,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 26,
+        "result": "unknown",
+        "time_s": 10.008951166993938,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 27,
+        "result": "unknown",
+        "time_s": 10.011738708999474,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 28,
+        "result": "unknown",
+        "time_s": 10.007885541999713,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 29,
+        "result": "unknown",
+        "time_s": 10.009362042008433,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      }
+    ]
   }
 }

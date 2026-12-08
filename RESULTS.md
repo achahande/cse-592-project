@@ -4,6 +4,35 @@ A running record of experiments, newest first. Each entry gives enough detail to
 
 ---
 
+## 2026-12-07 · cvc5 with the same matched budget on the 10 synthetic benchmarks
+
+**Setup:**
+- **Solver:** cvc5 1.4.2 (`cvc5==1.4.2`, Python API, default options) on the 10 benchmarks of the 2026-11-22 DeepSeek batch.
+- **Budgets:** the same as Z3's. cvc5 has one strategy, so it gets twice the seeds to keep the run counts equal:
+  - **A:** seeds 0–1 × 300 s;
+  - **B:** seeds 0–29 × 10 s.
+- **Running:** one benchmark at a time, at most 2 processes at once.
+- **Command:** `python scripts/z3_budget.py --solver cvc5 --long-parallel 2 --restart-parallel 2 <folders>`.
+- **Raw data:** `cvc5_long` and `cvc5_restarts` in each `meta.json`.
+
+**Outcome: cvc5 solves 0 / 10.** All 640 runs ended with `unknown (TIMEOUT)`, including the 7 benchmarks DeepSeek solved and the 3 that Z3 solved with seed restarts (#7, #8, #10).
+
+**Sanity check: is cvc5 set up correctly?**
+- **Z3-easy benchmarks:** we ran cvc5 with a 10 s limit on 6 benchmarks where all 6 Z3 runs answer `sat`, most in under 0.01 s. cvc5 solved 1 of 6 (`bounded/n3/000100`, 0.19 s) and timed out on the other 5.
+- **Other option sets,** on 3 of those 5:
+  - **non-incremental mode:** still timed out (the Python API is incremental by default);
+  - **`nl-ext-tplanes`:** still timed out;
+  - **`solve-int-as-bv` 32 / 64:** failed outright. Either the constants don't fit in 32 bits, or cvc5 can't translate `div`/`mod` to bit-vectors.
+- **Conclusion:** cvc5's weakness on these formulas is real, not a setup problem. Our benchmarks have large constants and use Euclidean `div`/`mod`, and both cause trouble for cvc5's non-linear integer reasoning.
+
+**Takeaways**
+
+- **Over the 10 benchmarks, cvc5 solves a subset of what Z3 solves (both a subset of DeepSeek's):** cvc5 0, Z3 (matched budget) 3, DeepSeek 7.
+- **cvc5 is a weak baseline here:** it even fails on formulas Z3 finds trivial. On the poster, present it as "a second SMT solver", not as a strong one.
+- **A stronger second baseline would be Yices 2.** Its MCSat engine is built for non-linear arithmetic, and the generator's `unknown` filter would need it as well.
+
+---
+
 ## 2026-12-07 · Z3 with a matched time budget on all 7 DeepSeek-solved benchmarks
 
 **Question:** does Z3 solve the benchmarks DeepSeek solved, if Z3 gets at least as much time as the LLM? This tests the main caveat of the 2026-11-22 entry (10 s per Z3 run vs. 1–4 min per LLM call).
