@@ -1,0 +1,2 @@
+run,benchmark,folder,model,setting,chat,tools_used,thinking_time_s,total_time_s,check_answer,notes
+01,benchmarks/smtcomp/math-solved-cubes-disguised/000042-unknown,runs/01,claude-opus-5.5 (claude.ai app),high,incognito,no,16,,solved,"STC_0450. Completed the cube in x2, reduced the rest to a difference of cubes, undoing the disguise by algebra; then 450 = 9^3 + (-7)^3 + 4^3. Undisguised answer (-7, 4, 9): same small representation as DeepSeek, different disguised values. No recall cues. Pasted transcript lacks the '1.' constraint number (copy artifact; prompt file has it)."

@@ -1,0 +1,63 @@
+You are an expert in number theory and integer arithmetic. You solve systems of non-linear constraints over the integers.
+
+Find integer values for the variables x1, x2, x3 that satisfy every constraint below.
+
+-73*x1^3 + 48*x1^2*x2 + 546*x1^2*x3 - 12*x1*x2^2 - 240*x1*x2*x3 - 1362*x1*x3^2 + x2^3 + 30*x2^2*x3 + 300*x2*x3^2 + 1133*x3^3 = 450
+
+Values may be large and may be negative. Your answer will be checked automatically by substituting it into the constraints.
+
+You may reason first. End your reply with your final answer: exactly one line per variable, in the form
+
+x1 = <integer>
+
+Use plain integers (no expressions, commas or units) and write nothing after these lines.
+
+Thought for 16s
+
+Factoring a cubic form via a linear substitution.
+
+Matching cubic coefficients to fix the substitution.
+
+Reducing the leftover binary cubic to a simpler form.
+
+Checking the candidate solution against the original form.
+
+Substituting x1 = -34, x2 = 23, x3 = -15 makes the left side equal 450. The method was to rewrite the cubic as a sum of three cubes by a change of variables that is invertible over the integers.
+
+Step 1: Complete the cube in x2.
+Let y = x2 − 4x1 + 10x3. The terms (x2 − 4x1 + 10x3)³ match every coefficient involving x2. Subtracting y³ leaves a cubic in x1 and x3 only:
+
+F = y³ + G(x1, x3), where G(u, v) = −9u³ + 66u²v − 162uv² + 133v³.
+
+Step 2: Reduce G to a difference of cubes.
+Substitute u = 2s + t and v = s, so s = x3 and t = x1 − 2x3. This gives
+
+G = s³ − 6s²t + 12st² − 9t³ = (s − 2t)³ − t³.
+
+Step 3: Name the new variables.
+Let w = s − 2t = 5x3 − 2x1. The equation becomes
+
+y³ + w³ + (−t)³ = 450.
+
+Step 4: Write 450 as a sum of three cubes.
+450 = 9³ + (−7)³ + 4³, since 729 − 343 + 64 = 450.
+Take y = 9, w = −7 and t = −4.
+
+Step 5: Convert back to the original variables.
+The inverse map is x3 = w + 2t and x1 = 5t + 2w.
+
+x3 = −7 − 8 = −15.
+x1 = −20 − 14 = −34.
+From y = x2 − 4x1 + 10x3, we get x2 = y + 4x1 − 10x3 = 9 − 136 + 150 = 23.
+
+Check:
+
+y = 23 + 136 − 150 = 9.
+w = −75 + 68 = −7.
+t = −34 + 30 = −4.
+
+So the left side equals 9³ + (−7)³ + 4³ = 450.
+
+x1 = -34
+x2 = 23
+x3 = -15
