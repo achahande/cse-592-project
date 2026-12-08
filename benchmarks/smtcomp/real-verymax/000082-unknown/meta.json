@@ -840,5 +840,423 @@
         "model": null
       }
     ]
+  },
+  "cvc5_long": {
+    "solver": "cvc5",
+    "version": "1.4.2",
+    "date": "2026-12-08T05:53:20+00:00",
+    "timeout_s": 300.0,
+    "seeds": [
+      0,
+      1
+    ],
+    "strategies": [
+      "cvc5"
+    ],
+    "max_parallel": 2,
+    "budget_s": 600.0,
+    "wall_s": 301.1,
+    "verdict": "unknown",
+    "first_solve_s": null,
+    "runs": [
+      {
+        "strategy": "cvc5",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 300.00991883303504,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 300.6088690839824,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      }
+    ]
+  },
+  "cvc5_restarts": {
+    "solver": "cvc5",
+    "version": "1.4.2",
+    "date": "2026-12-08T05:55:51+00:00",
+    "timeout_s": 10.0,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "strategies": [
+      "cvc5"
+    ],
+    "max_parallel": 2,
+    "budget_s": 300.0,
+    "wall_s": 151.7,
+    "verdict": "sat",
+    "first_solve_s": 1.8214817920234054,
+    "runs": [
+      {
+        "strategy": "cvc5",
+        "seed": 0,
+        "result": "unknown",
+        "time_s": 10.010560334019829,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 1,
+        "result": "unknown",
+        "time_s": 10.034461457980797,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 2,
+        "result": "unknown",
+        "time_s": 10.098472791025415,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 3,
+        "result": "unknown",
+        "time_s": 10.002001250046305,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 4,
+        "result": "unknown",
+        "time_s": 10.004977500007953,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 5,
+        "result": "sat",
+        "time_s": 1.8214817920234054,
+        "reason": null,
+        "model": {
+          "Nl2main_x1": 1,
+          "Nl2main_y1": 1,
+          "Nl2main_z1": 1,
+          "Nl2main_x2": 1,
+          "Nl2main_y2": 0,
+          "Nl2main_z2": 1,
+          "Nl2main_x3": 0,
+          "Nl2main_y3": 1,
+          "Nl2main_z3": 1,
+          "lam0n0": -3,
+          "lam0n1": 8,
+          "lam0n2": 5,
+          "lam0n3": 0,
+          "lam0n4": 3,
+          "Nl2CT1": -1,
+          "Nl2CT2": -3,
+          "Nl2CT3": 3,
+          "lam1n0": 0,
+          "lam1n1": 37502,
+          "lam1n2": 37503,
+          "lam1n3": 0,
+          "lam1n4": 1,
+          "lam2n0": 0,
+          "lam2n1": 1,
+          "lam2n2": 2,
+          "lam2n3": 0,
+          "lam2n4": 0,
+          "lam3n0": 0,
+          "lam3n1": 1,
+          "lam3n2": 0,
+          "lam3n3": 1,
+          "lam3n4": 2,
+          "lam4n0": 0,
+          "lam4n1": 0,
+          "lam4n2": 0,
+          "lam4n3": 0,
+          "lam4n4": 0,
+          "lam5n0": 0,
+          "lam5n1": 0,
+          "lam5n2": 0,
+          "lam5n3": 0,
+          "lam5n4": 0,
+          "lam6n0": 0,
+          "lam6n1": 0,
+          "lam6n2": 0,
+          "lam6n3": 0,
+          "lam6n4": 0,
+          "main_x": 4,
+          "main_y": 0,
+          "main_z": -3,
+          "undef4": 4,
+          "undef5": 0,
+          "undef6": -3,
+          "lam10n0": 237526,
+          "lam10n1": 1,
+          "lam10n2": -162517,
+          "lam10n3": -75010,
+          "lam10n4": 1,
+          "lam10n5": 2,
+          "lam10n6": 0,
+          "lam10n7": 0,
+          "lam10n8": 0,
+          "RFN1_CT": -8125862514,
+          "RFN1_main_x": 162515,
+          "RFN1_main_y": 87506,
+          "RFN1_main_z": 62490,
+          "lam8n0": 75006,
+          "lam8n1": 12506,
+          "lam8n2": 75000,
+          "lam8n3": 3,
+          "lam8n4": 0,
+          "lam8n5": -1,
+          "lam8n6": 0,
+          "lam8n7": 0,
+          "lam8n8": 0,
+          "lam9n0": 0,
+          "lam9n1": 0,
+          "lam9n2": 0,
+          "lam9n3": 0,
+          "lam9n4": 87510,
+          "lam9n5": -87504,
+          "lam9n6": 0,
+          "lam9n7": 0,
+          "lam9n8": 2,
+          "lam7n0": 0,
+          "lam7n1": 0,
+          "lam7n2": 4,
+          "lam7n3": 0,
+          "lam7n4": 0,
+          "lam7n5": 4,
+          "lam7n6": 0,
+          "lam7n7": 4,
+          "lam7n8": 4
+        }
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 6,
+        "result": "unknown",
+        "time_s": 10.0048772500013,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 7,
+        "result": "unknown",
+        "time_s": 10.007586624997202,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 8,
+        "result": "unknown",
+        "time_s": 10.003837207972538,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 9,
+        "result": "unknown",
+        "time_s": 10.055495084030554,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 10,
+        "result": "unknown",
+        "time_s": 10.071829249965958,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 11,
+        "result": "unknown",
+        "time_s": 10.000633584044408,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 12,
+        "result": "unknown",
+        "time_s": 10.074440375028644,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 13,
+        "result": "unknown",
+        "time_s": 10.00238783302484,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 14,
+        "result": "unknown",
+        "time_s": 10.023091082985047,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 15,
+        "result": "unknown",
+        "time_s": 10.005174916004762,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 16,
+        "result": "unknown",
+        "time_s": 10.00577925000107,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 17,
+        "result": "unknown",
+        "time_s": 10.002927749999799,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 18,
+        "result": "unknown",
+        "time_s": 10.003274457994848,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 19,
+        "result": "unknown",
+        "time_s": 10.00152354099555,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 20,
+        "result": "unknown",
+        "time_s": 10.02933520899387,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 21,
+        "result": "unknown",
+        "time_s": 10.001850542030297,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 22,
+        "result": "unknown",
+        "time_s": 10.00797491701087,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 23,
+        "result": "unknown",
+        "time_s": 10.003414916049223,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 24,
+        "result": "unknown",
+        "time_s": 10.037224208994303,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 25,
+        "result": "unknown",
+        "time_s": 10.003715207974892,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 26,
+        "result": "unknown",
+        "time_s": 10.003027874976397,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 27,
+        "result": "unknown",
+        "time_s": 10.016625124961138,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 28,
+        "result": "unknown",
+        "time_s": 10.001161792024504,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      },
+      {
+        "strategy": "cvc5",
+        "seed": 29,
+        "result": "unknown",
+        "time_s": 10.00139470899012,
+        "reason": "UnknownExplanation.TIMEOUT",
+        "model": null
+      }
+    ]
   }
 }
