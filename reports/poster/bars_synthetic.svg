@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -20 1360 680" width="1360" height="680" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-labelledby="barTitle barDesc"><rect x="-30" y="-20" width="1360" height="680" fill="#ffffff"/>
+        <title id="barTitle">Formulas solved, out of 10</title>
+        <desc id="barDesc">Claude Opus 5.5 solved 9, DeepSeek 7, Z3 3, cvc5 0, out of 10.</desc>
+        <text x="0" y="44" font-size="44" font-weight="700" fill="#191919">Formulas solved (out of 10)</text>
+        <!-- grid lines at 0, 5, 10 -->
+        <g stroke="#e3e3e3" stroke-width="3">
+          <line x1="340" y1="80" x2="340" y2="590"/>
+          <line x1="790" y1="80" x2="790" y2="590"/>
+          <line x1="1240" y1="80" x2="1240" y2="590"/>
+        </g>
+        <g font-size="34" fill="#555555" text-anchor="middle">
+          <text x="340" y="634">0</text><text x="790" y="634">5</text><text x="1240" y="634">10</text>
+        </g>
+        <g font-size="42" fill="#191919" text-anchor="end">
+          <text x="315" y="152">Claude Opus 5.5</text>
+          <text x="315" y="277">DeepSeek</text>
+          <text x="315" y="402">Z3</text>
+          <text x="315" y="527">cvc5</text>
+        </g>
+        <g font-size="34" fill="#555555" text-anchor="end">
+        </g>
+        <rect x="340" y="105" width="810" height="80" rx="8" fill="#D97757"/>
+        <rect x="340" y="230" width="630" height="80" rx="8" fill="#5786FE"/>
+        <rect x="340" y="355" width="270" height="80" rx="8" fill="#00A88F"/>
+        <rect x="340" y="480" width="4" height="80" fill="#555555"/>
+        <g font-size="48" font-weight="800" fill="#191919">
+          <text x="1166" y="162">9</text>
+          <text x="986" y="287">7</text>
+          <text x="626" y="412">3</text>
+          <text x="362" y="537">0</text>
+        </g>
+      </svg>

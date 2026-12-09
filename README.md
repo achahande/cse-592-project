@@ -1,61 +1,150 @@
-# Guessing the Unguessable: LLM Model Finding for Undecidable Integer Arithmetic
+# Revenge of the ~~Sith~~ Neural AI
 
-Course project for **CSE 592: Foundations of Artificial Intelligence** (University of Michigan).
+**Reasoning LLMs find integer solutions where SMT solvers give up.**
 
-**Team:** Amirali Ebrahimzadeh (`amiralie`) · Tianyiming Jing (`tijing`) · Abhijeet Chahande (`chahande`)
+Course project for **CSE 592: Foundations of Artificial Intelligence**, University of Michigan, Fall 2026.
+**Team:** Amirali Ebrahimzadeh · Tianyiming Jing · Abhijeet Chahande
 
-The full proposal is in [`CSE592_proposal_Guessing_the_Unguessab (2).pdf`](<CSE592_proposal_Guessing_the_Unguessab (2).pdf>). See [`HANDOFF.md`](HANDOFF.md) for related work and project status.
+<p align="center">
+  <img src="reports/poster/duel_white.svg" alt="Neural AI (reasoning LLMs, red saber) facing Symbolic AI (SAT/SMT solvers, blue saber)" width="420">
+</p>
 
-## Motivation
+📄 **Poster:** [`reports/poster/poster.pdf`](reports/poster/poster.pdf) (30 × 40 in) · **Proposal:** [`CSE592_proposal_Guessing_the_Unguessab (2).pdf`](<CSE592_proposal_Guessing_the_Unguessab (2).pdf>) · **Milestone report:** [`reports/milestone/`](reports/milestone/) · **Full results log:** [`RESULTS.md`](RESULTS.md) · **Developer notes:** [`HANDOFF.md`](HANDOFF.md)
 
-Integer and real arithmetic constraints are central to program verification. Bounded model checking and symbolic execution encode a program's execution paths as SMT formulas over these theories:
+## In a nutshell
 
-- **`sat` means a bug.** A satisfying assignment is a concrete input that drives the program along a violating path, a ready-made bug trace.
-- **`unsat` means safety.** A genuine `unsat` verdict proves no violation exists, relative to the encoding (the paths covered, the loop bounds, and how machine integers are modelled).
+- **The problem.** Satisfiability of integer arithmetic sits at the heart of program verification and mathematics. With multiplication it is **undecidable** (Hilbert's tenth problem), so SMT solvers like Z3 and cvc5 often give up and answer `unknown`.
+- **The question.** Where symbolic solvers give up, can neural AI help? We compare two reasoning LLMs, **Claude Opus 5.5** and **DeepSeek** (`deepseek-flash`), with **Z3 4.16** and **cvc5 1.4.2**.
+- **The answer.** Yes. On 10 synthetic formulas Z3 couldn't solve, Claude solved 9 and DeepSeek 7, against 3 for Z3 and 0 for cvc5 under a matched time budget. On 10 SMT Competition problems Z3 can't solve, Claude solved 6, DeepSeek 4, Z3 2 and cvc5 1. **Every LLM answer was correct (16/16).**
+- **Safe to use.** A satisfying assignment (a *model*) is checked exactly by substitution, so a wrong guess costs time, never correctness.
+
+## Why this matters
+
+Bounded model checking and symbolic execution turn a program's paths into SMT formulas:
+
+- **`sat` means a bug.** The model is a concrete input that drives the program into the violation.
+- **`unsat` means safety**, relative to the encoding.
 - **`unknown` means nothing.** The verifier can neither report a bug nor claim safety.
 
-LLM guessing, or LLM-assisted solving, can turn some `unknown` results into `sat` with a checkable model, which is a found bug. It may also help reach genuine `unsat` verdicts (see the research ideas in [`HANDOFF.md`](HANDOFF.md)).
+An LLM that turns `unknown` into a checkable model turns "no information" into a found bug.
 
-## The problem
-
-SMT solvers such as Z3 are used for program verification, symbolic execution and compiler optimization. Their guarantees end at undecidable theories. **Non-linear integer arithmetic (NIA)** is one of these: whether a polynomial equation has an integer solution is Hilbert's Tenth Problem, which Matiyasevich proved unsolvable. Z3 is therefore incomplete on NIA and often gives up with `unknown`.
-
-`unknown` doesn't mean the formula is hard. A satisfiable formula can have a solution that Z3's heuristics never reach but that a person can spot from its algebraic shape. Example from our generator:
+`unknown` doesn't mean a formula is hard. Example from our generator:
 
 ```
 (x − z(y − z)) · (x − 3y − z − 5) = −377
 ```
 
-Z3 returns `unknown` after 60 s. But 377 = 13 × 29, so the two factors must be a signed factor pair of −377. Once that split is asserted, Z3 finds `x = 5, y = 7, z = 8` in 0.03 s. Fixing just `z = 8` also lets Z3 answer `sat` in about 0.1 s.
+Z3 returns `unknown` after 60 s. But 377 = 13 × 29, so the two factors must be a signed factor pair of −377. Once that split is asserted, Z3 finds `x = 5, y = 7, z = 8` in 0.03 s. This kind of algebraic insight is what a reasoning model can bring.
 
-**Task.** Input: a quantifier-free NIA formula φ on which Z3 returns `unknown`. Output: an integer assignment σ. Any guess can be checked exactly by substituting it into φ, so the LLM can't produce a false positive. A wrong guess only costs time.
+## What we did
 
-## Research questions
+### 1 · A synthetic benchmark generator
 
-- **RQ1:** Can an LLM guess complete satisfying assignments for NIA formulas on which Z3 returns `unknown`?
-- **RQ2:** Can an LLM guess *partial* assignments that let Z3 reach `sat`? Does a refine loop (assert ¬P after a refuted guess, then ask again) beat a single attempt?
-- **RQ3:** Does fine-tuning (e.g. Qwen3-8B) improve RQ1 and RQ2 over prompting alone?
+[`src/niabench/`](src/niabench/) generates **unlimited non-linear integer arithmetic benchmarks with known solutions**, at any size and difficulty:
 
-## Approach
+1. Fix a hidden assignment σ, with magnitudes sampled log-uniformly over 1–10⁴.
+2. Build random formulas from a quantifier-free grammar (`+ − × ÷ mod`, comparisons, `∧ ∨ → ¬`) and pin each term to its value under σ, so every formula is satisfiable by construction.
+3. Keep a formula only if Z3 returns `unknown` across several random seeds and two configurations.
 
-1. **Benchmark generation.** Fix a hidden assignment σ with magnitudes sampled log-uniformly over 1–10⁴. Generate random formulas from a quantifier-free NIA grammar (`+ − × ÷ mod`, comparisons, `∧ ∨ → ¬`). Pin each term to its value under σ, so every formula is satisfiable by construction.
-2. **Filtering.** Keep a formula only if Z3 returns `unknown` across several random seeds and both solver configurations (default and `QF_NIA`).
-3. **Stratification.** Label each instance *enumeration-easy* or *enumeration-hard* by running a bounded search for any solution with |xᵢ| ≤ B.
-4. **Evaluation.** Use a held-out split of the synthetic set, plus real SMT-LIB `QF_NIA` benchmarks with their SMT-COMP history (`benchmarks/smtcomp/`), including instances no competition solver solved. Metrics are *solve rate* (RQ1) and *assist rate* (RQ2), reported per stratum. Refuted guesses are reported separately.
-5. **Baselines.** Bounded enumeration, Z3 with a longer timeout and other tactics, and a pre-trained LLM prompted zero-shot and few-shot.
+This gives a test that **AI has never seen**: these instances don't exist anywhere online, so success means reasoning, not recall. Each comes with a correct answer, which also makes the generator useful for SMT solver testing.
 
-## Results so far
+### 2 · SMT Competition benchmarks
 
-See [`RESULTS.md`](RESULTS.md) for the full log.
+We indexed every SMT-LIB `QF_NIA` instance with its SMT-COMP history (2022–2026) in [`benchmarks/smtcomp/`](benchmarks/smtcomp/). 189 satisfiable instances were never solved by any competition solver. 133 of these are famous number-theory problems (sums of three cubes, taxicab numbers, magic squares) whose answers are published, so we also built **disguised** copies: an invertible change of variables hides the original equation, which lets us tell recall from reasoning.
 
-- **SMT-COMP set (no LLM yet):** 189 `QF_NIA` instances with status sat were never solved by any SMT-COMP solver in 2022–2026; 133 of them are famous number-theory problems (sums of three cubes, taxicab numbers, magic squares) whose answers are published, so we also built disguised copies to tell recall from reasoning. On sums of three cubes that competitors did solve, brute force finds 98/100 while Z3 4.16 finds 24/100. Among real-world VeryMax instances, 46 have a known solution but defeat Z3 in all six runs.
-- **First end-to-end test (one run):** with a naive prompt, `deepseek-flash` found a correct model for a 3-variable, degree-3 benchmark, x1 = 90, x2 = 210, x3 = −3, where brute-force search up to |xᵢ| ≤ 20 finds nothing. It took 312 s. Z3 solves the same benchmark in about 2 s with one of its three random seeds and times out with the other two, so this isn't yet a case of the LLM beating Z3.
+Some of the hardest problems look tiny: **x³ + y³ + z³ = 450** has 3 variables and one equation, yet Z3 gives up. We drew **10 problems Z3 still can't solve**:
 
-## Setup
+- 4 sums of three cubes (disguised),
+- 2 program-verification conditions (Ultimate Automizer),
+- 2 termination proofs with 72–78 variables (VeryMax),
+- 2 disguised cube equations that **no competition solver has ever solved**.
 
-- Z3 version **4.16.0** (Python bindings: `z3-solver==4.16.0.0`)
-- cvc5 version **1.4.2** (Python bindings: `cvc5==1.4.2`), the second solver for comparisons
+### 3 · A fair comparison
+
+- **LLMs:** the same plain prompt for every formula, with **no code and no tools**. The raw SMT-LIB file is never shown; prompts are built from a readable rendering ([`prompts/`](prompts/)). Claude ran in the claude.ai app; DeepSeek through its API.
+- **Solvers:** each got at least the LLM's time: 2 × 300 s runs plus 30 × 10 s runs with different random seeds ([`scripts/z3_budget.py`](scripts/z3_budget.py)).
+- **Checking:** every answer was checked exactly by substitution ([`scripts/check_answer.py`](scripts/check_answer.py)).
+
+## Results
+
+### Synthetic benchmarks
+
+<p align="center">
+  <img src="reports/poster/bars_synthetic.svg" alt="Formulas solved out of 10: Claude Opus 5.5 9, DeepSeek 7, Z3 3, cvc5 0" width="560">
+</p>
+
+The solved sets nest: cvc5 ⊂ Z3 ⊂ DeepSeek ⊂ Claude.
+
+### SMT Competition benchmarks
+
+<p align="center">
+  <img src="reports/poster/venn_smtcomp.svg" alt="Venn diagram of the 10 SMT-COMP formulas solved by Claude (6), DeepSeek (4), Z3 (2) and cvc5 (1)" width="720">
+</p>
+
+- **Claude (6)** solved everything any other method solved, plus SAS2012, a 72-variable termination problem on which Z3 answered `unknown` in all 32 runs. Claude built the termination argument by hand and read all 72 values off it.
+- **Recall, not reasoning:** for k = 39 both LLMs quoted the published solution (117367, 134476, −159380), so we don't count it.
+- **AI did more than find solutions.** On the two verification conditions (status *unknown*, never decided at the competition), both LLMs **proved that no solution exists**, for example because 6n⁵ + 15n⁴ + 10n³ + 29n is divisible by 30 for every n. We checked both proofs by hand. Z3 and cvc5 answered `unknown`.
+- **Unsolved by all:** k = 786.
+
+### Reasoning takes time
+
+Median time per problem: **1.3 min for Claude** (longest 15.5 min) and **1.9 min for DeepSeek** (longest 5.4 min). Run-by-run details, prompts, transcripts and token counts are in [`results/`](results/) and [`RESULTS.md`](RESULTS.md).
+
+## A New Hope: how to use this
+
+1. Run the SMT solver with **several random seeds** (cheap). Even luck matters: Z3 solved some formulas with one seed and failed with another.
+2. If every seed fails, **ask a reasoning AI** (expensive).
+3. **Check the answer:** substitute the model (sat) or verify the argument (unsat).
+
+It pays off for both satisfiable and unsatisfiable problems.
+
+**Future work**
+
+- Extend the method to theories that are decidable but slow (non-linear real arithmetic, bit-vectors) and to other undecidable ones (strings).
+- Prompt the AI for a **Lean proof** of contradiction as its unsatisfiability verdict, so a machine can check it.
+- **Scale up:** more server compute for SMT solving and more API credit for LLM runs, to test hundreds of formulas instead of 20.
+
+The proposal also planned partial-assignment hints and fine-tuning a small open model; we did not get to those.
+
+## Repository map
+
+| Path | What's there |
+|---|---|
+| [`src/niabench/`](src/niabench/) | Python package: formula generator, SMT-LIB I/O, Z3/cvc5 runners, brute-force baseline, disguises, answer checking, LLM clients |
+| [`scripts/`](scripts/) | Command-line entry points (generate, import, screen, run solvers, ask an LLM, check an answer) |
+| [`benchmarks/synth/`](benchmarks/synth/) | Generated benchmarks; each folder has `formula.smt2`, a readable `formula.txt` and `meta.json` (hidden model, Z3 verdicts) |
+| [`benchmarks/smtcomp/`](benchmarks/smtcomp/) | SMT-LIB `QF_NIA` instances with competition history, grouped into subsets, plus disguised copies |
+| [`prompts/`](prompts/) | Versioned prompt templates |
+| [`results/`](results/) | One folder per experiment: prompts, replies, reasoning traces, timings, verdicts |
+| [`reports/poster/`](reports/poster/) | Poster source (`poster.html`), PDF and figures |
+| [`reports/milestone/`](reports/milestone/) | Milestone report |
+| [`tests/`](tests/) | pytest suite |
+
+## Try it
 
 ```sh
-pip install -r requirements.txt
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"      # niabench, z3-solver 4.16.0.0, pytest
+pip install cvc5==1.4.2      # second solver, for the comparisons
+pytest
+
+# generate 10 formulas Z3 can't solve
+python scripts/generate_synth.py --preset unbounded --count 10
+
+# check an answer (for example an LLM reply with one "x1 = ..." line per variable)
+python scripts/check_answer.py benchmarks/synth/unbounded/000002-unknown --from-file reply.txt
 ```
+
+LLM calls need API keys in a git-ignored `.env` file; see [`HANDOFF.md`](HANDOFF.md#calling-llms) for providers, prompts and the full workflow.
+
+## References
+
+- Y. Matiyasevich, *Enumerable sets are Diophantine*, 1970.
+- L. de Moura, N. Bjørner, *Z3: An efficient SMT solver*, TACAS 2008.
+- H. Barbosa et al., *cvc5: A versatile and industrial-strength SMT solver*, TACAS 2022.
+- C. Barrett, P. Fontaine, C. Tinelli, *The SMT-LIB Standard: Version 2.7*, 2025.
+- A. R. Booker, *Cracking the problem with 33*, Research in Number Theory 5:26, 2019.
+- K. Lv et al., *LLM-guided quantified SMT solving over uninterpreted functions*, AAAI 2026.
+- C. Brix et al., *Using GPUs and LLMs can be satisfying for nonlinear real arithmetic problems*, VerifAI @ ICLR 2025.
+- E. Lipparini et al., *Boosting MCSat modulo nonlinear integer arithmetic via local search*, CADE 2025.
+- D. Selsam et al., *Learning a SAT solver from single-bit supervision*, ICLR 2019.
